@@ -49,15 +49,12 @@ export default async function BookRepairPage({
       />
 
       {/* 1. Distraction-Free Header */}
-      <div className="border-b border-border-default/60 bg-gradient-to-b from-mist-gray/50 to-clean-white pt-5 pb-6 sm:pt-7 sm:pb-8">
+      <div className="border-b border-border-default/60 bg-gradient-to-b from-mist-gray/50 to-clean-white pt-5 pb-5 sm:pt-7 sm:pb-6">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 text-center">
           {/* Breadcrumbs */}
-          <p className="mt-2 text-xs sm:text-sm text-text-muted max-w-xl mx-auto font-body">
-            You are here
-          </p>
           <nav
             aria-label="Breadcrumbs"
-            className="flex items-center justify-center gap-1.5 text-2xs sm:text-xs text-text-muted mb-3"
+            className="flex items-center justify-center gap-1.5 text-2xs sm:text-xs text-text-muted mb-2.5"
           >
             <Link
               href={`/${locale}`}
@@ -69,7 +66,17 @@ export default async function BookRepairPage({
             <span className="font-semibold text-tech-slate">{t("title")}</span>
           </nav>
 
-          {/* Heading */}
+          {/* Heading with Pune Coverage Badge */}
+          <div className="inline-flex items-center gap-2 rounded-full bg-flash-orange/10 border border-flash-orange/20 px-3 py-1 text-2xs sm:text-xs font-bold text-flash-orange shadow-2xs mb-2">
+            <span className="h-2 w-2 rounded-full bg-flash-orange animate-pulse" aria-hidden="true" />
+            <span>{t("badge")} • {t("trustPoints.puneWide")}</span>
+          </div>
+          <h1 className="font-heading text-xl sm:text-2xl font-black text-tech-slate tracking-tight">
+            {t("title")}
+          </h1>
+          <p className="mt-1 text-xs sm:text-sm text-text-muted max-w-xl mx-auto font-body">
+            {t("subtitle")}
+          </p>
         </div>
       </div>
 

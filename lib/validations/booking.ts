@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { getIstDateString, getIstMinutesFromMidnight, CUTOFFS } from "@/lib/date";
+import { isPunePincode } from "@/lib/pune-pincodes";
 
 export const stageDeviceSchema = z.object({
   brand: z
@@ -41,39 +42,34 @@ export const stageConfirmBaseSchema = z.object({
   streetAddress: z
     .string()
     .trim()
+    .min(5, "Please enter your flat/house number and building or street name.")
     .max(200, "Address cannot exceed 200 characters.")
-    .optional()
     .refine(
       (val) => {
-        if (!val || val.length === 0) return true; // Optional doorstep address
-        if (val.length < 3) return false;
-        // If a 6-digit pincode is entered in the address string, verify it starts with 411
         const pincodeMatch = val.match(/\b\d{6}\b/);
-        if (pincodeMatch && !pincodeMatch[0].startsWith("411")) {
+        if (pincodeMatch && !isPunePincode(pincodeMatch[0])) {
           return false;
         }
         return true;
       },
       {
-        message: "We only provide doorstep pickup across Pune (Pincode must start with 411).",
+        message: "We only provide doorstep pickup across Pune & PCMC (Pincode must be in Pune).",
       }
     ),
   area: z
     .string()
     .trim()
-    .max(100, "Area name cannot exceed 100 characters.")
-    .optional(),
+    .min(2, "Please enter your Pune area or locality (e.g. Kothrud, Baner, Viman Nagar).")
+    .max(100, "Area name cannot exceed 100 characters."),
   pincode: z
     .string()
     .trim()
-    .optional()
+    .min(1, "Please enter your 6-digit Pune pincode.")
+    .regex(/^\d{6}$/, "Pincode must be exactly 6 digits.")
     .refine(
-      (val) => {
-        if (!val || val.length === 0) return true;
-        return /^411\d{3}$/.test(val);
-      },
+      (val) => isPunePincode(val),
       {
-        message: "Please enter a valid 6-digit Pune pincode starting with 411 (e.g. 411030).",
+        message: "QuickFix operates exclusively in Pune & PCMC. Please enter a valid Pune pincode (e.g. 411038, 411045, 411014).",
       }
     ),
   date: z

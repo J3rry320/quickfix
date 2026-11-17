@@ -66,7 +66,9 @@ function BookingWizardContent() {
           { label: t("summarySlot"), value: `${formattedDate} • ${confirmedTimeSlot}` },
           {
             label: t("summaryAddress"),
-            value: formData.streetAddress?.trim() || t("tobeConfirmedOnCall"),
+            value: formData.streetAddress?.trim()
+              ? `${formData.streetAddress.trim()}, ${formData.area?.trim() ? `${formData.area.trim()}, ` : ""}Pune - ${formData.pincode?.trim() || ""}`
+              : t("tobeConfirmedOnCall"),
           },
           ...(estimatedCost > 0
             ? [

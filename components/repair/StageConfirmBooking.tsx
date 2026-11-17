@@ -12,9 +12,11 @@ import {
   Moon,
   Calendar,
   AlertCircle,
+  CheckCircle2,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useBookingWizard, QUICK_SLOTS } from "./BookingWizardContext";
+import { isPunePincode, lookupPuneLocality } from "@/lib/pune-pincodes";
 
 function getSlotIcon(slotId: string) {
   switch (slotId) {
@@ -57,9 +59,18 @@ export default function StageConfirmBooking() {
   // Zod-backed field errors
   const nameError = fieldErrors.name;
   const phoneError = fieldErrors.phone;
+  const pincodeError = fieldErrors.pincode;
+  const areaError = fieldErrors.area;
   const addressError = fieldErrors.streetAddress;
   const dateError = fieldErrors.date;
   const timeSlotError = fieldErrors.timeSlot;
+
+  // Real-time Pune pincode verification status
+  const cleanPincode = (formData.pincode || "").replace(/\D/g, "");
+  const has6Digits = cleanPincode.length === 6;
+  const isPuneValid = has6Digits && isPunePincode(cleanPincode);
+  const isOutOfArea = has6Digits && !isPunePincode(cleanPincode);
+  const matchedLocality = isPuneValid ? lookupPuneLocality(cleanPincode) : null;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -74,6 +85,19 @@ export default function StageConfirmBooking() {
       digits = digits.slice(1);
     }
     updateFormData({ phone: digits.slice(0, 10) });
+  };
+
+  const handlePincodeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const raw = e.target.value.replace(/\D/g, "").slice(0, 6);
+    // If user completes a 6-digit Pune pincode and area is currently blank, auto-populate locality
+    if (raw.length === 6 && isPunePincode(raw)) {
+      const loc = lookupPuneLocality(raw);
+      if (loc?.name && !formData.area) {
+        updateFormData({ pincode: raw, area: loc.name });
+        return;
+      }
+    }
+    updateFormData({ pincode: raw });
   };
 
   const getSlotLabel = (slotId: string) => {
@@ -316,32 +340,152 @@ export default function StageConfirmBooking() {
         )}
       </div>
 
-      {/* Section 2: Doorstep Address in Pune (Simplified & Optional) */}
-      <div className="space-y-3 pt-5 border-t border-border-default/70">
-        <div className="flex items-center justify-between">
+      {/* Section 2: Compulsory Doorstep Pickup Address in Pune */}
+      <div className="space-y-4 pt-5 border-t border-border-default/70">
+        <div className="flex items-center justify-between flex-wrap gap-2">
           <div className="flex items-center gap-2">
             <MapPin className="h-4 w-4 text-flash-orange shrink-0" aria-hidden="true" />
             <span className="text-xs font-bold text-tech-slate">
-              {t("addressHeading")}
+              {t("addressHeading")} <span className="text-flash-orange">*</span>
             </span>
           </div>
-          <span className="text-2xs font-semibold text-text-muted bg-surface-hover px-2 py-0.5 rounded-md">
-            {t("optionalBadge")}
+          <span className="text-2xs font-bold text-flash-orange bg-flash-orange/10 border border-flash-orange/20 px-2.5 py-0.5 rounded-full inline-flex items-center gap-1.5 shadow-2xs">
+            <span className="h-1.5 w-1.5 rounded-full bg-flash-orange animate-pulse" aria-hidden="true" />
+            {t("puneCoverageBadge")}
           </span>
         </div>
 
+        {/* Pincode & Locality Row */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          {/* Pincode Input */}
+          <div>
+            <label
+              htmlFor="pincode"
+              className="block text-2xs font-semibold text-text-muted mb-1.5"
+            >
+              {t("pincodeLabel")} <span className="text-flash-orange">*</span>
+            </label>
+            <input
+              id="pincode"
+              type="text"
+              required
+              inputMode="numeric"
+              maxLength={6}
+              placeholder={t("pincodePlaceholder")}
+              value={formData.pincode}
+              onChange={handlePincodeChange}
+              aria-invalid={Boolean(pincodeError || isOutOfArea)}
+              aria-describedby={
+                pincodeError
+                  ? "pincode-error"
+                  : isOutOfArea
+                  ? "pincode-out-of-area"
+                  : isPuneValid
+                  ? "pincode-valid"
+                  : undefined
+              }
+              className={`w-full h-11 rounded-xl border px-3.5 text-xs sm:text-sm font-medium text-tech-slate placeholder:text-text-muted focus:bg-clean-white focus-visible:ring-2 focus-visible:outline-hidden transition-colors ${
+                pincodeError || isOutOfArea
+                  ? "border-error bg-error-light/40 focus-visible:ring-error"
+                  : isPuneValid
+                  ? "border-success bg-success-light/40 focus-visible:ring-success"
+                  : "border-border-default bg-elevated-surface focus-visible:ring-flash-orange"
+              }`}
+            />
+            {pincodeError && (
+              <p
+                id="pincode-error"
+                className="mt-1.5 text-2xs text-error flex items-center gap-1 font-medium animate-in fade-in duration-150"
+              >
+                <AlertCircle className="h-3 w-3 shrink-0" aria-hidden="true" />
+                <span>{pincodeError}</span>
+              </p>
+            )}
+
+            {/* Real-time Valid Pune Locality Badge */}
+            {isPuneValid && !pincodeError && (
+              <div
+                id="pincode-valid"
+                className="mt-1.5 rounded-lg bg-success-light border border-success-border px-2.5 py-1.5 flex items-center gap-1.5 text-2xs text-success-text font-semibold animate-in fade-in duration-150"
+              >
+                <CheckCircle2 className="h-3.5 w-3.5 text-success shrink-0" aria-hidden="true" />
+                <span>
+                  {t("serviceAvailableNotice", {
+                    locality: matchedLocality?.name || "Pune & PCMC",
+                  })}
+                </span>
+              </div>
+            )}
+
+            {/* Real-time Out-of-Pune Service Area Notice */}
+            {isOutOfArea && !pincodeError && (
+              <div
+                id="pincode-out-of-area"
+                role="alert"
+                className="mt-1.5 rounded-xl bg-error-light border border-error-border p-2.5 flex items-start gap-2 text-2xs text-error animate-in fade-in duration-150"
+              >
+                <AlertCircle className="h-3.5 w-3.5 text-error shrink-0 mt-0.5" aria-hidden="true" />
+                <div>
+                  <p className="font-bold">
+                    {t("outOfAreaHeading", { pincode: cleanPincode })}
+                  </p>
+                  <p className="text-text-secondary mt-0.5 leading-snug">
+                    {t("serviceUnavailableNotice", { pincode: cleanPincode })}
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Area / Locality Input */}
+          <div>
+            <label
+              htmlFor="area"
+              className="block text-2xs font-semibold text-text-muted mb-1.5"
+            >
+              {t("areaLabel")} <span className="text-flash-orange">*</span>
+            </label>
+            <input
+              id="area"
+              type="text"
+              required
+              placeholder={t("areaPlaceholder")}
+              value={formData.area}
+              onChange={(e) => updateFormData({ area: e.target.value })}
+              aria-invalid={Boolean(areaError)}
+              aria-describedby={areaError ? "area-error" : undefined}
+              className={`w-full h-11 rounded-xl border px-3.5 text-xs sm:text-sm font-medium text-tech-slate placeholder:text-text-muted focus:bg-clean-white focus-visible:ring-2 focus-visible:outline-hidden transition-colors ${
+                areaError
+                  ? "border-error bg-error-light/40 focus-visible:ring-error"
+                  : "border-border-default bg-elevated-surface focus-visible:ring-flash-orange"
+              }`}
+            />
+            {areaError && (
+              <p
+                id="area-error"
+                className="mt-1.5 text-2xs text-error flex items-center gap-1 font-medium animate-in fade-in duration-150"
+              >
+                <AlertCircle className="h-3 w-3 shrink-0" aria-hidden="true" />
+                <span>{areaError}</span>
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* Street Address Input */}
         <div>
           <label
             htmlFor="streetAddress"
             className="block text-2xs font-semibold text-text-muted mb-1.5"
           >
-            {t("singleLineAddressLabel")}
+            {t("streetAddressLabel")} <span className="text-flash-orange">*</span>
           </label>
           <input
             id="streetAddress"
             type="text"
+            required
             autoComplete="street-address"
-            placeholder={t("singleLineAddressPlaceholder")}
+            placeholder={t("streetAddressPlaceholder")}
             value={formData.streetAddress}
             onChange={(e) => updateFormData({ streetAddress: e.target.value })}
             aria-invalid={Boolean(addressError)}
@@ -353,13 +497,16 @@ export default function StageConfirmBooking() {
             }`}
           />
           {addressError ? (
-            <p id="address-error" className="mt-1.5 text-2xs text-error flex items-center gap-1 font-medium animate-in fade-in duration-150">
+            <p
+              id="address-error"
+              className="mt-1.5 text-2xs text-error flex items-center gap-1 font-medium animate-in fade-in duration-150"
+            >
               <AlertCircle className="h-3 w-3 shrink-0" aria-hidden="true" />
               <span>{addressError}</span>
             </p>
           ) : (
             <p id="address-hint" className="mt-1.5 text-2xs text-text-muted leading-relaxed">
-              {t("singleLineAddressHint")}
+              {t("streetAddressHint")}
             </p>
           )}
         </div>
@@ -462,7 +609,7 @@ export default function StageConfirmBooking() {
 
         <button
           type="submit"
-          disabled={isSubmitting}
+          disabled={isSubmitting || isOutOfArea}
           className="h-11 inline-flex items-center justify-center gap-2 rounded-xl bg-flash-orange px-6 sm:px-8 text-xs sm:text-sm font-black text-clean-white shadow-md shadow-flash-orange/20 hover:bg-flash-orange-hover hover:shadow-lg active:scale-[0.99] transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-flash-orange focus-visible:outline-hidden disabled:opacity-60 disabled:cursor-not-allowed"
         >
           <span>{isSubmitting ? t("confirmingBtn") : t("confirmBtn")}</span>

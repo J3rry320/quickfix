@@ -243,7 +243,7 @@ export function BookingWizardProvider({ children }: { children: React.ReactNode 
     timeSlot: "Express (Within 45 Mins)",
     area: "",
     streetAddress: "",
-    pincode: "411030",
+    pincode: "",
     name: "",
     phone: "",
   });
@@ -668,16 +668,16 @@ export function BookingWizardProvider({ children }: { children: React.ReactNode 
 
     const cleanPhone = formData.phone.replace(/\D/g, "");
     const cleanAddress = formData.streetAddress?.trim() || "";
-    const pincodeMatch = cleanAddress.match(/\b\d{6}\b/);
-    const resolvedPincode = pincodeMatch ? pincodeMatch[0] : (formData.pincode?.replace(/\D/g, "") || "411030");
+    const cleanPincode = formData.pincode?.replace(/\D/g, "") || "";
+    const cleanArea = formData.area?.trim() || "";
 
     // 1. Client-side Zod validation
     const parseRes = stageConfirmSchema.safeParse({
       name: formData.name,
       phone: cleanPhone,
-      area: formData.area || "Pune",
+      area: cleanArea,
       streetAddress: cleanAddress,
-      pincode: resolvedPincode,
+      pincode: cleanPincode,
       date: formData.date,
       timeSlot: formData.timeSlot,
     });
@@ -723,9 +723,9 @@ export function BookingWizardProvider({ children }: { children: React.ReactNode 
           : formData.issueDescription.trim(),
         serviceMode: formData.serviceMode || "doorstep",
         address: {
-          area: formData.area?.trim() || "Pune",
-          streetAddress: cleanAddress || "To be confirmed via phone call",
-          pincode: resolvedPincode,
+          area: cleanArea,
+          streetAddress: cleanAddress,
+          pincode: cleanPincode,
           city: "Pune",
         },
         preferredSlot: {
@@ -804,7 +804,7 @@ export function BookingWizardProvider({ children }: { children: React.ReactNode 
       timeSlot: defaultSlot.slot,
       area: "",
       streetAddress: "",
-      pincode: "411030",
+      pincode: "",
       name: "",
       phone: "",
     });

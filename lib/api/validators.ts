@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { RepairRequest } from "@/models/RepairRequest";
+import { isPunePincode } from "@/lib/pune-pincodes";
 import {
   getIstDateString,
   parseIstDateMidday,
@@ -209,25 +210,20 @@ export const addressSchema = z.object({
   area: z
     .string()
     .trim()
-    .max(100)
-    .optional()
-    .default("Pune")
-    .transform((v) => (v && v.trim().length > 0 ? v.trim() : "Pune")),
+    .min(2, "Please enter your Pune area or locality")
+    .max(100, "Area name cannot exceed 100 characters"),
   streetAddress: z
     .string()
     .trim()
-    .max(200)
-    .optional()
-    .default("To be confirmed via phone call")
-    .transform((v) => (v && v.trim().length > 0 ? v.trim() : "To be confirmed via phone call")),
+    .min(3, "Please enter your flat, building, or street address in Pune")
+    .max(200, "Address cannot exceed 200 characters"),
   pincode: z
     .string()
     .trim()
-    .optional()
-    .default("411030")
-    .transform((v) => (v && v.trim().length > 0 ? v.trim() : "411030"))
-    .refine((val) => /^411\d{3}$/.test(val), {
-      message: "Please provide a valid 6-digit Pune pincode starting with 411 (e.g. 411030)",
+    .min(1, "Pune pincode is required")
+    .regex(/^\d{6}$/, "Pincode must be exactly 6 digits")
+    .refine((val) => isPunePincode(val), {
+      message: "QuickFix operates exclusively in Pune & PCMC. Please provide a valid Pune pincode.",
     }),
   landmark: z.string().trim().max(100).optional(),
   city: z.string().trim().default("Pune"),
