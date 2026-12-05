@@ -5,7 +5,8 @@ import {
   AspectBox,
   Container,
   CTABlock,
-  FaqHelpCard,
+  FaqSection,
+  HeroActions,
   PageHero,
   ProcessStepGrid,
   Section,
@@ -17,7 +18,6 @@ import {
   getServiceDetailPageSchema,
 } from "@/config/jsonld";
 import { getServiceSeoMetadata, siteConfig } from "@/config/seo";
-import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import {
   getBrandsForService,
@@ -25,11 +25,8 @@ import {
   getStaticServiceSlugs,
 } from "@/lib/db/catalogue";
 import {
-  ArrowRight,
   CheckCircle2,
   Clock,
-  HelpCircle,
-  Phone,
   ShieldCheck,
   Tag,
 } from "lucide-react";
@@ -118,29 +115,27 @@ export default async function ServiceDetailPage({
 
   const serviceFaqs = [
     {
-      q: t("faqs.dataSecurityQ", { serviceName: service.name }),
-      a: t("faqs.dataSecurityA"),
+      question: t("faqs.dataSecurityQ", { serviceName: service.name }),
+      answer: t("faqs.dataSecurityA"),
     },
     {
-      q: t("faqs.warrantyQ"),
-      a: t("faqs.warrantyA", {
+      question: t("faqs.warrantyQ"),
+      answer: t("faqs.warrantyA", {
         serviceName: service.name,
         warrantyDays: service.warrantyDays,
       }),
     },
     {
-      q: t("faqs.partsQ"),
-      a: t("faqs.partsA"),
+      question: t("faqs.partsQ"),
+      answer: t("faqs.partsA"),
     },
     {
-      q: t("faqs.timeQ"),
-      a: t("faqs.timeA", { minutes: service.estimatedTimeMinutes }),
+      question: t("faqs.timeQ"),
+      answer: t("faqs.timeA", { minutes: service.estimatedTimeMinutes }),
     },
   ];
 
-  const faqSchema = getFaqPageSchema(
-    serviceFaqs.map((f) => ({ question: f.q, answer: f.a })),
-  );
+  const faqSchema = getFaqPageSchema(serviceFaqs);
 
   return (
     <div className="flex flex-col w-full bg-clean-white">
@@ -183,27 +178,11 @@ export default async function ServiceDetailPage({
           },
         ]}
         actions={
-          <>
-            <Link
-              href={`/book-repair?service=${encodeURIComponent(service.slug)}`}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-flash-orange px-7 py-3.5 text-sm font-extrabold text-clean-white shadow-lg hover:bg-flash-orange-hover active:scale-95 transition-all"
-            >
-              <span>
-                {t("actions.bookService", { serviceName: service.name })}
-              </span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-
-            <a
-              href={`tel:${contactConfig.phone.value}`}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-clean-white border border-border-strong text-tech-slate px-6 py-3.5 text-sm font-extrabold hover:bg-mist-gray active:scale-95 transition-all"
-            >
-              <Phone className="h-4 w-4 text-flash-orange" />
-              <span>
-                {t("actions.callNow", { phone: contactConfig.phone.display })}
-              </span>
-            </a>
-          </>
+          <HeroActions
+            primaryHref={`/book-repair?service=${encodeURIComponent(service.slug)}`}
+            primaryLabel={t("actions.bookService", { serviceName: service.name })}
+            secondaryLabel={t("actions.callNow", { phone: contactConfig.phone.display })}
+          />
         }
         media={
           <AspectBox
@@ -281,50 +260,21 @@ export default async function ServiceDetailPage({
         />
       )}
 
-      {/* 5. Service FAQs */}
-      <Section variant="white" padding="default">
-        <Container>
-          <div className="max-w-3xl mb-8">
-            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-tech-slate tracking-tight">
-              {t("faqs.title", { serviceName: service.name })}
-            </h2>
-            <p className="mt-2 text-xs sm:text-sm text-text-secondary">
-              {t("faqs.subtitle")}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            {/* FAQs List */}
-            <div className="lg:col-span-7 xl:col-span-7 space-y-4">
-              {serviceFaqs.map((faq, idx) => (
-                <div
-                  key={idx}
-                  className="rounded-2xl border border-border-default bg-clean-white p-5 sm:p-6 shadow-2xs hover:border-flash-orange/30 transition-colors"
-                >
-                  <h3 className="font-heading text-base font-bold text-tech-slate flex items-start gap-2.5">
-                    <HelpCircle className="h-5 w-5 text-flash-orange shrink-0 mt-0.5" />
-                    <span>{faq.q}</span>
-                  </h3>
-                  <p className="mt-2.5 text-xs sm:text-sm text-text-muted leading-relaxed pl-7.5">
-                    {faq.a}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            {/* Question Graphic Support Card */}
-            <div className="lg:col-span-5 xl:col-span-5 w-full lg:sticky lg:top-24">
-              <FaqHelpCard
-                title={t("faqs.helpCardTitle")}
-                subtitle={t("faqs.helpCardSubtitle")}
-                serviceName={service.name}
-                whatsappLabel={t("faqs.askEngineer")}
-                phoneLabel={contactConfig.phone.display}
-              />
-            </div>
-          </div>
-        </Container>
-      </Section>
+      {/* 5. Service FAQs (Shared Reusable FaqSection) */}
+      <FaqSection
+        title={t("faqs.title", { serviceName: service.name })}
+        subtitle={t("faqs.subtitle")}
+        items={serviceFaqs}
+        helpCard={{
+          title: t("faqs.helpCardTitle"),
+          subtitle: t("faqs.helpCardSubtitle"),
+          serviceName: service.name,
+          whatsappLabel: t("faqs.askEngineer"),
+          phoneLabel: contactConfig.phone.display,
+        }}
+        sectionVariant="white"
+        padding="default"
+      />
 
       {/* 6. Reusable CTA Block */}
       <Section variant="muted" padding="default">
@@ -332,6 +282,7 @@ export default async function ServiceDetailPage({
           <CTABlock
             title={t("cta.title", { serviceName: service.name })}
             subtitle={t("cta.subtitle")}
+            bookHref={`/book-repair?service=${encodeURIComponent(service.slug)}`}
           />
         </Container>
       </Section>

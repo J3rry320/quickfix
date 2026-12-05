@@ -6,6 +6,7 @@ export const siteConfig = {
   domain: "quickfixmobile.in",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://quickfixmobile.in",
   defaultOgImage: "/logo.png",
+  defaultOgBanner: "/en/opengraph-image",
   supportedLocales: ["en", "hi", "mr"] as const,
   defaultLocale: "en",
 };
@@ -17,6 +18,8 @@ export type SeoPageKey =
   | "privacy"
   | "terms"
   | "estimate"
+  | "diagnostics"
+  | "faq"
   | "contact"
   | "track"
   | "reviews";
@@ -194,36 +197,41 @@ export const seoDictionaries: Record<
   },
   estimate: {
     en: {
-      title: "Instant Repair Price Estimator | QuickFixMobile.in Pune",
+      title:
+        "Mobile Repair Price List & Cost Estimator Pune | Screen, Battery & More | QuickFixMobile.in",
       description:
-        "Calculate transparent, upfront smartphone repair pricing in Pune. Select your device brand, model, and issue for instant price calculation with 90-day warranty.",
+        "Check upfront smartphone repair prices in Pune for Apple iPhone, Samsung, OnePlus, Xiaomi & Pixel. Calculate multi-repair combo discounts with 90-day warranty and free 2km Sadashiv Peth pickup.",
       keywords: [
-        "mobile repair price calculator",
-        "phone repair cost pune",
-        "screen replacement price pune",
-        "battery replacement cost",
+        "mobile repair price list pune",
+        "mobile repair cost calculator pune",
+        "iphone screen replacement price pune",
+        "phone battery replacement cost pune",
+        "same day mobile repair pune",
         "quickfix estimator",
       ],
     },
     hi: {
-      title: "त्वरित मोबाइल रिपेयर मूल्य कैलकुलेटर | QuickFixMobile.in पुणे",
+      title:
+        "पुणे मोबाइल रिपेयर मूल्य सूची और खर्च कैलकुलेटर | QuickFixMobile.in",
       description:
-        "पुणे में पारदर्शी और अग्रिम मोबाइल रिपेयर मूल्य जानें। अपने फोन का ब्रांड, मॉडल और समस्या चुनें और तुरंत दरें प्राप्त करें।",
+        "पुणे में Apple iPhone, Samsung, OnePlus, Xiaomi और Pixel की पारदर्शी रिपेयर कीमतें देखें। 90-दिन की वारंटी और 2 किमी मुफ्त पिकअप के साथ तुरंत खर्च जानें।",
       keywords: [
-        "मोबाइल रिपेयर मूल्य कैलकुलेटर",
-        "फोन रिपेयर खर्च पुणे",
-        "स्क्रीन रिपेयर कीमत",
+        "मोबाइल रिपेयर मूल्य सूची पुणे",
+        "मोबाइल रिपेयर खर्च कैलकुलेटर",
+        "आईफोन स्क्रीन रिपेयर कीमत पुणे",
+        "फोन बैटरी बदलने का खर्च",
       ],
     },
     mr: {
       title:
-        "त्वरित मोबाईल दुरुस्ती खर्च कॅल्क्युलेटर | QuickFixMobile.in पुणे",
+        "पुणे मोबाईल दुरुस्ती दरपत्रक आणि खर्च कॅल्क्युलेटर | QuickFixMobile.in",
       description:
-        "पुण्यात पारदर्शक आणि अचूक मोबाईल दुरुस्ती खर्च जाणून घ्या. आपला ब्रँड, मॉडेल आणि समस्या निवडून त्वरित अंदाज मिळवा.",
+        "पुण्यात Apple iPhone, Samsung, OnePlus, Xiaomi आणि Pixel दुरुस्तीचे पारदर्शक दर पहा. ९० दिवसांची वॉरंटी आणि २ किमी मोफत पिकअपसह त्वरित खर्च मोजा.",
       keywords: [
+        "मोबाईल दुरुस्ती दरपत्रक पुणे",
         "मोबाईल दुरुस्ती खर्च कॅल्क्युलेटर",
-        "फोन रिपेयर खर्च पुणे",
-        "स्क्रीन बदलणे दर",
+        "आयफोन स्क्रीन बदलणे दर पुणे",
+        "फोन बॅटरी दुरुस्ती खर्च",
       ],
     },
   },
@@ -332,6 +340,83 @@ export const seoDictionaries: Record<
       ],
     },
   },
+  diagnostics: {
+    en: {
+      title:
+        "Phone Symptom Diagnostics & Emergency Mobile Repair Guide | QuickFixMobile.in Pune",
+      description:
+        "Diagnose your smartphone issue in 60 seconds: OnePlus/Samsung green line screen fix, Pune monsoon water damage rescue, dead phone recovery, swollen battery, or charging port repair with doorstep pickup.",
+      keywords: [
+        "green line on phone screen repair pune",
+        "water damaged phone repair pune",
+        "phone not turning on fix pune",
+        "mobile symptom diagnosis pune",
+        "oneplus green line repair pune",
+        "swollen battery replacement pune",
+        "emergency mobile repair pune",
+      ],
+    },
+    hi: {
+      title:
+        "मोबाइल समस्या डायग्नोस्टिक्स और इमरजेंसी रिपेयर गाइड | QuickFixMobile.in पुणे",
+      description:
+        "60 सेकंड में अपने फोन की समस्या पहचानें: स्क्रीन पर ग्रीन लाइन, पानी में भीगा फोन (वाटर डैमेज), डेड फोन, फूली हुई बैटरी या चार्जिंग समस्या का पुणे में डोरस्टेप समाधान।",
+      keywords: [
+        "फोन स्क्रीन ग्रीन लाइन रिपेयर पुणे",
+        "वाटर डैमेज मोबाइल रिपेयर पुणे",
+        "डेड फोन रिपेयर पुणे",
+        "मोबाइल डायग्नोस्टिक्स पुणे",
+      ],
+    },
+    mr: {
+      title:
+        "मोबाईल समस्या निदान आणि तात्काळ दुरुस्ती मार्गदर्शक | QuickFixMobile.in पुणे",
+      description:
+        "६० सेकंदात तुमच्या फोनची समस्या ओळखा: स्क्रीनवरील ग्रीन लाईन, पाण्यात पडलेला फोन (वॉटर डॅमेज), बंद पडलेला फोन किंवा फुगलेली बॅटरी दुरुस्तीसाठी पुण्यात डोअरस्टेप पिकअप.",
+      keywords: [
+        "मोबाईल ग्रीन लाईन दुरुस्ती पुणे",
+        "वॉटर डॅमेज फोन रिपेअर पुणे",
+        "बंद पडलेला मोबाईल दुरुस्ती पुणे",
+      ],
+    },
+  },
+  faq: {
+    en: {
+      title:
+        "FAQs, 90-Day Warranty & Zero-Passcode Privacy Policy | QuickFixMobile.in Pune",
+      description:
+        "Answers to common questions about QuickFixMobile.in Pune doorstep pickup, 100% data privacy (zero passcode required), 90-day replacement warranty claims, No Fix No Fee guarantee, and PCMC/Pune pincode coverage.",
+      keywords: [
+        "quickfix pune faq",
+        "mobile repair warranty pune",
+        "doorstep phone repair data safety",
+        "no fix no fee mobile repair pune",
+        "phone repair without password pune",
+      ],
+    },
+    hi: {
+      title:
+        "अक्सर पूछे जाने वाले प्रश्न (FAQ), 90-दिन की वारंटी व डेटा सुरक्षा | QuickFixMobile.in पुणे",
+      description:
+        "पुणे में QuickFixMobile.in डोरस्टेप पिकअप, 100% डेटा गोपनीयता (बिना पासवर्ड रिपेयर), 90 दिनों की वारंटी और नो फिक्स नो फीस गारंटी से जुड़े सभी सवालों के जवाब।",
+      keywords: [
+        "मोबाइल रिपेयर वारंटी पुणे",
+        "डोरस्टेप रिपेयर सवाल जवाब",
+        "बिना पासवर्ड मोबाइल रिपेयर",
+      ],
+    },
+    mr: {
+      title:
+        "नेहमी विचारले जाणारे प्रश्न (FAQ), ९० दिवसांची वॉरंटी आणि डेटा सुरक्षा | QuickFixMobile.in पुणे",
+      description:
+        "पुण्यात QuickFixMobile.in डोअरस्टेप पिकअप, १००% डेटा गोपनीयता (पासवर्डशिवाय दुरुस्ती), ९० दिवसांची वॉरंटी आणि नो फिक्स नो फी हमीबद्दल संपूर्ण माहिती.",
+      keywords: [
+        "मोबाईल दुरुस्ती वॉरंटी पुणे",
+        "डोअरस्टेप मोबाईल रिपेअर प्रश्न",
+        "डेटा सुरक्षितता मोबाईल रिपेअर",
+      ],
+    },
+  },
 };
 
 export interface SeoOptions {
@@ -385,7 +470,7 @@ export function getSeoMetadata({
       siteName: siteConfig.name,
       images: [
         {
-          url: `${siteUrl}${siteConfig.defaultOgImage}`,
+          url: `${siteUrl}${siteConfig.defaultOgBanner}`,
           width: 1200,
           height: 630,
           alt: `${siteConfig.name} - Pune Doorstep Mobile Repair`,
@@ -399,7 +484,7 @@ export function getSeoMetadata({
       card: "summary_large_image",
       title: entry.title,
       description: entry.description,
-      images: [`${siteUrl}${siteConfig.defaultOgImage}`],
+      images: [`${siteUrl}${siteConfig.defaultOgBanner}`],
     },
     robots: {
       index: true,
@@ -452,11 +537,11 @@ export function getCustomSeoMetadata({
   };
 
   const imageUrl =
-    image && image.trim()
+    image && image.trim() && image !== siteConfig.defaultOgImage
       ? image.startsWith("http://") || image.startsWith("https://")
         ? image
         : `${siteUrl}${image.startsWith("/") ? "" : "/"}${image}`
-      : `${siteUrl}${siteConfig.defaultOgImage}`;
+      : `${siteUrl}${siteConfig.defaultOgBanner}`;
 
   return {
     title,
@@ -620,9 +705,9 @@ export function getLocationSeoMetadata({
   };
 
   const descriptions = {
-    en: `Need fast smartphone repair in ${localityName}, Pune${zoneInfo}? Convenient doorstep pickup within ${dispatchTime}. Screen, battery, and motherboard repairs at our Sadashiv Peth lab with 90-day warranty.`,
-    hi: `${localityName}, पुणे में अपने घर से मोबाइल पिकअप करवाएं। ${dispatchTime} में पिकअप, 90 दिनों की वारंटी और नो फिक्स नो फीस।`,
-    mr: `${localityName}, पुणे येथे तुमच्या घरून फोन पिकअप. ${dispatchTime} मध्ये पिकअप, ९० दिवसांची वॉरंटी आणि मोफत व्हिजिट.`,
+    en: `Need fast smartphone repair in ${localityName}, Pune${zoneInfo}? Choose doorstep mobile pickup (${dispatchTime} dispatch) or drop off your device at our Sadashiv Peth lab for a free inspection with a 90-day warranty.`,
+    hi: `${localityName}, पुणे में मोबाइल पिकअप या सदाशिव पेठ लैब में मुफ्त जांच चुनें। ${dispatchTime} में पिकअप और 90 दिनों की वारंटी।`,
+    mr: `${localityName}, पुणे येथे मोबाईल पिकअप किंवा सदाशिव पेठ लॅबमध्ये मोफत तपासणी निवडा. ${dispatchTime} मध्ये पिकअप आणि ९० दिवसांची वॉरंटी.`,
   };
 
   return getCustomSeoMetadata({
@@ -761,9 +846,9 @@ export function getLocationsHubSeoMetadata({
   };
 
   const descriptions = {
-    en: "Find certified doorstep mobile repair pickup across 30+ Pune localities in West, East, Central, South, and PCMC Pune. Rapid 15-40 min pickup, genuine OEM parts, and 90-day warranty.",
-    hi: "पश्चिम, पूर्व, मध्य, दक्षिण और PCMC पुणे के 30+ इलाकों में प्रमाणित डोरस्टेप मोबाइल रिपेयर पिकअप। 15-40 मिनट में पिकअप, OEM पार्ट्स और 90 दिनों की वारंटी।",
-    mr: "पश्चिम, पूर्व, मध्य, दक्षिण आणि PCMC पुण्यातील ३०+ भागांमध्ये प्रमाणित डोअरस्टेप मोबाईल दुरुस्ती पिकअप. १५-४० मिनिटांत पिकअप, OEM पार्ट्स आणि ९० दिवसांची वॉरंटी.",
+    en: "Free doorstep mobile pickup across 15 areas within 2km of Sadashiv Peth, nominal-fee mobile pickup across Pune & PCMC, and free device drop-off inspection at our Sadashiv Peth lab with a 90-day warranty.",
+    hi: "सदाशिव पेठ के 2 किमी दायरे के 15 इलाकों में मुफ्त डोरस्टेप मोबाइल पिकअप, अन्य पुणे क्षेत्रों में मामूली पिकअप शुल्क और सदाशिव पेठ शॉप पर मुफ्त जांच।",
+    mr: "सदाशिव पेठेच्या २ किमी परिसरातील १५ भागांत मोफत डोअरस्टेप मोबाईल पिकअप, इतर पुणे भागांत नाममात्र पिकअप आणि सदाशिव पेठ शॉपमध्ये मोफत तपासणी.",
   };
 
   return getCustomSeoMetadata({

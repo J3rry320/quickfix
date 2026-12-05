@@ -37,10 +37,18 @@ export interface IRepairRequestWarranty {
   notes?: string;
 }
 
+export interface IRepairRequestServiceItem {
+  serviceId?: Types.ObjectId | string;
+  name: string;
+  slug?: string;
+  price?: number;
+}
+
 export interface IRepairRequest extends Document {
   bookingReference: string;
   customer: IRepairRequestCustomer;
   device: IRepairRequestDevice;
+  services?: IRepairRequestServiceItem[];
   service?: Types.ObjectId | string;
   issueDescription: string;
   serviceMode: "doorstep" | "pickup_drop" | "walk_in";
@@ -102,6 +110,26 @@ const RepairRequestSchema = new Schema<IRepairRequest>(
         trim: true,
       },
     },
+    services: [
+      {
+        serviceId: {
+          type: Schema.Types.Mixed,
+        },
+        name: {
+          type: String,
+          required: true,
+          trim: true,
+        },
+        slug: {
+          type: String,
+          trim: true,
+        },
+        price: {
+          type: Number,
+          min: 0,
+        },
+      },
+    ],
     service: {
       type: Schema.Types.Mixed,
       trim: true,

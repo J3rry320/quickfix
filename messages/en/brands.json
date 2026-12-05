@@ -149,10 +149,31 @@
       "title": "Repair Services & Pricing for {modelName}",
       "subtitle": "Upfront, model-specific repair costs. Pricing includes doorstep technician visit and 90-day warranty.",
       "bookService": "Book This Repair →",
+      "bundleCta": "Bundle 2+ Repairs (Save 10%)",
       "estTime": "Est. Time",
       "mins": "{minutes} mins",
       "warranty": "Warranty",
       "daysWarranty": "{days} Days"
+    },
+    "process": {
+      "title": "How {modelName} Doorstep Pickup & Repair Works",
+      "subtitle": "Free doorstep pickup within 2km of Sadashiv Peth, nominal mobile pickup across Pune, or free shop drop-off inspection."
+    },
+    "faqs": {
+      "title": "Frequently Asked Questions — {brandName} {modelName} Repair in Pune",
+      "q1": "How much does {brandName} {modelName} repair cost in Pune?",
+      "a1": "Certified repairs for the {brandName} {modelName} start from ₹{minPrice} depending on the component (charging port, battery, camera, or OLED/LCD screen replacement). Doorstep pickup and same-day return are free within 2km of our Sadashiv Peth shop; for other Pune areas, a nominal mobile pickup charge applies (confirmed on call), or you can drop off your device at Sadashiv Peth for a free inspection.",
+      "q2": "Will my data be safe during {modelName} screen or battery replacement?",
+      "a2": "Yes, 100%. We strictly follow a Zero-Passcode Policy. You never share your lock-screen PIN or wipe your {modelName}. Repairs are performed inside our ESD-safe Sadashiv Peth cleanroom lab with zero access to your photos, chats, or apps.",
+      "q3": "How long does {modelName} pickup and repair take in Pune?",
+      "a3": "Our verified technician arrives within 15–40 minutes for doorstep pickup, or you can walk in directly at Sadashiv Peth for a free inspection. Actual lab repair takes approximately 25–45 minutes, with same-day return delivery.",
+      "q4": "What warranty is included on {brandName} {modelName} spare parts?",
+      "a4": "All OEM-grade screens, batteries, and replacement modules installed on your {modelName} include a 90-day hassle-free replacement warranty with a digital invoice."
+    },
+    "areas": {
+      "title": "Free Doorstep {modelName} Pickup (2km of Sadashiv Peth) & Pune Service Areas",
+      "subtitle": "Free doorstep pickup across 15 areas within 2km of Sadashiv Peth, nominal mobile pickup across Pune, or free shop drop-off inspection:",
+      "viewAll": "View All Pune Areas →"
     },
     "siblings": {
       "title": "Other {brandName} Models We Repair",

@@ -1,4 +1,4 @@
-import SectionHeader from "@/components/landing/SectionHeader";
+import { SectionHeader } from "@/components/ui";
 import AspectBox from "@/components/ui/AspectBox";
 import { Check, ShieldCheck, Sparkles, X } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -14,10 +14,7 @@ function GuaranteeCard({ t }: { t: TranslationFn }) {
           aspectRatio="16/9"
           src="/assets/images/workbench.webp"
           alt={t("workbenchAlt")}
-          // badge={t("workbenchBadge")}
           fallbackType="lab"
-          // title={t("workbenchTitle")}
-          // label={t("workbenchLabel")}
           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 33vw, 380px"
           className="mb-4 shadow-2xs"
         />
@@ -28,33 +25,9 @@ function GuaranteeCard({ t }: { t: TranslationFn }) {
             {t("guaranteeTitle")}
           </h3>
         </div>
-        <p className="text-xs text-text-muted font-body mb-4 leading-relaxed">
+        <p className="text-xs sm:text-sm text-text-secondary font-body leading-relaxed">
           {t("guaranteeDesc")}
         </p>
-
-        <div className="space-y-2.5 pt-3 border-t border-border-default/60 text-xs">
-          <div className="flex items-center gap-2 text-tech-slate font-semibold">
-            <Check className="h-4 w-4 text-flash-orange shrink-0" />
-            <span>{t("point1")}</span>
-          </div>
-          <div className="flex items-center gap-2 text-tech-slate font-semibold">
-            <Check className="h-4 w-4 text-flash-orange shrink-0" />
-            <span>{t("point2")}</span>
-          </div>
-          <div className="flex items-center gap-2 text-tech-slate font-semibold">
-            <Check className="h-4 w-4 text-flash-orange shrink-0" />
-            <span>{t("point3")}</span>
-          </div>
-          <div className="flex items-center gap-2 text-tech-slate font-semibold">
-            <Check className="h-4 w-4 text-flash-orange shrink-0" />
-            <span>{t("point4")}</span>
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-5 pt-3 border-t border-border-default/60 flex items-center gap-2 text-xs font-bold text-flash-orange">
-        <ShieldCheck className="h-4 w-4 shrink-0" />
-        <span>{t("privacyGuaranteed")}</span>
       </div>
     </div>
   );

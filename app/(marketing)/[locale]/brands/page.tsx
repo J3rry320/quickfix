@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Smartphone, ArrowRight, ShieldCheck, Clock, Zap, Phone } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { getBrandsHubSeoMetadata, siteConfig } from "@/config/seo";
@@ -11,6 +11,7 @@ import {
   Container,
   Section,
   CTABlock,
+  HeroActions,
   PageHero,
   BrandLogo,
 } from "@/components/ui";
@@ -78,6 +79,7 @@ export default async function BrandsHubPage({
   }
 
   const siteUrl = siteConfig.url.replace(/\/$/, "");
+  const tCommon = await getTranslations({ locale, namespace: "Common" });
   const breadcrumbSchema = getBreadcrumbSchema([
     { name: t("breadcrumbs.home"), url: `${siteUrl}/${locale}` },
     { name: t("breadcrumbs.brands"), url: `${siteUrl}/${locale}/brands` },
@@ -115,50 +117,13 @@ export default async function BrandsHubPage({
         title={t("hero.title")}
         subtitle={t("hero.subtitle")}
         align="center"
-        highlights={[
-          {
-            icon: Smartphone,
-            label: t("hero.highlights.brands"),
-            value: t("hero.highlights.brandsCount", { count: brands.length }),
-            color: "text-flash-orange-text",
-          },
-          {
-            icon: Zap,
-            label: t("hero.highlights.models"),
-            value: t("hero.highlights.modelsCount", { count: allModels.length }),
-            color: "text-electric-amber-text",
-          },
-          {
-            icon: Clock,
-            label: t("hero.highlights.turnaround"),
-            value: t("hero.highlights.turnaroundVal"),
-            color: "text-info",
-          },
-          {
-            icon: ShieldCheck,
-            label: t("hero.highlights.warranty"),
-            value: t("hero.highlights.warrantyVal"),
-            color: "text-success-text",
-          },
-        ]}
         actions={
-          <div className="flex flex-wrap items-center justify-center gap-3.5">
-            <Link
-              href="/book-repair"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-flash-orange px-7 py-3.5 text-sm font-extrabold text-clean-white shadow-lg shadow-flash-orange/20 hover:bg-flash-orange-hover active:scale-95 transition-all cursor-pointer"
-            >
-              <span>Schedule Doorstep Repair</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-
-            <a
-              href={`tel:${contactConfig.phone.value}`}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-clean-white border border-border-strong text-tech-slate px-6 py-3.5 text-sm font-extrabold hover:bg-mist-gray active:scale-95 transition-all cursor-pointer shadow-2xs"
-            >
-              <Phone className="h-4 w-4 text-flash-orange" />
-              <span>Call Helpline: {contactConfig.phone.display}</span>
-            </a>
-          </div>
+          <HeroActions
+            primaryHref="/book-repair"
+            primaryLabel={tCommon("actions.bookRepair")}
+            secondaryLabel={`${tCommon("actions.callNow")}: ${contactConfig.phone.display}`}
+            centered
+          />
         }
       />
 
@@ -167,7 +132,6 @@ export default async function BrandsHubPage({
         initialBrands={brands}
         title={t("showcase.title")}
         subtitle={t("showcase.subtitle")}
-        badge={t("showcase.badge")}
         variant="white"
         showBorder={true}
       />
@@ -219,9 +183,8 @@ export default async function BrandsHubPage({
                       </div>
 
                       {brand.isPopular && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-flash-orange/10 px-2.5 py-0.5 text-3xs font-extrabold uppercase tracking-wider text-flash-orange-text border border-flash-orange/20 shrink-0">
-                          <span className="h-1.5 w-1.5 rounded-full bg-flash-orange animate-pulse" />
-                          <span>{t("directory.popularBadge")}</span>
+                        <span className="inline-flex items-center rounded-full bg-flash-orange/10 px-2.5 py-0.5 text-3xs font-extrabold uppercase tracking-wider text-flash-orange-text border border-flash-orange/20 shrink-0">
+                          {t("directory.popularBadge")}
                         </span>
                       )}
                     </div>
@@ -265,7 +228,6 @@ export default async function BrandsHubPage({
           brands={supportedPopularBrands}
           allBrandsLabel={t("popularModels.allBrands")}
           showBrandFilter={true}
-          badge={t("popularModels.badge")}
           title={t("popularModels.title")}
           subtitle={t("popularModels.subtitle")}
           sectionVariant="white"

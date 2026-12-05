@@ -34,11 +34,11 @@ export default function PageHero({
 
   return (
     <section
-      className={`relative overflow-hidden bg-gradient-to-b from-mist-gray/90 via-clean-white to-clean-white border-b border-border-default pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pb-20 ${className}`}
+      className={`relative overflow-hidden bg-gradient-to-b from-mist-gray/90 via-clean-white to-clean-white border-b border-border-default pt-6 pb-8 sm:pt-10 sm:pb-14 lg:pb-16 ${className}`}
     >
       <Container>
         {breadcrumbs && breadcrumbs.length > 0 && (
-          <div className={`mb-6 sm:mb-8 ${isCentered ? "flex justify-center" : ""}`}>
+          <div className={`mb-4 sm:mb-6 ${isCentered ? "flex justify-center" : ""}`}>
             <Breadcrumbs items={breadcrumbs} />
           </div>
         )}
@@ -46,11 +46,11 @@ export default function PageHero({
         {isCentered ? (
           /* Centered Single-Column Layout */
           <div className="mx-auto max-w-3xl text-center">
-            <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-tech-slate">
+            <h1 className="font-heading text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-tech-slate">
               {title}
             </h1>
             {subtitle && (
-              <p className="mt-4 sm:mt-5 text-base sm:text-lg text-text-muted leading-relaxed">
+              <p className="mt-3 sm:mt-5 text-sm sm:text-base lg:text-lg text-text-secondary leading-relaxed">
                 {subtitle}
               </p>
             )}
@@ -89,12 +89,12 @@ export default function PageHero({
           /* Left-Aligned / Two-Column Responsive Layout */
           <div className={media ? "grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center" : "max-w-4xl"}>
             <div className={media ? "lg:col-span-7" : "w-full"}>
-              <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-tech-slate">
+              <h1 className="font-heading text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-tech-slate">
                 {title}
               </h1>
 
               {subtitle && (
-                <p className="mt-4 sm:mt-5 text-base sm:text-lg text-text-muted leading-relaxed">
+                <p className="mt-3 sm:mt-5 text-sm sm:text-base lg:text-lg text-text-secondary leading-relaxed">
                   {subtitle}
                 </p>
               )}

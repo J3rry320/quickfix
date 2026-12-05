@@ -1,165 +1,153 @@
 [
   {
-    "slug": "kothrud",
-    "name": "Kothrud",
-    "zone": "West Pune",
-    "dispatchTime": "25 Mins",
-    "pincode": "411038",
-    "landmark": "Near MIT College / Karve Statue",
-    "popularNeighborhoods": ["Karve Nagar", "Paud Road", "Mayur Colony", "Dahanukar Colony", "Vanaz"]
+    "slug": "sadashiv-peth",
+    "name": "Sadashiv Peth",
+    "zone": "Central Pune (2km Free Zone)",
+    "dispatchTime": "10 Mins",
+    "pincode": "411030",
+    "landmark": "Shop No. 3, Purva Plaza, Near SP College (Central Lab & Hub)",
+    "popularNeighborhoods": ["Tilak Road", "Kumthekar Road", "Perugate", "Vijayanagar Colony", "Chitrashala Chowk"],
+    "isFreePickupZone": true
   },
   {
-    "slug": "karve-nagar",
-    "name": "Karve Nagar",
-    "zone": "West Pune",
-    "dispatchTime": "25 Mins",
-    "pincode": "411052",
-    "landmark": "Near Cummins College / Alankar Police Station",
-    "popularNeighborhoods": ["Hingne Budruk", "Warje Malwadi", "Dahanukar Colony", "Pratibha Nagar"]
+    "slug": "navi-peth",
+    "name": "Navi Peth",
+    "zone": "Central Pune (2km Free Zone)",
+    "dispatchTime": "10 Mins",
+    "pincode": "411030",
+    "landmark": "Near Patrakar Bhavan / Vaikunth Road / LBS Road",
+    "popularNeighborhoods": ["LBS Road", "Alka Talkies Chowk", "Ganjwe Chowk", "Mhatre Bridge Approach"],
+    "isFreePickupZone": true
   },
   {
-    "slug": "baner",
-    "name": "Baner",
-    "zone": "West Pune",
-    "dispatchTime": "30 Mins",
-    "pincode": "411045",
-    "landmark": "Near Balewadi High Street",
-    "popularNeighborhoods": ["Balewadi", "Baner-Pashan Link Road", "Aundh", "Pashan", "Sutarwadi"]
+    "slug": "narayan-peth",
+    "name": "Narayan Peth",
+    "zone": "Central Pune (2km Free Zone)",
+    "dispatchTime": "12 Mins",
+    "pincode": "411030",
+    "landmark": "Near Ramanbaug School / Kesari Wada / Laxmi Road",
+    "popularNeighborhoods": ["Laxmi Road", "Kelkar Road", "Appa Balwant Chowk", "Omkareshwar Temple Road"],
+    "isFreePickupZone": true
   },
   {
-    "slug": "balewadi",
-    "name": "Balewadi",
-    "zone": "West Pune",
-    "dispatchTime": "30 Mins",
-    "pincode": "411045",
-    "landmark": "Near Balewadi High Street & Shiv Chhatrapati Sports Complex",
-    "popularNeighborhoods": ["High Street", "Balewadi Stadium Road", "Laxmi Nagar", "Mhalunge"]
+    "slug": "shaniwar-peth",
+    "name": "Shaniwar Peth",
+    "zone": "Central Pune (2km Free Zone)",
+    "dispatchTime": "12 Mins",
+    "pincode": "411030",
+    "landmark": "Near Shaniwar Wada / Omkareshwar Bridge",
+    "popularNeighborhoods": ["Bajirao Road", "Shaniwar Wada", "Ahilyadevi High School", "Hasabnis Bakhal"],
+    "isFreePickupZone": true
   },
   {
-    "slug": "pashan",
-    "name": "Pashan",
-    "zone": "West Pune",
-    "dispatchTime": "25 Mins",
-    "pincode": "411021",
-    "landmark": "Near Pashan Lake / Abhinav School",
-    "popularNeighborhoods": ["Sutarwadi", "Pashan Circle", "Sus Road", "Someshwarwadi"]
+    "slug": "budhwar-peth",
+    "name": "Budhwar Peth",
+    "zone": "Central Pune (2km Free Zone)",
+    "dispatchTime": "12 Mins",
+    "pincode": "411002",
+    "landmark": "Near Dagdusheth Halwai Ganpati Temple / Appa Balwant Chowk",
+    "popularNeighborhoods": ["Appa Balwant Chowk", "Tapkir Galli", "Laxmi Road Market", "Hutatma Chowk"],
+    "isFreePickupZone": true
   },
   {
-    "slug": "aundh",
-    "name": "Aundh",
-    "zone": "West Pune",
-    "dispatchTime": "25 Mins",
-    "pincode": "411007",
-    "landmark": "Near Bremen Chowk / Westend Mall",
-    "popularNeighborhoods": ["Parihar Chowk", "Sindh Colony", "Chavan Nagar", "Spicer College Road"]
+    "slug": "shukrawar-peth",
+    "name": "Shukrawar Peth",
+    "zone": "Central Pune (2km Free Zone)",
+    "dispatchTime": "12 Mins",
+    "pincode": "411002",
+    "landmark": "Near Tulshibaug / Raja Dinkar Kelkar Museum / Bajirao Road",
+    "popularNeighborhoods": ["Tulshibaug", "Bajirao Road", "Subhash Nagar", "Chinchechi Talim"],
+    "isFreePickupZone": true
   },
   {
-    "slug": "bavdhan",
-    "name": "Bavdhan",
-    "zone": "West Pune",
-    "dispatchTime": "30 Mins",
-    "pincode": "411021",
-    "landmark": "Near Chandani Chowk / Windmill Village",
-    "popularNeighborhoods": ["Bavdhan Khurd", "Bavdhan Budruk", "NDA Road", "Pashan Lake Area"]
+    "slug": "kasba-peth",
+    "name": "Kasba Peth",
+    "zone": "Central Pune (2km Free Zone)",
+    "dispatchTime": "15 Mins",
+    "pincode": "411011",
+    "landmark": "Near Kasba Ganpati Mandir / Lal Mahal / Phadke Haud",
+    "popularNeighborhoods": ["Kasba Ganpati", "Kumbharwada", "Sattoti Chowk", "Surya Hospital Road"],
+    "isFreePickupZone": true
   },
   {
-    "slug": "wakad",
-    "name": "Wakad",
-    "zone": "West Pune",
-    "dispatchTime": "30 Mins",
-    "pincode": "411057",
-    "landmark": "Near Dange Chowk / Datta Mandir",
-    "popularNeighborhoods": ["Hinjawadi Link Road", "Pimple Saudagar", "Thergaon", "Bhujbal Chowk"]
+    "slug": "mandai",
+    "name": "Mandai",
+    "zone": "Central Pune (2km Free Zone)",
+    "dispatchTime": "12 Mins",
+    "pincode": "411002",
+    "landmark": "Near Mahatma Phule Mandai / Mandai Metro Station",
+    "popularNeighborhoods": ["Mahatma Phule Mandai", "Tulshibaug Market", "Shahu Chowk", "Bohri Ali"],
+    "isFreePickupZone": true
   },
   {
-    "slug": "hinjawadi",
-    "name": "Hinjawadi IT Park",
-    "zone": "West Pune",
-    "dispatchTime": "35 Mins",
-    "pincode": "411057",
-    "landmark": "Phase 1, 2 & 3 Tech Parks (Wipro / Infosys Circle)",
-    "popularNeighborhoods": ["Phase 1 Tech Hub", "Phase 2 Quadron", "Phase 3 Megapolis", "Maan", "Marunji"]
+    "slug": "deccan-gymkhana",
+    "name": "Deccan Gymkhana",
+    "zone": "Central Pune (2km Free Zone)",
+    "dispatchTime": "15 Mins",
+    "pincode": "411004",
+    "landmark": "Near Goodluck Chowk / Deccan Metro Station / JM Road",
+    "popularNeighborhoods": ["JM Road", "FC Road", "Prabhat Road", "Bhandarkar Road", "Pulachi Wadi"],
+    "isFreePickupZone": true
   },
   {
-    "slug": "pimple-saudagar",
-    "name": "Pimple Saudagar",
-    "zone": "West Pune",
-    "dispatchTime": "35 Mins",
-    "pincode": "411027",
-    "landmark": "Near Govind Garden / Roseland Residency",
-    "popularNeighborhoods": ["Pimple Nilakh", "Rahatani", "Shitole Nagar", "Kunhal Park"]
+    "slug": "erandwane",
+    "name": "Erandwane",
+    "zone": "Central Pune (2km Free Zone)",
+    "dispatchTime": "15 Mins",
+    "pincode": "411004",
+    "landmark": "Near Nal Stop / Deenanath Mangeshkar Hospital / Karve Road",
+    "popularNeighborhoods": ["Nal Stop", "Law College Road", "Prabhat Road", "Patwardhan Baug", "Mehendale Garage"],
+    "isFreePickupZone": true
   },
   {
-    "slug": "viman-nagar",
-    "name": "Viman Nagar",
-    "zone": "East Pune",
-    "dispatchTime": "30 Mins",
-    "pincode": "411014",
-    "landmark": "Near Phoenix Marketcity / Symbiosis",
-    "popularNeighborhoods": ["Kalyani Nagar", "Tingre Nagar", "Airport Road", "Sakore Nagar"]
+    "slug": "dattawadi",
+    "name": "Dattawadi",
+    "zone": "Central Pune (2km Free Zone)",
+    "dispatchTime": "15 Mins",
+    "pincode": "411030",
+    "landmark": "Near Mhatre Bridge / Sinhagad Road Junction",
+    "popularNeighborhoods": ["Mhatre Bridge", "Rohan Kritika", "Sinhagad Road Start", "Parvati Industrial Estate"],
+    "isFreePickupZone": true
   },
   {
-    "slug": "kalyani-nagar",
-    "name": "Kalyani Nagar",
-    "zone": "East Pune",
-    "dispatchTime": "30 Mins",
-    "pincode": "411006",
-    "landmark": "Near Bishop's School / Jogger's Park",
-    "popularNeighborhoods": ["Cerebrum IT Park", "East Avenue", "Shastri Nagar", "Yerawada"]
+    "slug": "parvati-paytha",
+    "name": "Parvati Paytha",
+    "zone": "Central Pune (2km Free Zone)",
+    "dispatchTime": "15 Mins",
+    "pincode": "411009",
+    "landmark": "Near Parvati Hill Steps / Sarasbaug / Mitramandal Chowk",
+    "popularNeighborhoods": ["Parvati Darshan", "Mitramandal Colony", "Sarasbaug Road", "Laxminagar Parvati"],
+    "isFreePickupZone": true
   },
   {
-    "slug": "kharadi",
-    "name": "Kharadi IT Hub",
-    "zone": "East Pune",
-    "dispatchTime": "35 Mins",
-    "pincode": "411014",
-    "landmark": "Near EON Free Zone / World Trade Center",
-    "popularNeighborhoods": ["EON IT Park", "Chandan Nagar", "Thite Nagar", "Yashwant Nagar"]
+    "slug": "swargate",
+    "name": "Swargate",
+    "zone": "Central Pune (2km Free Zone)",
+    "dispatchTime": "15 Mins",
+    "pincode": "411042",
+    "landmark": "Near Swargate Bus Station & Metro Hub / Jedhe Chowk",
+    "popularNeighborhoods": ["Sarasbaug", "Jedhe Chowk", "Mukund Nagar", "Ghorpade Peth", "Nehru Stadium"],
+    "isFreePickupZone": true
   },
   {
-    "slug": "magarpatta",
-    "name": "Magarpatta City",
-    "zone": "East Pune",
-    "dispatchTime": "35 Mins",
-    "pincode": "411028",
-    "landmark": "Near Cybercity Towers / Seasons Mall",
-    "popularNeighborhoods": ["Cybercity", "Destination Centre", "Mundhwa", "Keshav Nagar"]
+    "slug": "lokmanya-nagar",
+    "name": "Lokmanya Nagar",
+    "zone": "Central Pune (2km Free Zone)",
+    "dispatchTime": "10 Mins",
+    "pincode": "411030",
+    "landmark": "Near Dandekar Bridge / LBS Road / SP College Back Gate",
+    "popularNeighborhoods": ["Dandekar Bridge", "LBS Road", "Sadashiv Peth West", "Sarasbaug Link"],
+    "isFreePickupZone": true
   },
   {
-    "slug": "hadapsar",
-    "name": "Hadapsar",
-    "zone": "East Pune",
-    "dispatchTime": "35 Mins",
-    "pincode": "411028",
-    "landmark": "Near Gadital / Gliding Centre",
-    "popularNeighborhoods": ["Magarpatta City", "Amanora Park Town", "Fatima Nagar", "Sasane Nagar"]
-  },
-  {
-    "slug": "dhanori",
-    "name": "Dhanori",
-    "zone": "East Pune",
-    "dispatchTime": "35 Mins",
-    "pincode": "411015",
-    "landmark": "Near Tingre Nagar / Dhanori Jakat Naka",
-    "popularNeighborhoods": ["Tingre Nagar", "Vishrantwadi Road", "Gokul Nagar", "Lohegaon Link"]
-  },
-  {
-    "slug": "vishrantwadi",
-    "name": "Vishrantwadi",
-    "zone": "East Pune",
-    "dispatchTime": "30 Mins",
-    "pincode": "411015",
-    "landmark": "Near Vishrantwadi Chowk / Alandi Road",
-    "popularNeighborhoods": ["Shanti Nagar", "Tingre Nagar", "Kasturba Housing", "Phule Nagar"]
-  },
-  {
-    "slug": "wagholi",
-    "name": "Wagholi",
-    "zone": "East Pune",
-    "dispatchTime": "40 Mins",
-    "pincode": "412207",
-    "landmark": "Near Lexicon School / Wagheshwar Temple",
-    "popularNeighborhoods": ["Bakori Road", "Ivy Estate", "Ubale Nagar", "Kesnand Road"]
+    "slug": "rajendra-nagar",
+    "name": "Rajendra Nagar",
+    "zone": "Central Pune (2km Free Zone)",
+    "dispatchTime": "12 Mins",
+    "pincode": "411030",
+    "landmark": "Near Mhatre Bridge / Navi Peth / LBS Road",
+    "popularNeighborhoods": ["Navi Peth Link", "Mhatre Bridge East", "Vaikunth Road", "Lokmanya Nagar"],
+    "isFreePickupZone": true
   },
   {
     "slug": "shivajinagar",
@@ -167,26 +155,19 @@
     "zone": "Central Pune",
     "dispatchTime": "20 Mins",
     "pincode": "411005",
-    "landmark": "Near Pune Station / COEP Hostel",
-    "popularNeighborhoods": ["FC Road", "Model Colony", "JM Road", "Deccan Gymkhana"]
+    "landmark": "Near Pune Municipal Corporation / COEP / JM Road",
+    "popularNeighborhoods": ["Model Colony", "JM Road", "Ghole Road", " Wakdewadi"],
+    "isFreePickupZone": false
   },
   {
     "slug": "fc-road-deccan",
-    "name": "FC Road / Deccan",
+    "name": "FC Road",
     "zone": "Central Pune",
     "dispatchTime": "20 Mins",
     "pincode": "411004",
     "landmark": "Near Fergusson College / Goodluck Cafe",
-    "popularNeighborhoods": ["Fergusson College Road", "Deccan Gymkhana", "Ghole Road", "Bhandarkar Road"]
-  },
-  {
-    "slug": "sadashiv-peth",
-    "name": "Sadashiv Peth",
-    "zone": "Central Pune",
-    "dispatchTime": "15 Mins",
-    "pincode": "411030",
-    "landmark": "Shop No. 3, Purva Plaza, Near SP College (Dispatch Hub)",
-    "popularNeighborhoods": ["Navi Peth", "Shukrawar Peth", "Swargate", "Tilak Road", "Kumthekar Road"]
+    "popularNeighborhoods": ["Fergusson College Road", "Ghole Road", "Bhandarkar Road", "Model Colony"],
+    "isFreePickupZone": false
   },
   {
     "slug": "camp-mg-road",
@@ -195,16 +176,8 @@
     "dispatchTime": "25 Mins",
     "pincode": "411001",
     "landmark": "Near Aurora Towers / West End / East Street",
-    "popularNeighborhoods": ["MG Road", "East Street", "Dastur Meher Road", "Cantonment"]
-  },
-  {
-    "slug": "swargate",
-    "name": "Swargate",
-    "zone": "Central Pune",
-    "dispatchTime": "20 Mins",
-    "pincode": "411042",
-    "landmark": "Near Swargate Bus Station / Jedhe Chowk",
-    "popularNeighborhoods": ["Sarasbaug", "Parvati", "Mukund Nagar", "Laxmi Road"]
+    "popularNeighborhoods": ["MG Road", "East Street", "Dastur Meher Road", "Cantonment"],
+    "isFreePickupZone": false
   },
   {
     "slug": "sb-road",
@@ -213,52 +186,238 @@
     "dispatchTime": "20 Mins",
     "pincode": "411016",
     "landmark": "Near Symbiosis College / ICC Tech Towers / JW Marriott",
-    "popularNeighborhoods": ["Model Colony", "Gokhale Nagar", "Chaturshringi", "Bahiratwadi"]
+    "popularNeighborhoods": ["Model Colony", "Gokhale Nagar", "Chaturshringi", "Bahiratwadi"],
+    "isFreePickupZone": false
+  },
+  {
+    "slug": "kothrud",
+    "name": "Kothrud",
+    "zone": "West Pune",
+    "dispatchTime": "25 Mins",
+    "pincode": "411038",
+    "landmark": "Near MIT College / Karve Statue",
+    "popularNeighborhoods": ["Karve Nagar", "Paud Road", "Mayur Colony", "Dahanukar Colony", "Vanaz"],
+    "isFreePickupZone": false
+  },
+  {
+    "slug": "karve-nagar",
+    "name": "Karve Nagar",
+    "zone": "West Pune",
+    "dispatchTime": "25 Mins",
+    "pincode": "411052",
+    "landmark": "Near Cummins College / Alankar Police Station",
+    "popularNeighborhoods": ["Hingne Budruk", "Warje Malwadi", "Dahanukar Colony", "Pratibha Nagar"],
+    "isFreePickupZone": false
+  },
+  {
+    "slug": "baner",
+    "name": "Baner",
+    "zone": "West Pune",
+    "dispatchTime": "30 Mins",
+    "pincode": "411045",
+    "landmark": "Near Balewadi High Street",
+    "popularNeighborhoods": ["Balewadi", "Baner-Pashan Link Road", "Aundh", "Pashan", "Sutarwadi"],
+    "isFreePickupZone": false
+  },
+  {
+    "slug": "balewadi",
+    "name": "Balewadi",
+    "zone": "West Pune",
+    "dispatchTime": "30 Mins",
+    "pincode": "411045",
+    "landmark": "Near Balewadi High Street & Shiv Chhatrapati Sports Complex",
+    "popularNeighborhoods": ["High Street", "Balewadi Stadium Road", "Laxmi Nagar", "Mhalunge"],
+    "isFreePickupZone": false
+  },
+  {
+    "slug": "pashan",
+    "name": "Pashan",
+    "zone": "West Pune",
+    "dispatchTime": "25 Mins",
+    "pincode": "411021",
+    "landmark": "Near Pashan Lake / Abhinav School",
+    "popularNeighborhoods": ["Sutarwadi", "Pashan Circle", "Sus Road", "Someshwarwadi"],
+    "isFreePickupZone": false
+  },
+  {
+    "slug": "aundh",
+    "name": "Aundh",
+    "zone": "West Pune",
+    "dispatchTime": "25 Mins",
+    "pincode": "411007",
+    "landmark": "Near Bremen Chowk / Westend Mall",
+    "popularNeighborhoods": ["Parihar Chowk", "Sindh Colony", "Chavan Nagar", "Spicer College Road"],
+    "isFreePickupZone": false
+  },
+  {
+    "slug": "bavdhan",
+    "name": "Bavdhan",
+    "zone": "West Pune",
+    "dispatchTime": "30 Mins",
+    "pincode": "411021",
+    "landmark": "Near Chandani Chowk / Windmill Village",
+    "popularNeighborhoods": ["Bavdhan Khurd", "Bavdhan Budruk", "NDA Road", "Pashan Lake Area"],
+    "isFreePickupZone": false
+  },
+  {
+    "slug": "wakad",
+    "name": "Wakad",
+    "zone": "West Pune",
+    "dispatchTime": "35 Mins",
+    "pincode": "411057",
+    "landmark": "Near Dange Chowk / Datta Mandir",
+    "popularNeighborhoods": ["Hinjawadi Link Road", "Pimple Saudagar", "Thergaon", "Bhujbal Chowk"],
+    "isFreePickupZone": false
+  },
+  {
+    "slug": "hinjawadi",
+    "name": "Hinjawadi IT Park",
+    "zone": "West Pune",
+    "dispatchTime": "40 Mins",
+    "pincode": "411057",
+    "landmark": "Phase 1, 2 & 3 Tech Parks (Wipro / Infosys Circle)",
+    "popularNeighborhoods": ["Phase 1 Tech Hub", "Phase 2 Quadron", "Phase 3 Megapolis", "Maan", "Marunji"],
+    "isFreePickupZone": false
+  },
+  {
+    "slug": "pimple-saudagar",
+    "name": "Pimple Saudagar",
+    "zone": "West Pune",
+    "dispatchTime": "35 Mins",
+    "pincode": "411027",
+    "landmark": "Near Govind Garden / Roseland Residency",
+    "popularNeighborhoods": ["Pimple Nilakh", "Rahatani", "Shitole Nagar", "Kunhal Park"],
+    "isFreePickupZone": false
+  },
+  {
+    "slug": "viman-nagar",
+    "name": "Viman Nagar",
+    "zone": "East Pune",
+    "dispatchTime": "30 Mins",
+    "pincode": "411014",
+    "landmark": "Near Phoenix Marketcity / Symbiosis",
+    "popularNeighborhoods": ["Kalyani Nagar", "Tingre Nagar", "Airport Road", "Sakore Nagar"],
+    "isFreePickupZone": false
+  },
+  {
+    "slug": "kalyani-nagar",
+    "name": "Kalyani Nagar",
+    "zone": "East Pune",
+    "dispatchTime": "30 Mins",
+    "pincode": "411006",
+    "landmark": "Near Bishop's School / Jogger's Park",
+    "popularNeighborhoods": ["Cerebrum IT Park", "East Avenue", "Shastri Nagar", "Yerawada"],
+    "isFreePickupZone": false
+  },
+  {
+    "slug": "kharadi",
+    "name": "Kharadi IT Hub",
+    "zone": "East Pune",
+    "dispatchTime": "35 Mins",
+    "pincode": "411014",
+    "landmark": "Near EON Free Zone / World Trade Center",
+    "popularNeighborhoods": ["EON IT Park", "Chandan Nagar", "Thite Nagar", "Yashwant Nagar"],
+    "isFreePickupZone": false
+  },
+  {
+    "slug": "magarpatta",
+    "name": "Magarpatta City",
+    "zone": "East Pune",
+    "dispatchTime": "35 Mins",
+    "pincode": "411028",
+    "landmark": "Near Cybercity Towers / Seasons Mall",
+    "popularNeighborhoods": ["Cybercity", "Destination Centre", "Mundhwa", "Keshav Nagar"],
+    "isFreePickupZone": false
+  },
+  {
+    "slug": "hadapsar",
+    "name": "Hadapsar",
+    "zone": "East Pune",
+    "dispatchTime": "35 Mins",
+    "pincode": "411028",
+    "landmark": "Near Gadital / Gliding Centre",
+    "popularNeighborhoods": ["Magarpatta City", "Amanora Park Town", "Fatima Nagar", "Sasane Nagar"],
+    "isFreePickupZone": false
+  },
+  {
+    "slug": "dhanori",
+    "name": "Dhanori",
+    "zone": "East Pune",
+    "dispatchTime": "35 Mins",
+    "pincode": "411015",
+    "landmark": "Near Tingre Nagar / Dhanori Jakat Naka",
+    "popularNeighborhoods": ["Tingre Nagar", "Vishrantwadi Road", "Gokul Nagar", "Lohegaon Link"],
+    "isFreePickupZone": false
+  },
+  {
+    "slug": "vishrantwadi",
+    "name": "Vishrantwadi",
+    "zone": "East Pune",
+    "dispatchTime": "30 Mins",
+    "pincode": "411015",
+    "landmark": "Near Vishrantwadi Chowk / Alandi Road",
+    "popularNeighborhoods": ["Shanti Nagar", "Tingre Nagar", "Kasturba Housing", "Phule Nagar"],
+    "isFreePickupZone": false
+  },
+  {
+    "slug": "wagholi",
+    "name": "Wagholi",
+    "zone": "East Pune",
+    "dispatchTime": "40 Mins",
+    "pincode": "412207",
+    "landmark": "Near Lexicon School / Wagheshwar Temple",
+    "popularNeighborhoods": ["Bakori Road", "Ivy Estate", "Ubale Nagar", "Kesnand Road"],
+    "isFreePickupZone": false
   },
   {
     "slug": "bibwewadi",
     "name": "Bibwewadi",
     "zone": "South Pune",
-    "dispatchTime": "30 Mins",
+    "dispatchTime": "25 Mins",
     "pincode": "411037",
     "landmark": "Near K K Market / Chintamani Dnyanpeeth",
-    "popularNeighborhoods": ["Salunke Vihar", "Lower Indira Nagar", "Chintamani Nagar", "Lullanagar"]
+    "popularNeighborhoods": ["Salunke Vihar", "Lower Indira Nagar", "Chintamani Nagar", "Lullanagar"],
+    "isFreePickupZone": false
   },
   {
     "slug": "katraj",
     "name": "Katraj",
     "zone": "South Pune",
-    "dispatchTime": "35 Mins",
+    "dispatchTime": "30 Mins",
     "pincode": "411046",
     "landmark": "Near Rajiv Gandhi Zoological Park / Bharati Vidyapeeth",
-    "popularNeighborhoods": ["Bharati Vidyapeeth Campus", "Katraj Chowk", "Ambegaon", "Mangdewadi"]
+    "popularNeighborhoods": ["Bharati Vidyapeeth Campus", "Katraj Chowk", "Ambegaon", "Mangdewadi"],
+    "isFreePickupZone": false
   },
   {
     "slug": "kondhwa",
     "name": "Kondhwa",
     "zone": "South Pune",
-    "dispatchTime": "35 Mins",
+    "dispatchTime": "30 Mins",
     "pincode": "411048",
     "landmark": "Near NIBM Road / Kausar Baug",
-    "popularNeighborhoods": ["NIBM Post Office", "Salunke Vihar Road", "Kondhwa Budruk", "Lullanagar"]
+    "popularNeighborhoods": ["NIBM Post Office", "Salunke Vihar Road", "Kondhwa Budruk", "Lullanagar"],
+    "isFreePickupZone": false
   },
   {
     "slug": "market-yard",
     "name": "Market Yard",
     "zone": "South Pune",
-    "dispatchTime": "25 Mins",
+    "dispatchTime": "20 Mins",
     "pincode": "411037",
     "landmark": "Near Gangadham Chowk / Shree Shiv Chhatrapati Market Yard",
-    "popularNeighborhoods": ["Gangadham", "Salisbury Park", "Gultekdi", "Bibwewadi Link"]
+    "popularNeighborhoods": ["Gangadham", "Salisbury Park", "Gultekdi", "Bibwewadi Link"],
+    "isFreePickupZone": false
   },
   {
     "slug": "dhankawadi",
     "name": "Dhankawadi",
     "zone": "South Pune",
-    "dispatchTime": "30 Mins",
+    "dispatchTime": "25 Mins",
     "pincode": "411043",
     "landmark": "Near Mohan Nagar / Pune-Satara Road",
-    "popularNeighborhoods": ["Mohan Nagar", "Chavan Nagar", "Padmavati", "Sambhajinagar"]
+    "popularNeighborhoods": ["Mohan Nagar", "Chavan Nagar", "Padmavati", "Sambhajinagar"],
+    "isFreePickupZone": false
   },
   {
     "slug": "undri",
@@ -267,7 +426,8 @@
     "dispatchTime": "35 Mins",
     "pincode": "411060",
     "landmark": "Near Corinthians Club / Bishop's Undri",
-    "popularNeighborhoods": ["Mohammed Wadi", "Pisoli", "Kad Nagar", "Handewadi Road"]
+    "popularNeighborhoods": ["Mohammed Wadi", "Pisoli", "Kad Nagar", "Handewadi Road"],
+    "isFreePickupZone": false
   },
   {
     "slug": "pimpri",
@@ -276,7 +436,8 @@
     "dispatchTime": "35 Mins",
     "pincode": "411017",
     "landmark": "Near Dr. D.Y. Patil Hospital / Finolex Chowk",
-    "popularNeighborhoods": ["Nehrunagar", "Sant Tukaram Nagar", "Morwadi", "Masulkar Colony"]
+    "popularNeighborhoods": ["Nehrunagar", "Sant Tukaram Nagar", "Morwadi", "Masulkar Colony"],
+    "isFreePickupZone": false
   },
   {
     "slug": "chinchwad",
@@ -285,7 +446,8 @@
     "dispatchTime": "35 Mins",
     "pincode": "411033",
     "landmark": "Near Chinchwad Station / Elpro City Square",
-    "popularNeighborhoods": ["Thergaon", "Kunal Icon Road", "Walhekarwadi", "Bijlinagar"]
+    "popularNeighborhoods": ["Thergaon", "Kunal Icon Road", "Walhekarwadi", "Bijlinagar"],
+    "isFreePickupZone": false
   },
   {
     "slug": "ravet",
@@ -294,7 +456,8 @@
     "dispatchTime": "40 Mins",
     "pincode": "412101",
     "landmark": "Near DY Patil College of Engineering / Punawale Bridge",
-    "popularNeighborhoods": ["Shinde Vasti", "Kiwale", "Mukai Chowk", "Punawale"]
+    "popularNeighborhoods": ["Shinde Vasti", "Kiwale", "Mukai Chowk", "Punawale"],
+    "isFreePickupZone": false
   },
   {
     "slug": "nigdi",
@@ -303,7 +466,8 @@
     "dispatchTime": "40 Mins",
     "pincode": "411044",
     "landmark": "Near Bhakti Shakti Chowk / Pradhikaran",
-    "popularNeighborhoods": ["Pradhikaran", "Yamunanagar", "Rupinagar", "Sector 24"]
+    "popularNeighborhoods": ["Pradhikaran", "Yamunanagar", "Rupinagar", "Sector 24"],
+    "isFreePickupZone": false
   },
   {
     "slug": "akurdi",
@@ -312,7 +476,8 @@
     "dispatchTime": "40 Mins",
     "pincode": "411035",
     "landmark": "Near Akurdi Railway Station / Khandoba Mandir",
-    "popularNeighborhoods": ["Gurav Pimple", "Ganga Nagar", "Vivekanand Nagar", "Pradhikaran Extension"]
+    "popularNeighborhoods": ["Gurav Pimple", "Ganga Nagar", "Vivekanand Nagar", "Pradhikaran Extension"],
+    "isFreePickupZone": false
   },
   {
     "slug": "bhosari",
@@ -321,6 +486,7 @@
     "dispatchTime": "40 Mins",
     "pincode": "411039",
     "landmark": "Near Landewadi Chowk / Bhosari MIDC",
-    "popularNeighborhoods": ["Landewadi", "Dighi Road", "Indrayani Nagar", "Gawli Matha"]
+    "popularNeighborhoods": ["Landewadi", "Dighi Road", "Indrayani Nagar", "Gawli Matha"],
+    "isFreePickupZone": false
   }
 ]

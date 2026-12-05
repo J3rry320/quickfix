@@ -11,6 +11,8 @@ import {
   Search,
   X,
   Building,
+  CheckCircle2,
+  Store,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { LocalityItem } from "@/config/catalogue-data";
@@ -33,6 +35,18 @@ export default function LocationsDirectoryClient({
     return [
       { id: "all", label: t("allZones"), count: localities.length },
       {
+        id: "free-2km",
+        label: t("free2kmZone"),
+        name: "2km Free Zone",
+        count: localities.filter((l) => Boolean(l.isFreePickupZone)).length,
+      },
+      {
+        id: "central-pune",
+        label: tLocalities("centralPune") || "Central Pune",
+        name: "Central Pune",
+        count: localities.filter((l) => l.zone.toLowerCase().includes("central")).length,
+      },
+      {
         id: "west-pune",
         label: tLocalities("westPune") || "West Pune",
         name: "West Pune",
@@ -43,12 +57,6 @@ export default function LocationsDirectoryClient({
         label: tLocalities("eastPune") || "East Pune",
         name: "East Pune",
         count: localities.filter((l) => l.zone.toLowerCase().includes("east")).length,
-      },
-      {
-        id: "central-pune",
-        label: tLocalities("centralPune") || "Central Pune",
-        name: "Central Pune",
-        count: localities.filter((l) => l.zone.toLowerCase().includes("central")).length,
       },
       {
         id: "south-pune",
@@ -72,7 +80,9 @@ export default function LocationsDirectoryClient({
   const filteredLocalities = useMemo(() => {
     return localities.filter((loc) => {
       // 1. Zone filter
-      if (selectedZone !== "all") {
+      if (selectedZone === "free-2km") {
+        if (!loc.isFreePickupZone) return false;
+      } else if (selectedZone !== "all") {
         const zoneObj = zones.find((z) => z.id === selectedZone);
         if (zoneObj?.name) {
           const match =
@@ -169,10 +179,14 @@ export default function LocationsDirectoryClient({
           {filteredLocalities.map((loc) => (
             <div
               key={loc.slug}
-              className="rounded-2xl bg-clean-white border border-border-default p-5 shadow-xs flex flex-col justify-between hover:border-flash-orange/50 hover:shadow-md transition-all group"
+              className={`rounded-2xl bg-clean-white border p-5 shadow-xs flex flex-col justify-between hover:border-flash-orange/50 hover:shadow-md transition-all group ${
+                loc.isFreePickupZone
+                  ? "border-flash-orange/30"
+                  : "border-border-default"
+              }`}
             >
               <div>
-                {/* Header: Name, Zone, SLA */}
+                {/* Header: Name, Zone, Tier Badge */}
                 <div className="flex items-start justify-between gap-3 mb-3 pb-3 border-b border-border-default/60">
                   <div>
                     <div className="flex items-center gap-1.5 mb-1">
@@ -189,10 +203,30 @@ export default function LocationsDirectoryClient({
                     </Link>
                   </div>
 
-                  <span className="inline-flex items-center gap-1 rounded-full bg-success-light px-2.5 py-1 text-2xs font-extrabold text-success border border-success-border shrink-0">
-                    <Zap className="h-3 w-3 text-success-green" />
-                    <span>{loc.dispatchTime}</span>
-                  </span>
+                  {loc.isFreePickupZone ? (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-success-light px-2.5 py-1 text-2xs font-extrabold text-success-text border border-success-border shrink-0">
+                      <CheckCircle2 className="h-3 w-3 text-success" />
+                      <span>{t("freePickupBadge")}</span>
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-mist-gray px-2.5 py-1 text-2xs font-bold text-text-secondary border border-border-default shrink-0">
+                      <Zap className="h-3 w-3 text-flash-orange" />
+                      <span>{loc.dispatchTime}</span>
+                    </span>
+                  )}
+                </div>
+
+                {/* Pickup / Drop-Off Tier Info */}
+                <div className="mb-3">
+                  {loc.isFreePickupZone ? (
+                    <p className="text-2xs font-semibold text-success-text bg-success-light/60 border border-success-border/70 rounded-lg px-2.5 py-1.5">
+                      {t("freeZoneCardNote", { time: loc.dispatchTime })}
+                    </p>
+                  ) : (
+                    <p className="text-2xs font-medium text-text-secondary bg-mist-gray/70 border border-border-default rounded-lg px-2.5 py-1.5">
+                      {t("nominalZoneCardNote")}
+                    </p>
+                  )}
                 </div>
 
                 {/* Landmark & PIN */}
@@ -234,11 +268,11 @@ export default function LocationsDirectoryClient({
               {/* Bottom Actions */}
               <div className="pt-3 border-t border-border-default/60 flex items-center justify-between gap-2 text-xs">
                 <Link
-                  href="/book-repair"
+                  href={`/book-repair?area=${encodeURIComponent(loc.name)}&pincode=${encodeURIComponent(loc.pincode)}`}
                   className="font-bold text-flash-orange group-hover:underline inline-flex items-center gap-1"
                 >
                   <ShieldCheck className="h-3.5 w-3.5" />
-                  <span>Book Pickup</span>
+                  <span>{loc.isFreePickupZone ? t("bookFreePickup") : t("bookPickupOrDropoff")}</span>
                 </Link>
 
                 <Link
@@ -284,28 +318,36 @@ export default function LocationsDirectoryClient({
         </div>
       )}
 
-      {/* Central Hub & Doorstep Travel Guarantee Banner */}
+      {/* Central Hub & Free Shop Drop-Off Inspection Banner */}
       <div className="mt-10 rounded-2xl bg-clean-white border border-border-default p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xs">
         <div className="flex items-center gap-3.5">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-flash-orange/10 text-flash-orange shrink-0">
-            <MapPin className="h-5 w-5" />
+            <Store className="h-5 w-5" />
           </div>
           <div>
             <p className="text-sm font-bold text-tech-slate">
-              {contactConfig.serviceAreas.hub}
+              {contactConfig.address.full} ({contactConfig.address.landmark})
             </p>
             <p className="text-xs text-text-muted mt-0.5">
-              {contactConfig.guarantees.doorstepTravel} • {contactConfig.serviceAreas.doorstepSla}
+              {contactConfig.guarantees.doorstepTravel}
             </p>
           </div>
         </div>
-        <Link
-          href="/book-repair"
-          className="inline-flex items-center justify-center rounded-xl bg-flash-orange px-6 py-3 text-xs font-extrabold text-clean-white shadow-xs hover:bg-flash-orange-hover active:scale-95 transition-all shrink-0 w-full sm:w-auto"
-        >
-          <span>Schedule Doorstep Pickup</span>
-          <ArrowRight className="ml-1.5 h-4 w-4" />
-        </Link>
+        <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto shrink-0">
+          <Link
+            href="/book-repair?mode=walk_in"
+            className="inline-flex items-center justify-center rounded-xl bg-mist-gray border border-border-default px-4 py-3 text-xs font-bold text-tech-slate hover:border-flash-orange hover:text-flash-orange transition-all flex-1 sm:flex-initial"
+          >
+            <span>{t("bookShopDropoffBtn")}</span>
+          </Link>
+          <Link
+            href="/book-repair"
+            className="inline-flex items-center justify-center rounded-xl bg-flash-orange px-5 py-3 text-xs font-extrabold text-clean-white shadow-xs hover:bg-flash-orange-hover active:scale-95 transition-all flex-1 sm:flex-initial"
+          >
+            <span>{t("schedulePickupBtn")}</span>
+            <ArrowRight className="ml-1.5 h-4 w-4" />
+          </Link>
+        </div>
       </div>
     </div>
   );

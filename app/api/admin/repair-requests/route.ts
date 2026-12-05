@@ -44,6 +44,7 @@ export const GET = withAdminAuth(async (request: NextRequest) => {
   const [requests, total] = await Promise.all([
     RepairRequest.find(filter)
       .populate("service", "name slug startingPrice image icon")
+      .populate("services.serviceId", "name slug startingPrice image icon")
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit)

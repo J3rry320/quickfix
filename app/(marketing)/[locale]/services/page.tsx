@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { Clock, ShieldCheck, ArrowRight, Check, X, Phone, Wrench } from "lucide-react";
+import { Check, X } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { cacheLife, cacheTag } from "next/cache";
-import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { getServicesHubSeoMetadata, siteConfig } from "@/config/seo";
 import { getBreadcrumbSchema, getItemListSchema } from "@/config/jsonld";
@@ -11,7 +10,7 @@ import contactConfig from "@/config/contact";
 import JsonLd from "@/components/seo/JsonLd";
 import DoorstepPickupAssurance from "@/components/landing/DoorstepPickupAssurance";
 import BrandsShowcase from "@/components/landing/BrandsShowcase";
-import { Container, Section, CTABlock, PageHero } from "@/components/ui";
+import { Container, Section, CTABlock, HeroActions, PageHero } from "@/components/ui";
 import { ServiceCard } from "@/components/services";
 
 export function generateStaticParams() {
@@ -110,44 +109,13 @@ export default async function ServicesHubPage({
         title={t("hero.title")}
         subtitle={t("hero.subtitle")}
         align="center"
-        highlights={[
-          {
-            icon: Wrench,
-            label: t("hero.highlights.repairs.label"),
-            value: t("hero.highlights.repairs.value", { count: services.length }),
-            color: "text-flash-orange-text",
-          },
-          {
-            icon: Clock,
-            label: t("hero.highlights.turnaround.label"),
-            value: t("hero.highlights.turnaround.value"),
-            color: "text-info",
-          },
-          {
-            icon: ShieldCheck,
-            label: t("hero.highlights.warranty.label"),
-            value: t("hero.highlights.warranty.value"),
-            color: "text-success-text",
-          },
-        ]}
         actions={
-          <div className="flex flex-wrap items-center justify-center gap-3.5">
-            <Link
-              href="/book-repair"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-flash-orange px-7 py-3.5 text-sm font-extrabold text-clean-white shadow-lg shadow-flash-orange/20 hover:bg-flash-orange-hover active:scale-95 transition-all cursor-pointer"
-            >
-              <span>{t("hero.actions.bookRepair")}</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-
-            <a
-              href={`tel:${contactConfig.phone.value}`}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-clean-white border border-border-strong text-tech-slate px-6 py-3.5 text-sm font-extrabold hover:bg-mist-gray active:scale-95 transition-all cursor-pointer shadow-2xs"
-            >
-              <Phone className="h-4 w-4 text-flash-orange" />
-              <span>{t("hero.actions.callHelpline", { phone: contactConfig.phone.display })}</span>
-            </a>
-          </div>
+          <HeroActions
+            primaryHref="/book-repair"
+            primaryLabel={t("hero.actions.bookRepair")}
+            secondaryLabel={t("hero.actions.callHelpline", { phone: contactConfig.phone.display })}
+            centered
+          />
         }
       />
 
@@ -203,8 +171,8 @@ export default async function ServicesHubPage({
           <div className="max-w-4xl mx-auto overflow-hidden rounded-2xl border border-border-default shadow-xs bg-clean-white">
             <div className="grid grid-cols-12 bg-tech-slate text-clean-white p-4 font-heading text-xs sm:text-sm font-bold uppercase tracking-wider">
               <div className="col-span-4 sm:col-span-4">{t("comparison.headers.feature")}</div>
-              <div className="col-span-4 sm:col-span-4 text-success-light font-black">{t("comparison.headers.quickfix")}</div>
-              <div className="col-span-4 sm:col-span-4 text-border-strong font-bold">{t("comparison.headers.localShop")}</div>
+              <div className="col-span-4 sm:col-span-4 text-success-on-dark font-black">{t("comparison.headers.quickfix")}</div>
+              <div className="col-span-4 sm:col-span-4 text-text-on-dark-muted font-bold">{t("comparison.headers.localShop")}</div>
             </div>
 
             <div className="divide-y divide-border-default text-xs sm:text-sm">

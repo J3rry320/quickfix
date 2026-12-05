@@ -4,20 +4,21 @@ import { useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import {
   Send,
-  CheckCircle2,
   AlertCircle,
   Phone,
   MessageSquare,
   Loader2,
-  Clock,
-  ShieldCheck,
-  Zap,
 } from "lucide-react";
-import SectionHeader from "@/components/landing/SectionHeader";
+import { SectionHeader } from "@/components/ui";
 import contactConfig from "@/config/contact";
 import GoogleMapEmbed from "@/components/contact/GoogleMapEmbed";
 import { FormLoadingState, FormSuccessState } from "@/components/ui/form-states";
-import { quickContactSchema } from "@/lib/validations/contact";
+import {
+  quickContactSchema,
+  extractZodFieldErrors,
+  ContactSubmissionError,
+  submitContactInquiry,
+} from "@/lib/validations/contact";
 
 export default function QuickContactForm() {
   const t = useTranslations("ContactSection");
@@ -57,14 +58,7 @@ export default function QuickContactForm() {
     });
 
     if (!result.success) {
-      const errors: Record<string, string> = {};
-      for (const issue of result.error.issues) {
-        const key = issue.path[issue.path.length - 1] as string;
-        if (key && !errors[key]) {
-          errors[key] = issue.message;
-        }
-      }
-      setFieldErrors(errors);
+      setFieldErrors(extractZodFieldErrors(result.error.issues));
       setErrorMessage(result.error.issues[0]?.message || "Please check the highlighted fields.");
       return;
     }
@@ -72,34 +66,14 @@ export default function QuickContactForm() {
     setIsSubmitting(true);
 
     try {
-      const res = await fetch("/api/contacts", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-quickfix-csrf": "quickfix-valid",
-        },
-        body: JSON.stringify({
-          name: name.trim(),
-          phone: cleanPhone,
-          area: area.trim() || undefined,
-          message: message.trim() || "5-Minute Callback Request from Landing Page",
-          source: "landing_callback_card",
-          locale,
-        }),
+      await submitContactInquiry({
+        name: name.trim(),
+        phone: cleanPhone,
+        area: area.trim() || undefined,
+        message: message.trim() || "5-Minute Callback Request from Landing Page",
+        source: "landing_callback_card",
+        locale,
       });
-
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        if (data.error?.details && typeof data.error.details === "object") {
-          const sErrors: Record<string, string> = {};
-          for (const [k, v] of Object.entries(data.error.details)) {
-            const field = k.split(".").pop() || k;
-            sErrors[field] = String(v);
-          }
-          setFieldErrors(sErrors);
-        }
-        throw new Error(data.error?.message || "Failed to submit request.");
-      }
 
       setIsSuccess(true);
       setName("");
@@ -107,7 +81,14 @@ export default function QuickContactForm() {
       setArea("");
       setMessage("");
     } catch (err) {
-      setErrorMessage(err instanceof Error ? err.message : "An error occurred. Please call or WhatsApp us.");
+      if (err instanceof ContactSubmissionError && err.fieldErrors) {
+        setFieldErrors(err.fieldErrors);
+      }
+      setErrorMessage(
+        err instanceof Error
+          ? err.message
+          : "An error occurred. Please call or WhatsApp us."
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -168,9 +149,8 @@ export default function QuickContactForm() {
                   <div className="text-sm font-black text-tech-slate truncate">
                     Instant Quote
                   </div>
-                  <div className="text-2xs text-whatsapp font-semibold mt-0.5 flex items-center gap-1">
-                    <span className="h-1.5 w-1.5 rounded-full bg-whatsapp" />
-                    Online Now
+                  <div className="text-2xs text-text-muted mt-0.5">
+                    Fast Response
                   </div>
                 </div>
               </a>
@@ -179,14 +159,11 @@ export default function QuickContactForm() {
             {/* Google Maps Hub Embed Card */}
             <div className="rounded-2xl border border-border-default bg-clean-white p-4 shadow-xs">
               <div className="flex items-center justify-between mb-3 text-xs">
-                <div className="flex items-center gap-2">
-                  <span className="inline-flex h-2 w-2 rounded-full bg-flash-orange" />
-                  <span className="font-extrabold text-tech-slate">
-                    Sadashiv Peth Central Hub
-                  </span>
-                </div>
+                <span className="font-extrabold text-tech-slate">
+                  Sadashiv Peth Lab & Center
+                </span>
                 <span className="text-2xs text-text-muted font-medium">
-                  Doorstep Dispatch: 30-45 Mins
+                  {contactConfig.hours.time}
                 </span>
               </div>
 
@@ -357,24 +334,6 @@ export default function QuickContactForm() {
                       </>
                     )}
                   </button>
-
-                  {/* Trust Signals Footer */}
-                  <div className="pt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-2xs text-text-muted font-medium">
-                    <span className="flex items-center gap-1">
-                      <Zap className="h-3 w-3 text-electric-amber" />
-                      <span>15-Min Response</span>
-                    </span>
-                    <span className="text-border-default">•</span>
-                    <span className="flex items-center gap-1">
-                      <ShieldCheck className="h-3 w-3 text-success-green" />
-                      <span>Zero Obligation Quote</span>
-                    </span>
-                    <span className="text-border-default">•</span>
-                    <span className="flex items-center gap-1">
-                      <Clock className="h-3 w-3 text-flash-orange" />
-                      <span>Pune 9 AM - 9 PM</span>
-                    </span>
-                  </div>
                 </form>
               )}
             </div>

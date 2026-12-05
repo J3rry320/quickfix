@@ -37,6 +37,9 @@ interface ModelCardProps {
   brandSlugOverride?: string;
   startingPriceLabel?: string;
   viewDetailsLabel?: string;
+  variant?: "default" | "compact";
+  bookHref?: string;
+  bookLabel?: string;
 }
 
 export default function ModelCard({
@@ -45,6 +48,9 @@ export default function ModelCard({
   brandSlugOverride,
   startingPriceLabel = "Repairs from",
   viewDetailsLabel = "View Repairs",
+  variant = "default",
+  bookHref,
+  bookLabel,
 }: ModelCardProps) {
   const brandObj =
     typeof model.brand === "object" && model.brand !== null ? model.brand : null;
@@ -67,6 +73,79 @@ export default function ModelCard({
   const targetHref = brandSlug
     ? `/brands/${brandSlug}/${model.slug}`
     : `/brands`;
+
+  if (variant === "compact") {
+    if (bookHref && bookLabel) {
+      return (
+        <div
+          className={`rounded-2xl border border-border-default bg-elevated-surface p-4 flex flex-col justify-between hover:border-flash-orange/50 hover:shadow-xs transition-all ${className}`}
+        >
+          <div>
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-flash-orange">
+              {brandName}
+            </span>
+            <Link
+              href={targetHref}
+              className="block font-heading text-sm font-bold text-tech-slate hover:text-flash-orange transition-colors mt-0.5 line-clamp-1"
+            >
+              {model.name}
+            </Link>
+            <p className="text-xs text-text-muted mt-1">
+              {startingPriceLabel}{" "}
+              <strong className="text-tech-slate font-black">
+                {minPrice ? `₹${minPrice.toLocaleString("en-IN")}` : "OEM"}
+              </strong>
+            </p>
+          </div>
+
+          <div className="mt-3 pt-2.5 border-t border-border-default/60 flex items-center justify-between text-2xs font-bold">
+            <Link
+              href={targetHref}
+              className="text-text-secondary hover:text-tech-slate"
+            >
+              {viewDetailsLabel}
+            </Link>
+            <Link
+              href={bookHref}
+              className="text-flash-orange hover:underline inline-flex items-center gap-0.5"
+            >
+              <span>{bookLabel}</span>
+              <ArrowRight className="h-3 w-3" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <Link
+        href={targetHref}
+        className={`rounded-2xl border border-border-default bg-clean-white p-4 flex items-center justify-between gap-3 hover:border-flash-orange/50 hover:shadow-xs transition-all group ${className}`}
+      >
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-mist-gray text-flash-orange">
+            <Smartphone className="h-4.5 w-4.5" aria-hidden="true" />
+          </div>
+          <div className="min-w-0">
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-text-muted block truncate">
+              {brandName}
+            </span>
+            <span className="font-heading text-xs sm:text-sm font-bold text-tech-slate group-hover:text-flash-orange transition-colors truncate block">
+              {model.name}
+            </span>
+          </div>
+        </div>
+        <div className="text-right shrink-0">
+          <span className="text-xs font-black text-tech-slate block">
+            {minPrice ? `₹${minPrice.toLocaleString("en-IN")}+` : "OEM"}
+          </span>
+          <span className="text-[10px] text-flash-orange font-bold">
+            {viewDetailsLabel}
+          </span>
+        </div>
+      </Link>
+    );
+  }
 
   return (
     <Link
@@ -105,7 +184,7 @@ export default function ModelCard({
                 ) : (
                   <Smartphone className="w-5 h-5 text-text-muted group-hover:text-flash-orange transition-colors" />
                 )}
-                <span className="text-[10px] font-bold text-tech-slate/70 mt-1 truncate max-w-[65px]">
+                <span className="text-[10px] font-bold text-tech-slate mt-1 truncate max-w-[65px]">
                   {brandName}
                 </span>
               </div>

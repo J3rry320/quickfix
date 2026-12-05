@@ -21,7 +21,7 @@ export default function Breadcrumbs({ items, className = "" }: BreadcrumbsProps)
         const isLast = index === items.length - 1;
         return (
           <React.Fragment key={`${item.label}-${index}`}>
-            {index > 0 && <ChevronRight className="h-3.5 w-3.5 text-text-muted/60 shrink-0" />}
+            {index > 0 && <ChevronRight className="h-3.5 w-3.5 text-text-muted shrink-0" />}
             {isLast || !item.href ? (
               <span className="font-semibold text-tech-slate truncate max-w-[200px] sm:max-w-none">
                 {item.label}

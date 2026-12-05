@@ -265,12 +265,12 @@ export default function BlogInfiniteGrid({
 
       {/* Error / Retry Bar */}
       {errorMessage && (
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-xl bg-red-50/80 border border-red-200 text-red-700 text-sm">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-xl bg-error-light border border-error-border text-error-text text-sm">
           <span>{errorMessage}</span>
           <button
             type="button"
             onClick={() => fetchNextPage()}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-red-600 text-clean-white font-semibold text-xs hover:bg-red-700 transition-colors shadow-2xs"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-error text-clean-white font-semibold text-xs hover:bg-error-hover transition-colors shadow-2xs"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Try Again</span>

@@ -27,10 +27,17 @@
       "contactTitle": "Contact & Lab Center",
       "contactDesc": "Sadashiv Peth lab hub & customer desk",
       "locationsTitle": "Pune Service Areas",
-      "locationsDesc": "30-minute doorstep coverage across Pune"
+      "locationsDesc": "30-minute doorstep coverage across Pune",
+      "diagnosticsTitle": "Phone Symptom Diagnostics",
+      "diagnosticsDesc": "60s emergency & green-line troubleshooter",
+      "faqTitle": "FAQs & 90-Day Warranty",
+      "faqDesc": "Zero-passcode privacy & warranty claims"
     },
     "explore": {
       "title": "Explore & Resources",
+      "estimate": "Instant Price Calculator & Rate Card",
+      "diagnostics": "Phone Symptom & Emergency Guide",
+      "faq": "FAQs, 90-Day Warranty & Privacy",
       "reviews": "Customer Reviews & Ratings",
       "blogs": "Blogs & Mobile Repair Guides",
       "locations": "Pune Service Areas (30-min Doorstep)"
@@ -59,6 +66,10 @@
       "noBlogsDesc": "Our smartphone repair guides and technical tips will be published here soon.",
       "contactCta": "Contact Support",
       "checkBackLater": "Check back soon"
+    },
+    "cta": {
+      "defaultTitle": "Ready for Doorstep Pickup or Free Shop Inspection?",
+      "defaultSubtitle": "Free doorstep pickup within 2km of Sadashiv Peth, nominal mobile pickup across Pune, or free walk-in device inspection at our Sadashiv Peth lab with a 90-day warranty."
     }
   },
   "NotFound": {

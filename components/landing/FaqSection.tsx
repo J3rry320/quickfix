@@ -1,68 +1,28 @@
 "use client";
 
-import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { ChevronDown } from "lucide-react";
-import { SectionHeader } from "@/components/ui";
+import { FaqSection as SharedFaqSection } from "@/components/ui";
 
 export default function FaqSection() {
   const t = useTranslations("Faq");
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const faqs = [
-    { q: t("q1"), a: t("a1") },
-    { q: t("q2"), a: t("a2") },
-    { q: t("q3"), a: t("a3") },
-    { q: t("q4"), a: t("a4") },
-    { q: t("q5"), a: t("a5") },
+    { question: t("q1"), answer: t("a1") },
+    { question: t("q2"), answer: t("a2") },
+    { question: t("q3"), answer: t("a3") },
+    { question: t("q4"), answer: t("a4") },
+    { question: t("q5"), answer: t("a5") },
   ];
 
   return (
-    <section
+    <SharedFaqSection
       id="faq"
-      className="py-10 sm:py-16 lg:py-20 bg-mist-gray/60 border-b border-border-default"
-    >
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <SectionHeader
-          title={t("title")}
-          subtitle={t("subtitle")}
-          className="mb-8 sm:mb-12"
-        />
-
-        {/* Accordion */}
-        <div className="space-y-3 sm:space-y-4">
-          {faqs.map((faq, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div
-                key={idx}
-                className="rounded-2xl bg-clean-white border border-border-default overflow-hidden shadow-2xs transition-colors"
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="w-full py-4 px-5 sm:py-5 sm:px-6 text-left flex items-center justify-between gap-4 font-heading font-bold text-tech-slate text-sm sm:text-base hover:text-flash-orange transition-colors cursor-pointer"
-                  aria-expanded={isOpen}
-                >
-                  <span>{faq.q}</span>
-                  <ChevronDown
-                    className={`h-4 w-4 sm:h-5 sm:w-5 text-text-muted shrink-0 transition-transform duration-200 ${
-                      isOpen ? "rotate-180 text-flash-orange" : ""
-                    }`}
-                  />
-                </button>
-
-                {isOpen && (
-                  <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-1 text-text-secondary font-body text-xs sm:text-sm leading-relaxed border-t border-border-default/60">
-                    {faq.a}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
+      title={t("title")}
+      subtitle={t("subtitle")}
+      items={faqs}
+      sectionVariant="muted"
+      padding="default"
+      className="border-b border-border-default"
+    />
   );
 }

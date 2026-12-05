@@ -5,53 +5,63 @@
       "locations": "Service Areas"
     },
     "hero": {
-      "title": "Pune Doorstep Mobile Repair Service Areas",
-      "subtitle": "Certified technicians deployed across East, West, Central, South, and PCMC Pune. Rapid doorstep pickup within 15 to 40 minutes, cleanroom lab precision in Sadashiv Peth, and same-day return with a 90-day warranty.",
+      "title": "Pune Mobile Repair Service Areas & 2km Free Pickup Zone",
+      "subtitle": "Enjoy 100% free doorstep pickup within 2km of our Sadashiv Peth center (15 areas). For all other Pune & PCMC areas, choose nominal-fee doorstep mobile pickup or drop off your device at our Sadashiv Peth lab for a free inspection.",
       "highlights": {
         "zones": {
-          "label": "Coverage Zones",
-          "value": "5 Pune Zones"
+          "label": "Free Pickup Zone",
+          "value": "15 Areas (2km Radius)"
         },
         "dispatch": {
           "label": "Pickup SLA",
-          "value": "15-40 Mins"
+          "value": "10-40 Mins"
         },
         "warranty": {
           "label": "Warranty",
           "value": "90 Days Hassle-Free"
         },
         "pricing": {
-          "label": "Travel Charges",
-          "value": "Zero Extra Fee"
+          "label": "Shop Inspection",
+          "value": "Free Drop-Off Check"
         }
       },
       "actions": {
-        "bookRepair": "Book Doorstep Pickup",
+        "bookRepair": "Book Pickup or Free Inspection",
         "callHelpline": "Call Pune Hotline: {phone}"
       }
     },
     "directory": {
-      "title": "Browse Pune Neighborhoods by Zone",
-      "subtitle": "Select your locality to view exact dispatch SLAs, local landmarks, and popular smartphone repairs.",
-      "allZones": "All Pune Zones",
+      "title": "Browse Pune Neighborhoods by Coverage Tier & Zone",
+      "subtitle": "Free doorstep pickup applies across 15 areas inside the 2km radius of Sadashiv Peth. For other Pune areas, book doorstep mobile pickup for a nominal fee or drop off your device for a free inspection.",
+      "allZones": "All Pune Areas",
+      "free2kmZone": "Free Pickup Zone (2km Radius)",
       "localitiesCount": "{count} Pune Localities Served",
-      "searchPlaceholder": "Search locality or pincode (e.g. Kothrud, Baner, 411038)...",
+      "searchPlaceholder": "Search locality or pincode (e.g. Navi Peth, Deccan, Kothrud, 411030)...",
       "noResultsTitle": "No Matching Localities Found",
-      "noResultsDesc": "Don't see your specific area? We cover all of Pune and PCMC. Contact our helpline for custom doorstep pickup.",
-      "viewLocality": "View Locality & Pricing",
-      "doorstepSla": "{time} Pickup"
+      "noResultsDesc": "Don't see your specific area? We serve all of Pune & PCMC via nominal-fee doorstep mobile pickup or free walk-in inspection at Sadashiv Peth.",
+      "viewLocality": "View Options & Pricing",
+      "doorstepSla": "{time} Pickup",
+      "freePickupBadge": "Free Pickup (2km)",
+      "freeZoneCardNote": "Within 2km of Sadashiv Peth • Free Doorstep Pickup ({time}) & Free Shop Drop-Off Inspection",
+      "nominalZoneCardNote": "Nominal Mobile Doorstep Pickup • Free Shop Drop-Off Inspection at Sadashiv Peth",
+      "bookFreePickup": "Book Free Pickup",
+      "bookPickupOrDropoff": "Book Pickup / Free Inspection",
+      "bookShopDropoffBtn": "Book Free Shop Drop-Off",
+      "schedulePickupBtn": "Schedule Doorstep Pickup"
     },
     "repairs": {
-      "title": "Popular Smartphone Repairs Across Pune",
-      "subtitle": "All repairs are conducted in our ESD-safe cleanroom lab in Sadashiv Peth with genuine OEM parts."
+      "title": "Popular Smartphone Repairs at Our Sadashiv Peth Lab",
+      "subtitle": "All repairs are conducted in our ESD-safe cleanroom lab in Sadashiv Peth with genuine OEM parts.",
+      "fromPrice": "from ₹{price}",
+      "viewDetails": "View Details & Pricing"
     },
     "brands": {
       "title": "Brands Serviced Across All Pune Localities",
-      "subtitle": "Doorstep pickup and lab repair for Apple iPhone, Samsung, OnePlus, Xiaomi, Pixel & more."
+      "subtitle": "Doorstep mobile pickup and free shop drop-off inspection for Apple iPhone, Samsung, OnePlus, Xiaomi, Pixel & more."
     },
     "cta": {
-      "title": "Need Urgent Smartphone Pickup Anywhere in Pune?",
-      "subtitle": "Our background-verified engineers are on the road right now. Book pickup in 60 seconds with tamper-proof security bags."
+      "title": "Need Mobile Pickup or a Free Shop Inspection in Pune?",
+      "subtitle": "Free doorstep pickup within 2km of Sadashiv Peth, nominal mobile pickup across Pune, or drop off your device at our Sadashiv Peth lab for a free inspection."
     }
   },
   "LocalityPage": {
@@ -60,43 +70,84 @@
       "locations": "Service Areas"
     },
     "hero": {
-      "title": "Doorstep Mobile Pickup & Certified Lab Repair in {name}, Pune",
-      "subtitle": "Broke your smartphone screen or struggling with a dead battery in {name}? QuickFix provides rapid doorstep pickup within {dispatchTime}, certified lab repair in Sadashiv Peth, and safe same-day return with a 90-day warranty.",
-      "dispatchZone": "Dispatch Zone",
+      "title": "Mobile Doorstep Pickup & Free Shop Inspection in {name}, Pune",
+      "subtitle": "Broke your smartphone screen or struggling with a dead battery in {name}? QuickFix offers doorstep mobile pickup within {dispatchTime} as well as free device drop-off inspection at our Sadashiv Peth lab with a 90-day warranty.",
+      "subtitleFreeZone": "Located in {name}? Since {name} is inside our 2km Sadashiv Peth radius, you enjoy 100% free doorstep pickup within {dispatchTime} or you can drop off your device at our Sadashiv Peth shop for a free inspection.",
+      "subtitleNominalZone": "Need mobile repair in {name}? Choose convenient doorstep mobile pickup within {dispatchTime} for a nominal pickup charge, or drop off your device at our Sadashiv Peth shop for a free inspection where our technician will discuss the next repairs with you.",
+      "free2kmBadge": "2km Free Pickup Zone",
+      "dispatchZone": "Coverage Tier",
       "pickupSla": "Pickup SLA",
       "landmark": "Landmark",
       "warranty": "Warranty",
       "warrantyValue": "90 Days Hassle-Free",
       "bookPickup": "Book Pickup in {name}",
+      "bookFreeInspection": "Book Free Shop Inspection",
       "callNow": "Call {phone}"
     },
+    "options": {
+      "doorstepTitle": "Doorstep Mobile Pickup in {name}",
+      "freePickupTag": "Free Pickup (Within 2km)",
+      "nominalPickupTag": "Nominal Pickup Charge",
+      "doorstepFreeDesc": "{name} is within 2km of our Sadashiv Peth shop — enjoy complimentary doorstep mobile pickup & same-day delivery ({time} dispatch).",
+      "doorstepNominalDesc": "Our technician picks up your mobile directly from {name} ({time} dispatch) for a nominal pickup charge confirmed with you on call.",
+      "dropoffTitle": "Drop Off at Sadashiv Peth Shop",
+      "freeInspectionTag": "Free Inspection",
+      "dropoffDesc": "Drop off your device at Shop No. 3, Purva Plaza, Near SP College, Sadashiv Peth for a free inspection. Our technician will examine the device and discuss the next repairs with you."
+    },
     "map": {
-      "serviceArea": "Doorstep Service Area",
+      "serviceArea": "Pune Service Area",
       "puneMh": "Pune, MH",
       "pune": "Pune",
       "pin": "PIN: {pincode}",
-      "pickupCoverage": "Doorstep pickup & return across {name}",
-      "getDirections": "Get Directions",
-      "openGoogleMaps": "Get Directions"
+      "pickupCoverage": "Doorstep pickup & Sadashiv Peth lab access for {name}",
+      "getDirections": "Get Shop Directions",
+      "openGoogleMaps": "Get Shop Directions"
     },
     "neighborhoods": {
-      "title": "Neighborhoods We Visit in & around {name}",
-      "subtitle": "Zero extra travel charges anywhere within this radius. Safe doorstep pickup and return with tamper-proof transit bags."
+      "title": "Neighborhoods We Serve in & around {name}",
+      "subtitle": "Safe doorstep mobile pickup with tamper-proof transit bags, or visit our Sadashiv Peth lab for a free drop-off inspection.",
+      "subtitleFreeZone": "Zero pickup fee anywhere across {name} (within 2km of our Sadashiv Peth hub), plus free walk-in inspection at our shop.",
+      "subtitleNominalZone": "Convenient mobile doorstep pickup at a nominal charge across {name}, or drop off your device at our Sadashiv Peth shop for a free inspection."
     },
     "repairs": {
-      "title": "Top Smartphone Repairs Ordered in {name}",
+      "title": "Top Smartphone Repairs Ordered from {name}",
       "subtitle": "Repairs are performed by certified engineers in our Sadashiv Peth cleanroom lab with a 90-day replacement warranty.",
       "serviceInLocality": "{serviceName} in {name}",
       "fromPrice": "from ₹{price}",
+      "calculateBtn": "Calculate Exact Model Price",
+      "bookInLocality": "Book in {name}",
       "viewDetails": "View Details & Pricing"
     },
+    "models": {
+      "title": "Popular Smartphone Models Repaired in {name}",
+      "subtitle": "Select your device model for exact screen, battery, and charging port replacement costs with {dispatchTime} doorstep pickup in {name}.",
+      "startingFrom": "Starts from",
+      "pricingCta": "Pricing →"
+    },
+    "faqs": {
+      "title": "Frequently Asked Questions — Mobile Repair in {name} ({pincode})",
+      "q1": "How does doorstep mobile pickup and shop drop-off work in {name}, Pune ({pincode})?",
+      "a1Free": "Because {name} is within the 2km radius of our Sadashiv Peth center, doorstep mobile pickup and same-day return delivery are 100% free (₹0 pickup charge) with dispatch in {dispatchTime}. Alternatively, you can walk in and drop off your device at our Sadashiv Peth shop (Purva Plaza, Near SP College) for a free inspection, after which our technician will discuss the next repairs with you.",
+      "a1Nominal": "For customers in {name} ({landmark} and {areas}), we offer two convenient options: (1) Doorstep mobile pickup within {dispatchTime} at a nominal pickup charge confirmed on call, or (2) Free device drop-off inspection at our Sadashiv Peth center (Shop No. 3, Purva Plaza, Near SP College), where our technician inspects your device for free and discusses the next repairs with you before proceeding.",
+      "q2": "Where is my smartphone inspected and repaired after pickup or drop-off from {name}?",
+      "a2": "Every device is serviced at our central ESD-safe cleanroom lab at Shop No. 3, Purva Plaza, Near SP College, Sadashiv Peth, Pune - 411030. Whether picked up from your doorstep in an anti-static tamper-evident pouch or dropped off directly by you for a free inspection, our technician diagnoses the issue and confirms the repair plan with you.",
+      "q3": "Do I need to share my phone password or wipe my data for repair in {name}?",
+      "a3": "Never. QuickFix enforces a strict Zero-Passcode Policy. You do not need to share your PIN, pattern lock, or reset your phone. All your photos, WhatsApp chats, and banking apps remain 100% untouched.",
+      "q4": "What warranty do I get on screen or battery replacement in {name}?",
+      "a4": "Every screen, battery, charging port, and camera replacement includes a 90-day hassle-free replacement warranty with an official invoice."
+    },
+    "nearby": {
+      "title": "Nearby Service Areas in {zone}",
+      "subtitle": "We also provide doorstep mobile pickup and free Sadashiv Peth lab inspection for neighboring {zone} localities:",
+      "viewAll": "View All Pune Areas →"
+    },
     "brands": {
-      "title": "Smartphone Brands We Service in {name}",
-      "subtitle": "Doorstep pickup and certified lab repair available for all major brands across {name} and {zone}."
+      "title": "Smartphone Brands We Service for {name}",
+      "subtitle": "Doorstep mobile pickup and free shop drop-off inspection available for all major brands across {name} and {zone}."
     },
     "cta": {
-      "title": "Doorstep Smartphone Pickup & Lab Repair in {name}",
-      "subtitle": "Technicians active in {zone}. Book in 60 seconds or call our central Pune hotline."
+      "title": "Mobile Doorstep Pickup or Free Shop Inspection for {name}",
+      "subtitle": "Book doorstep mobile pickup or schedule a free device inspection drop-off at our Sadashiv Peth center."
     }
   }
 }

@@ -1,0 +1,195 @@
+{
+  "EstimatePage": {
+    "breadcrumbs": {
+      "home": "Home",
+      "estimate": "Repair Price Estimator"
+    },
+    "hero": {
+      "title": "Instant Smartphone Repair Cost Calculator & Pune Rate Card",
+      "subtitle": "Check upfront, transparent repair prices for Apple iPhone, Samsung, OnePlus, Xiaomi, Google Pixel & more in Pune. Select your device below to calculate costs and jump straight to doorstep pickup confirmation.",
+      "highlights": {
+        "startingLabel": "Repairs Starting",
+        "startingVal": "From ₹499",
+        "travelLabel": "Doorstep Pickup",
+        "travelVal": "Free in 2km Zone",
+        "warrantyLabel": "Parts Warranty",
+        "warrantyVal": "90 Days Included",
+        "turnaroundLabel": "Shop Inspection",
+        "turnaroundVal": "Free Drop-Off Check"
+      }
+    },
+    "calculator": {
+      "step1Title": "Select Smartphone Brand",
+      "brandsSupported": "{count} Brands Supported",
+      "step2Title": "Select {brand} Model",
+      "searchPlaceholder": "Search {brand} model...",
+      "noModelTitle": "Don't see your exact {brand} model?",
+      "noModelDesc": "Standard {brand} repair rates are shown on the right. You can type your exact model during booking or request a custom quote on WhatsApp.",
+      "step3Title": "Select Repair Issue(s)",
+      "comboBadge": "Bundle 2+ repairs to save up to 20% on shared-labor add-ons",
+      "minsWarranty": "~{time} mins • {days}d warranty",
+      "quoteBadge": "Instant Pune Repair Quote",
+      "standardRate": "Standard Rate",
+      "modelDetailsLink": "Model Details →",
+      "freePickup": "Pickup / Shop Drop-Off",
+      "freeVal": "Free in 2km • ₹99+ outside",
+      "comboDiscountLabel": "Combo Multi-Repair Savings",
+      "totalCostLabel": "Estimated Total",
+      "payAfterNote": "Pay after repair & testing",
+      "labTimeLabel": "Estimated Time",
+      "labTimeVal": "~{mins} mins",
+      "warrantyBoxLabel": "Warranty",
+      "warrantyBoxVal": "90 Days",
+      "lockPriceBtn": "Lock Price & Book Pickup",
+      "whatsappQuoteBtn": "WhatsApp Quote",
+      "callLabBtn": "Call Lab Desk",
+      "redirectHint": "Your device and repair details will be pre-filled on the booking form."
+    },
+    "rateCard": {
+      "badge": "Transparent Pune Rate Card",
+      "title": "Standard Mobile Repair Price List in Pune",
+      "subtitle": "Complete starting price guide across all core hardware repairs at our Sadashiv Peth cleanroom lab. Free doorstep pickup within 2km of Sadashiv Peth, ₹99+ pickup (subject to distance) across Pune, or free shop drop-off inspection.",
+      "colService": "Repair Service",
+      "colPrice": "Starting Price",
+      "colTurnaround": "Turnaround",
+      "colWarranty": "Warranty",
+      "colAction": "Actions",
+      "mins": "~{mins} Mins",
+      "days": "{days} Days",
+      "bookBtn": "Book",
+      "estimateBtn": "Estimate",
+      "detailsBtn": "Details",
+      "diagnosticsHint": "Not sure which repair you need?",
+      "diagnosticsLink": "Run 60-sec Symptom Check",
+      "coverageLink": "Check 2km Free Pickup Zone",
+      "popularModelsTitle": "Popular Smartphone Model Repair Prices in Pune",
+      "popularModelsSubtitle": "Click any smartphone model below to view its dedicated service price sheet or pre-fill your doorstep booking.",
+      "repairsFrom": "Repairs starting from",
+      "fullPriceSheet": "Full Price Sheet",
+      "bookPickup": "Book Pickup"
+    },
+    "faqs": {
+      "title": "Frequently Asked Questions About Repair Pricing",
+      "q1": "Are there any doorstep pickup or inspection fees in Pune?",
+      "a1": "Doorstep pickup and same-day return are 100% free across all 15 localities within 2km of our Sadashiv Peth shop. Outside the 2km radius, a nominal doorstep pickup charge starting above ₹99 applies (subject to distance, confirmed on call), or you can drop off your device at our Sadashiv Peth shop for a free inspection.",
+      "q2": "Does the estimated price include OEM parts and the 90-day warranty?",
+      "a2": "Yes. Every quote generated on QuickFixMobile.in includes genuine OEM-grade replacement parts, precision installation at our ESD-safe Sadashiv Peth lab, and a 90-day replacement warranty.",
+      "q3": "Can I get a discount if my phone needs both screen and battery replacement?",
+      "a3": "Yes! When you select two or more repair issues in our calculator (such as Screen Replacement + Battery Replacement), an automatic 10% multi-repair bundle discount is applied on secondary repairs.",
+      "q4": "How do I book once I check my repair cost?",
+      "a4": "Simply click 'Lock Price & Schedule Pickup'. You will be redirected directly to the final slot confirmation step on our booking page with your brand, model, and selected repair pre-filled."
+    },
+    "cta": {
+      "title": "Ready to Lock Your Repair Estimate?",
+      "subtitle": "Free doorstep pickup within 2km of Sadashiv Peth, ₹99+ nominal pickup (subject to distance) across Pune, or free shop drop-off inspection."
+    }
+  },
+  "DiagnosticsPage": {
+    "breadcrumbs": {
+      "home": "Home",
+      "diagnostics": "Symptom Diagnostics & Emergency Guide"
+    },
+    "hero": {
+      "title": "60-Second Smartphone Symptom Diagnostics & Emergency Repair Hub",
+      "subtitle": "Not sure what's wrong with your phone? Select your symptom below—from green screen lines and Pune monsoon water damage to swollen batteries and dead motherboards—for instant lab engineer advice and upfront repair pricing.",
+      "highlights": {
+        "dispatchLabel": "Pickup Dispatch",
+        "dispatchVal": "15–40 Mins in Pune",
+        "privacyLabel": "Data Safety",
+        "privacyVal": "Zero Passcode / No Wipe",
+        "feeLabel": "Diagnostic Fee",
+        "feeVal": "No Fix, No Fee (₹0)",
+        "turnaroundLabel": "Turnaround",
+        "turnaroundVal": "Same-Day Doorstep Return"
+      },
+      "bookBtn": "Book Express Doorstep Pickup",
+      "emergencyDesk": "Emergency Desk: {phone}"
+    },
+    "checker": {
+      "step1Title": "Step 1: What Is Happening to Your Phone?",
+      "step1Sub": "Tap any symptom below to view instant technical diagnosis, emergency first-aid tips, and Pune repair pricing.",
+      "fromPrice": "From ₹{price}",
+      "labVerified": "• Sadashiv Peth Lab Verified",
+      "whyTitle": "Why This Happens (Lab Engineer Analysis)",
+      "commonlySeen": "Commonly seen on:",
+      "dosTitle": "What You SHOULD Do Right Now",
+      "dontsTitle": "What You Must AVOID Doing",
+      "solutionBadge": "Recommended Cleanroom Lab Solution",
+      "startsFrom": "Starts From",
+      "labTime": "~{mins} Mins Lab Repair",
+      "warranty": "90-Day Replacement Warranty",
+      "zeroPasscode": "Zero Passcode Required",
+      "bookIssueBtn": "Book Pickup for This Issue",
+      "askEngineerBtn": "Ask Engineer on WhatsApp"
+    },
+    "reference": {
+      "badge": "Complete Symptom Reference",
+      "title": "Common Smartphone Failures We Fix Every Day in Pune",
+      "subtitle": "All hardware and chip-level repairs are performed inside our ESD-protected central lab at Purva Plaza, Sadashiv Peth with genuine parts and a 90-day warranty.",
+      "serviceDetails": "Service Details",
+      "bookFix": "Book Fix (~{mins}m)"
+    },
+    "faqs": {
+      "title": "Emergency Troubleshooting & Repair FAQs",
+      "q1": "Can you fix the green or pink vertical line on my OnePlus, Samsung, or iPhone screen in Pune?",
+      "a1": "Yes. Vertical green, pink, or white lines on AMOLED/OLED screens are caused by display flex/driver bond failure. We provide same-day doorstep pickup across Pune and replace the display assembly at our ESD-safe Sadashiv Peth lab with a 90-day warranty and zero data loss.",
+      "q2": "My phone fell in water during Pune rains—should I put it in rice or try charging it?",
+      "a2": "Neither! Never plug in a wet phone (it shorts the Power IC immediately) and avoid raw rice (starch dust enters ports without drying underneath motherboard shields). Turn the phone off immediately and book our emergency Ultrasonic Water Damage Rescue.",
+      "q3": "Will I lose my photos and WhatsApp chats if my phone is dead or has a broken screen?",
+      "a3": "No. Unlike brand service centers that perform a mandatory factory reset, QuickFix repairs hardware components at the chip and module level without wiping storage or asking for your lock-screen passcode.",
+      "q4": "How do I know if my phone needs only outer glass replacement or a full display combo?",
+      "a4": "If the display shows crystal-clear image with zero black spots, zero colored lines, and 100% responsive touch everywhere, outer glass restoration may be possible. If there are ink spots, flickering, lines, or dead touch zones, a full OEM display assembly replacement is required."
+    },
+    "cta": {
+      "title": "Need Urgent Phone Rescue Anywhere in Pune?",
+      "subtitle": "Our verified technicians pick up your device within 30 minutes across Kothrud, Baner, Wakad, Hinjawadi, Viman Nagar, Hadapsar & PCMC."
+    }
+  },
+  "FaqPage": {
+    "breadcrumbs": {
+      "home": "Home",
+      "faq": "FAQs, 90-Day Warranty & Privacy"
+    },
+    "hero": {
+      "title": "Frequently Asked Questions, 90-Day Warranty & Data Privacy",
+      "subtitle": "Everything Pune residents need to know about our doorstep smartphone pickup, Sadashiv Peth cleanroom lab procedures, zero-passcode data security, and 90-day replacement guarantee.",
+      "highlights": {
+        "privacyLabel": "Data Privacy",
+        "privacyVal": "Zero Passcode Needed",
+        "warrantyLabel": "Warranty",
+        "warrantyVal": "90 Days Replacement",
+        "feeLabel": "No Fix, No Fee",
+        "feeVal": "₹0 Unrepaired Charge",
+        "dispatchLabel": "Pune Dispatch",
+        "dispatchVal": "15–40 Mins Pickup"
+      },
+      "bookBtn": "Schedule Doorstep Pickup",
+      "pricesBtn": "Check Repair Prices"
+    },
+    "pillars": {
+      "p1Title": "100% Zero-Passcode Policy",
+      "p1Desc": "We never ask for your lock-screen PIN, pattern, or password. Your device is transported in a sealed anti-static pouch and repaired without touching your personal files.",
+      "p2Title": "90-Day Replacement Warranty",
+      "p2Desc": "Every screen, battery, and OEM component includes a 90-day hassle-free warranty with free support across our Sadashiv Peth center & 2km pickup zone.",
+      "p3Title": "No Fix, No Fee Guarantee",
+      "p3Desc": "Walk-in device inspections at our Sadashiv Peth shop are 100% free, and if a severely damaged motherboard cannot be revived, you pay ₹0 for diagnostics."
+    },
+    "explorer": {
+      "searchPlaceholder": "Search questions (e.g. password, warranty, water damage, Hinjawadi, GST)...",
+      "noResultsTitle": "No matching questions found for \"{query}\"",
+      "noResultsDesc": "Try clearing your search filter or ask our Pune technician directly on WhatsApp.",
+      "resetBtn": "Reset Filters",
+      "helpCardTitle": "Need a Warranty Claim or Custom Advice?",
+      "helpCardSub": "Speak directly with our Sadashiv Peth lead technician for warranty support, motherboard queries, or urgent Pune dispatch.",
+      "whatsappLabel": "Chat with Engineer on WhatsApp",
+      "quickToolsTitle": "Quick Helpful Tools",
+      "toolEstimate": "Instant Price Calculator",
+      "toolDiagnostics": "60-Second Symptom Checker",
+      "toolTrack": "Track Active Repair Order"
+    },
+    "cta": {
+      "title": "Have Another Question? Talk to Our Pune Lab Team",
+      "subtitle": "Call +91 83086 86454 or book a risk-free doorstep pickup anywhere across Pune & PCMC."
+    }
+  }
+}

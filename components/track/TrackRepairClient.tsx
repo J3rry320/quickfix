@@ -301,7 +301,7 @@ export default function TrackRepairClient() {
                   <Phone className="h-3.5 w-3.5" />
                   <span>{t("callHelpline")}</span>
                 </a>
-                <span className="text-error/60">•</span>
+                <span className="text-error">•</span>
                 <a
                   href={contactConfig.whatsapp.getDefaultUrl("Hi QuickFix, I need help checking my repair status.")}
                   target="_blank"
@@ -336,7 +336,7 @@ export default function TrackRepairClient() {
             .
           </p>
 
-          <p className="mt-1 text-xs text-text-muted/80 max-w-md mx-auto">
+          <p className="mt-1 text-xs text-text-muted max-w-md mx-auto">
             {t("notFound.tip")}
           </p>
 
@@ -388,7 +388,7 @@ export default function TrackRepairClient() {
             {/* Status Badge */}
             <div>
               {tracking.status === "pending" && (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-electric-amber/15 text-electric-amber border border-electric-amber/30">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-warning-light text-warning-text border border-warning-border">
                   {t("status.pending")}
                 </span>
               )}

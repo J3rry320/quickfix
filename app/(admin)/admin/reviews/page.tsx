@@ -7,7 +7,6 @@ import {
   X,
   Trash2,
   Eye,
-  RefreshCw,
   Clock,
   CheckCircle2,
   XCircle,
@@ -22,6 +21,7 @@ import AdminPagination from "@/components/admin/ui/AdminPagination";
 import AdminStatusBadge from "@/components/admin/ui/AdminStatusBadge";
 import AdminModal from "@/components/admin/ui/AdminModal";
 import AdminConfirmModal from "@/components/admin/ui/AdminConfirmModal";
+import AdminRefreshButton from "@/components/admin/ui/AdminRefreshButton";
 
 interface AdminReviewItem {
   _id: string;
@@ -209,54 +209,51 @@ export default function AdminReviewsPage() {
       title="Customer Reviews"
       subtitle="Moderate customer feedback, approve verified testimonials, and manage ratings."
       actions={
-        <button
-          type="button"
+        <AdminRefreshButton
           onClick={triggerRefresh}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-clean-white border border-border-default text-xs font-bold text-tech-slate hover:bg-mist-gray transition-colors cursor-pointer"
-        >
-          <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
-          <span>Refresh</span>
-        </button>
+          loading={loading}
+          className="rounded-xl text-tech-slate py-2"
+        />
       }
     >
       {/* Metric Cards Banner */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
-        <div className="bg-clean-white border border-border-default rounded-2xl p-4 shadow-2xs">
-          <div className="flex items-center gap-2 text-text-muted text-xs font-medium">
-            <Clock className="h-4 w-4 text-electric-amber" />
-            <span>Pending Moderation</span>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-6">
+        <div className="bg-clean-white border border-border-default rounded-2xl p-3.5 sm:p-4 shadow-2xs">
+          <div className="flex items-center gap-1.5 sm:gap-2 text-text-muted text-[11px] sm:text-xs font-medium">
+            <Clock className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-electric-amber shrink-0" />
+            <span className="truncate">Pending Moderation</span>
           </div>
-          <div className="font-heading text-2xl font-extrabold text-tech-slate mt-2">
+          <div className="font-heading text-xl sm:text-2xl font-extrabold text-tech-slate mt-1.5 sm:mt-2 tabular-nums">
             {counts.pending}
           </div>
         </div>
 
-        <div className="bg-clean-white border border-border-default rounded-2xl p-4 shadow-2xs">
-          <div className="flex items-center gap-2 text-text-muted text-xs font-medium">
-            <CheckCircle2 className="h-4 w-4 text-success" />
-            <span>Approved</span>
+        <div className="bg-clean-white border border-border-default rounded-2xl p-3.5 sm:p-4 shadow-2xs">
+          <div className="flex items-center gap-1.5 sm:gap-2 text-text-muted text-[11px] sm:text-xs font-medium">
+            <CheckCircle2 className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-success shrink-0" />
+            <span className="truncate">Approved</span>
           </div>
-          <div className="font-heading text-2xl font-extrabold text-tech-slate mt-2">
+          <div className="font-heading text-xl sm:text-2xl font-extrabold text-tech-slate mt-1.5 sm:mt-2 tabular-nums">
             {counts.approved}
           </div>
         </div>
 
-        <div className="bg-clean-white border border-border-default rounded-2xl p-4 shadow-2xs">
-          <div className="flex items-center gap-2 text-text-muted text-xs font-medium">
-            <XCircle className="h-4 w-4 text-text-muted" />
-            <span>Rejected</span>
+        <div className="bg-clean-white border border-border-default rounded-2xl p-3.5 sm:p-4 shadow-2xs">
+          <div className="flex items-center gap-1.5 sm:gap-2 text-text-muted text-[11px] sm:text-xs font-medium">
+            <XCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-text-muted shrink-0" />
+            <span className="truncate">Rejected</span>
           </div>
-          <div className="font-heading text-2xl font-extrabold text-tech-slate mt-2">
+          <div className="font-heading text-xl sm:text-2xl font-extrabold text-tech-slate mt-1.5 sm:mt-2 tabular-nums">
             {counts.rejected}
           </div>
         </div>
 
-        <div className="bg-clean-white border border-border-default rounded-2xl p-4 shadow-2xs">
-          <div className="flex items-center gap-2 text-text-muted text-xs font-medium">
-            <Star className="h-4 w-4 text-flash-orange" />
-            <span>Total Submitted</span>
+        <div className="bg-clean-white border border-border-default rounded-2xl p-3.5 sm:p-4 shadow-2xs">
+          <div className="flex items-center gap-1.5 sm:gap-2 text-text-muted text-[11px] sm:text-xs font-medium">
+            <Star className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-flash-orange shrink-0" />
+            <span className="truncate">Total Submitted</span>
           </div>
-          <div className="font-heading text-2xl font-extrabold text-tech-slate mt-2">
+          <div className="font-heading text-xl sm:text-2xl font-extrabold text-tech-slate mt-1.5 sm:mt-2 tabular-nums">
             {counts.total}
           </div>
         </div>
@@ -279,13 +276,14 @@ export default function AdminReviewsPage() {
       />
 
       {/* Reviews Table */}
-      <div className="mt-4 bg-clean-white border border-border-default rounded-2xl overflow-hidden shadow-2xs">
+      <div className="mt-4 space-y-4">
         <AdminTable
           columns={COLUMNS}
           loading={loading}
           empty={reviews.length === 0}
           emptyTitle="No customer reviews found"
           emptyDescription="There are no reviews matching the current filter criteria."
+          tableClassName="min-w-[680px]"
         >
           {reviews.map((rev) => (
             <tr key={rev._id} className="hover:bg-mist-gray/40 transition-colors">
@@ -426,12 +424,12 @@ export default function AdminReviewsPage() {
           title="Moderate Customer Review"
           subtitle={`Review by ${selectedReview.name}`}
           footer={
-            <div className="flex items-center justify-end gap-2 w-full">
+            <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 w-full">
               <button
                 type="button"
                 onClick={() => setSelectedReview(null)}
                 disabled={isUpdating}
-                className="px-4 py-2 rounded-xl text-xs font-bold text-text-secondary hover:text-tech-slate hover:bg-mist-gray transition-colors cursor-pointer"
+                className="w-full sm:w-auto px-4 py-2 rounded-xl text-xs font-bold text-text-secondary hover:text-tech-slate hover:bg-mist-gray transition-colors cursor-pointer"
               >
                 Cancel
               </button>
@@ -439,7 +437,7 @@ export default function AdminReviewsPage() {
                 type="button"
                 onClick={handleSaveModal}
                 disabled={isUpdating}
-                className="px-4 py-2 rounded-xl bg-flash-orange hover:bg-flash-orange-hover text-clean-white font-heading font-bold text-xs transition-colors cursor-pointer"
+                className="w-full sm:w-auto px-4 py-2 rounded-xl bg-flash-orange hover:bg-flash-orange-hover text-clean-white font-heading font-bold text-xs transition-colors cursor-pointer"
               >
                 {isUpdating ? "Saving..." : "Save Changes"}
               </button>
@@ -455,7 +453,7 @@ export default function AdminReviewsPage() {
 
             {/* Customer & Rating Card */}
             <div className="bg-mist-gray/60 border border-border-default rounded-xl p-3.5 space-y-2">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <span className="font-bold text-tech-slate text-sm">
                     {selectedReview.name}

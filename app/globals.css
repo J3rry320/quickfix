@@ -2,14 +2,16 @@
 @import "lenis/dist/lenis.css";
 
 @theme {
-  /* Brand Accents */
-  --color-flash-orange: #FF5722;
-  --color-flash-orange-hover: #E64A19;
-  --color-flash-orange-text: #C2410C;
+  /* Brand Accents (WCAG AA compliant on white, light surfaces, and with white text) */
+  --color-flash-orange: #C9370A;
+  --color-flash-orange-hover: #B02F08;
+  --color-flash-orange-text: #A82C07;
   --color-flash-orange-subtle: #FFF3EE;
-  --color-electric-amber: #FFA000;
-  --color-electric-amber-hover: #FF8F00;
-  --color-electric-amber-text: #B45309;
+  --color-flash-orange-on-dark: #FF7A50;
+  --color-electric-amber: #B45309;
+  --color-electric-amber-hover: #92400E;
+  --color-electric-amber-text: #92400E;
+  --color-electric-amber-on-dark: #FBBF24;
 
   /* Dark / Tech Neutrals */
   --color-tech-slate: #181B20;
@@ -29,21 +31,26 @@
   --color-border-subtle: #F0F0F2;
   --color-border-strong: #D4D4D8;
   --color-border-dark: #27272A;
+  --color-border-on-dark: #3F3F46;
 
-  /* Typography / Text */
+  /* Typography / Text (High Contrast >= 6.9:1 on light, >= 11.6:1 on dark) */
   --color-text-primary: #181B20;
-  --color-text-secondary: #52525B;
-  --color-text-muted: #595964;
-  --color-text-disabled: #A1A1AA;
-  --color-caption: #595964;
+  --color-text-secondary: #3F3F46;
+  --color-text-muted: #52525B;
+  --color-text-disabled: #595964;
+  --color-caption: #52525B;
+  --color-text-on-dark: #FFFFFF;
+  --color-text-on-dark-muted: #D4D4D8;
+  --color-heart-on-dark: #FB7185;
 
   /* Status - Success */
-  --color-success: #16A34A;
-  --color-success-hover: #15803D;
+  --color-success: #15803D;
+  --color-success-hover: #166534;
   --color-success-light: #F0FDF4;
   --color-success-border: #BBF7D0;
-  --color-success-text: #15803D;
-  --color-success-green: #00C853;
+  --color-success-text: #14532D;
+  --color-success-green: #15803D;
+  --color-success-on-dark: #34D399;
 
   /* Status - Error */
   --color-error: #DC2626;
@@ -53,30 +60,39 @@
   --color-error-text: #991B1B;
 
   /* Status - Warning */
-  --color-warning: #D97706;
-  --color-warning-hover: #B45309;
+  --color-warning: #B45309;
+  --color-warning-hover: #92400E;
   --color-warning-light: #FFFBEB;
   --color-warning-border: #FDE68A;
-  --color-warning-text: #92400E;
+  --color-warning-text: #78350F;
 
   /* Status - Info */
-  --color-info: #2563EB;
-  --color-info-hover: #1D4ED8;
+  --color-info: #1D4ED8;
+  --color-info-hover: #1E40AF;
   --color-info-light: #EFF6FF;
   --color-info-border: #BFDBFE;
-  --color-info-text: #1E40AF;
+  --color-info-text: #1E3A8A;
 
-  /* WhatsApp Brand */
-  --color-whatsapp: #25D366;
-  --color-whatsapp-hover: #20BD5A;
+  /* WhatsApp Brand (WCAG AA compliant >= 6.18:1 with white text) */
+  --color-whatsapp: #0B6E5C;
+  --color-whatsapp-hover: #075E54;
   --color-whatsapp-dark: #075E54;
 
   /* Color Palette - Semantic Roles */
-  --color-primary-accent: #FF5722;
+  --color-primary-accent: #C9370A;
   --color-dark-neutral: #181B20;
-  --color-secondary-accent: #FFA000;
+  --color-secondary-accent: #B45309;
   --color-light-neutral: #F4F5F7;
   --color-base-surface: #FFFFFF;
+
+  /* Illustration / Map Tokens */
+  --color-map-bg: #F8FAFC;
+  --color-map-park: #EDF7EE;
+  --color-map-water: #E0F2FE;
+  --color-map-water-deep: #BAE6FD;
+  --color-map-road: #E2E8F0;
+  --color-map-arterial: #334155;
+  --color-map-pin: #CBD5E1;
 
   /* Fonts */
   --font-heading: var(--font-figtree), system-ui, -apple-system, sans-serif;
@@ -88,6 +104,9 @@
   --text-2xs--line-height: 0.875rem;
   --text-3xs: 0.625rem;
   --text-3xs--line-height: 0.75rem;
+
+  /* Extra-small responsive breakpoint (480px) */
+  --breakpoint-xs: 30rem;
 }
 
 @layer base {

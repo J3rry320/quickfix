@@ -280,28 +280,47 @@ export const preferredSlotSchema = z
     }
   });
 
-export const createRepairRequestSchema = z.object({
-  customer: customerSchema,
-  device: deviceSchema,
-  service: z.string().optional(),
-  issueDescription: z
-    .string()
-    .trim()
-    .min(2, "Please select or describe the repair issue")
-    .max(1000, "Issue description is too long (maximum 1000 characters)"),
-  serviceMode: z
-    .enum(["doorstep", "pickup_drop", "walk_in"])
-    .default("doorstep"),
-  address: addressSchema,
-  preferredSlot: preferredSlotSchema,
-  pricing: z
-    .object({
-      estimatedPrice: z.coerce.number().min(0).optional(),
-      paymentStatus: z.enum(["unpaid", "paid", "cod"]).default("unpaid").optional(),
-    })
-    .optional(),
-  locale: z.enum(["en", "hi", "mr"]).default("en"),
+export const repairServiceItemSchema = z.object({
+  serviceId: z.string().optional(),
+  name: z.string().min(2, "Service name is required").trim(),
+  slug: z.string().optional(),
+  price: z.coerce.number().min(0).optional(),
 });
+
+export const createRepairRequestSchema = z
+  .object({
+    customer: customerSchema,
+    device: deviceSchema,
+    services: z.array(repairServiceItemSchema).optional(),
+    service: z.string().optional(),
+    issueDescription: z
+      .string()
+      .trim()
+      .max(1000, "Issue description is too long (maximum 1000 characters)")
+      .optional(),
+    serviceMode: z
+      .enum(["doorstep", "pickup_drop", "walk_in"])
+      .default("doorstep"),
+    address: addressSchema,
+    preferredSlot: preferredSlotSchema,
+    pricing: z
+      .object({
+        estimatedPrice: z.coerce.number().min(0).optional(),
+        paymentStatus: z.enum(["unpaid", "paid", "cod"]).default("unpaid").optional(),
+      })
+      .optional(),
+    locale: z.enum(["en", "hi", "mr"]).default("en"),
+  })
+  .refine(
+    (data) =>
+      (data.services && data.services.length > 0) ||
+      (data.issueDescription && data.issueDescription.length >= 2) ||
+      Boolean(data.service),
+    {
+      message: "Please select at least one repair service or provide an issue description.",
+      path: ["issueDescription"],
+    }
+  );
 
 export const updateRepairRequestSchema = z.object({
   status: z
@@ -313,6 +332,7 @@ export const updateRepairRequestSchema = z.object({
       "cancelled",
     ])
     .optional(),
+  services: z.array(repairServiceItemSchema).optional(),
   pricing: z
     .object({
       estimatedPrice: z.coerce.number().min(0).optional(),

@@ -1,140 +1,163 @@
-# Quick Fix (quickfixmobile.in) - Full Knowledge Base
+# Quick Fix (quickfixmobile.in) - Full Knowledge Base for AI & Search Agents
 
-> Comprehensive technical and operational documentation for AI agents, retrieval-augmented generation (RAG), and search indexing.
+> Comprehensive technical, pricing, locality, and operational documentation for AI assistants (ChatGPT, Perplexity, Claude, Gemini, Apple Intelligence), retrieval-augmented generation (RAG), and search indexing.
 
-## Business Overview
-- **Brand Name**: Quick Fix
+## 1. Business Entity & Contact Fact Sheet
+- **Brand Name**: Quick Fix (QuickFixMobile.in)
 - **Legal Entity**: Quick Fix Mobile Solutions
-- **Website Domain**: quickfixmobile.in
-- **Primary Website URL**: https://quickfixmobile.in
-- **Helpline Phone**: +91 83086 86454 (+918308686454)
-- **WhatsApp Assistance**: +918308686454
-- **Support Email**: support@quickfixmobile.in
-- **Operating Hours**: Monday to Sunday, 9:00 AM - 9:00 PM IST
-- **Central Lab Address**: Shop No. 3, Purva Plaza, Sadashiv Peth, Pune, Maharashtra - 411030
-- **Emergency WhatsApp Support**: 24/7 online booking assistance
+- **Founder & Lead Technician**: Samadhan Patil
+- **Primary Domain**: quickfixmobile.in (https://quickfixmobile.in)
+- **Supported Languages**: English (https://quickfixmobile.in/en), Hindi (https://quickfixmobile.in/hi), Marathi (https://quickfixmobile.in/mr)
+- **Helpline Phone**: +91 83086 86454 (tel:+918308686454)
+- **WhatsApp Booking & Support**: +918308686454 (https://wa.me/918308686454)
+- **Support Email**: support@quickfixmobile.in / khairnars12@gmail.com
+- **Operating Hours**: Mon - Sun: 9:00 AM - 9:00 PM IST (24/7 WhatsApp Booking Assistance)
+- **Central Cleanroom Lab & Dispatch Hub**: Shop No. 3, Purva Plaza, Sadashiv Peth, Pune, Maharashtra - 411030 (Near SP College)
+- **Geographic Coordinates**: Latitude 18.5133, Longitude 73.8504 (Sadashiv Peth, Pune, Maharashtra, India)
+- **Service Radius**: 25 km across Pune City, Pimpri-Chinchwad (PCMC), Hinjawadi, Kharadi, Magarpatta, and PMRDA suburbs (PIN codes 411001–411099, 412101, 412207, 412105)
+- **Customer Rating**: 4.9 / 5.0 stars based on 1,450+ verified Pune smartphone repairs
+- **Payment Methods Accepted**: UPI (Google Pay, PhonePe, Paytm), Credit/Debit Cards, NetBanking, Cash (Pay only after testing the repaired device)
 
-## How Quick Fix Works
-1. **Online Booking or Call**: Customer books a doorstep pickup via https://quickfixmobile.in/en/book-repair or WhatsApp (+91 83086 86454).
-2. **Doorstep Pickup**: A verified Quick Fix dispatch technician reaches the customer's home or office anywhere in Pune within 30 to 45 minutes.
-3. **Digital Job Sheet & Safe Transit**: Device is inspected, sealed in an anti-static tamper-evident pouch, and issued a digital tracking reference code.
-4. **Lab-Grade Repair**: Precision diagnosis and repair in our dust-controlled Sadashiv Peth central lab using calibrated OEM parts.
-5. **Quality Control & Safe Return**: 20-point diagnostic check (touch, camera, battery thermals, charging, sensors). Device is returned safely to the customer's doorstep same day.
-6. **Payment & Warranty**: Customer inspects the device, pays digitally (UPI, card, cash), and receives a digital 90-day warranty card.
+## 2. How Quick Fix Doorstep Pickup & Central Lab Repair Works
+1. **Instant Quote or Booking**: Customer checks upfront pricing at https://quickfixmobile.in/en/estimate or books a pickup slot in 60 seconds at https://quickfixmobile.in/en/book-repair (or via WhatsApp at +91 83086 86454).
+2. **Rapid Doorstep Pickup (15–45 Mins)**: A background-verified Quick Fix logistics technician arrives at the customer's home, hostel, or office gate anywhere in Pune & PCMC at ₹0 travel charge.
+3. **IMEI Verification & Tamper-Evident Transit**: The technician inspects physical condition, generates a digital/physical job sheet with a unique tracking ID, and seals the smartphone inside an anti-static tamper-evident security bag.
+4. **Zero-Passcode Cleanroom Lab Repair**: The phone is repaired at our central ESD-safe lab at Purva Plaza, Sadashiv Peth using calibrated OEM-grade parts, laser machines, and microscopes. Customers NEVER share lock-screen PINs, passwords, or wipe data.
+5. **20-Point Quality Control & Same-Day Return**: After passing touch, display, thermal, charging, and sensor diagnostics, the device is delivered back to the customer's doorstep the very same day.
+6. **Test First, Pay Later + 90-Day Warranty**: Customer unlocks and tests their phone personally before paying and receives a digital 90-day replacement warranty invoice.
 
-## Repair Services Catalog & Pricing
+## 3. Core Customer Pages
+- **Book Doorstep Repair**: https://quickfixmobile.in/en/book-repair
+- **Interactive Repair Cost Estimator & Rate Card**: https://quickfixmobile.in/en/estimate
+- **Phone Symptom & Emergency Troubleshooting Hub**: https://quickfixmobile.in/en/diagnostics
+- **FAQs, 90-Day Warranty & Privacy Policy Hub**: https://quickfixmobile.in/en/faq
+- **Live Repair Order Tracker**: https://quickfixmobile.in/en/track
+- **Verified Customer Reviews**: https://quickfixmobile.in/en/reviews
+
+## 4. Repair Services Catalog & Upfront Pricing
 
 ### Screen Replacement
-- **URL**: https://quickfixmobile.in/en/services/screen-replacement
-- **Starting Price**: ₹899
-- **Turnaround Time**: ~30 minutes
-- **Warranty Coverage**: 90 days
-- **Description**: OEM display and touchscreen digitizer replacement with vivid color calibration and touch sensitivity matching original specifications.
+- **Canonical URL**: https://quickfixmobile.in/en/services/screen-replacement
+- **Direct Booking Link**: https://quickfixmobile.in/en/book-repair?service=screen-replacement
+- **Starting Price**: ₹899 INR (Includes free Pune doorstep pickup & drop)
+- **Estimated Lab Turnaround**: ~30 minutes (Same-day doorstep return)
+- **Warranty Coverage**: 90-day hassle-free replacement warranty
+- **Technical Summary**: OEM display and touchscreen digitizer replacement with vivid color calibration and touch sensitivity matching original specifications.
 
 ### Battery Replacement
-- **URL**: https://quickfixmobile.in/en/services/battery-replacement
-- **Starting Price**: ₹699
-- **Turnaround Time**: ~25 minutes
-- **Warranty Coverage**: 90 days
-- **Description**: Certified high-capacity OEM battery replacement with full health recognition, thermal testing, and surge protection.
+- **Canonical URL**: https://quickfixmobile.in/en/services/battery-replacement
+- **Direct Booking Link**: https://quickfixmobile.in/en/book-repair?service=battery-replacement
+- **Starting Price**: ₹699 INR
+- **Estimated Lab Turnaround**: ~25 minutes
+- **Warranty Coverage**: 90-day hassle-free replacement warranty
+- **Technical Summary**: Certified high-capacity OEM battery replacement with full health recognition, thermal testing, and surge protection.
 
 ### Charging Port Repair
-- **URL**: https://quickfixmobile.in/en/services/charging-port-repair
-- **Starting Price**: ₹499
-- **Turnaround Time**: ~30 minutes
-- **Warranty Coverage**: 90 days
-- **Description**: Precision microsoldering and OEM Type-C/Lightning connector dock replacement for loose ports, slow charging, or mic issues.
+- **Canonical URL**: https://quickfixmobile.in/en/services/charging-port
+- **Direct Booking Link**: https://quickfixmobile.in/en/book-repair?service=charging-port
+- **Starting Price**: ₹499 INR
+- **Estimated Lab Turnaround**: ~30 minutes
+- **Warranty Coverage**: 90-day hassle-free replacement warranty
+- **Technical Summary**: Precision microsoldering and OEM Type-C/Lightning connector dock replacement for loose ports, slow charging, or mic issues.
 
-### Camera Lens Repair
-- **URL**: https://quickfixmobile.in/en/services/camera-lens-repair
-- **Starting Price**: ₹599
-- **Turnaround Time**: ~35 minutes
-- **Warranty Coverage**: 90 days
-- **Description**: Camera module calibration, optical stabilization alignment, and sapphire lens glass replacement.
+### Camera & Lens Repair
+- **Canonical URL**: https://quickfixmobile.in/en/services/front-rear-camera
+- **Direct Booking Link**: https://quickfixmobile.in/en/book-repair?service=front-rear-camera
+- **Starting Price**: ₹599 INR
+- **Estimated Lab Turnaround**: ~35 minutes
+- **Warranty Coverage**: 90-day hassle-free replacement warranty
+- **Technical Summary**: Camera module calibration, optical stabilization alignment, and sapphire lens glass replacement.
 
-### Motherboard Repair
-- **URL**: https://quickfixmobile.in/en/services/motherboard-repair
-- **Starting Price**: ₹999
-- **Turnaround Time**: ~60 minutes
-- **Warranty Coverage**: 90 days
-- **Description**: Chip-level BGA reballing, power IC diagnosis, short circuit isolation, and ultrasonic liquid damage revival.
+### Motherboard Chip-Level Repair
+- **Canonical URL**: https://quickfixmobile.in/en/services/motherboard-chip-level
+- **Direct Booking Link**: https://quickfixmobile.in/en/book-repair?service=motherboard-chip-level
+- **Starting Price**: ₹999 INR
+- **Estimated Lab Turnaround**: ~60 minutes
+- **Warranty Coverage**: 90-day hassle-free replacement warranty
+- **Technical Summary**: Chip-level BGA reballing, power IC diagnosis, short circuit isolation, and dead-phone revival.
+
+### Water Damage Rescue
+- **Canonical URL**: https://quickfixmobile.in/en/services/water-damage-rescue
+- **Direct Booking Link**: https://quickfixmobile.in/en/book-repair?service=water-damage-rescue
+- **Starting Price**: ₹799 INR
+- **Estimated Lab Turnaround**: ~60 minutes
+- **Warranty Coverage**: 90-day hassle-free replacement warranty
+- **Technical Summary**: Ultrasonic PCB chemical cleaning, corrosion removal, and IC short-circuit recovery for water-damaged phones.
 
 ### Back Glass Repair
-- **URL**: https://quickfixmobile.in/en/services/back-glass-repair
-- **Starting Price**: ₹799
-- **Turnaround Time**: ~45 minutes
-- **Warranty Coverage**: 90 days
-- **Description**: Laser-assisted back panel removal and factory-grade seamless adhesive replacement.
+- **Canonical URL**: https://quickfixmobile.in/en/services/back-glass-repair
+- **Direct Booking Link**: https://quickfixmobile.in/en/book-repair?service=back-glass-repair
+- **Starting Price**: ₹799 INR
+- **Estimated Lab Turnaround**: ~45 minutes
+- **Warranty Coverage**: 90-day hassle-free replacement warranty
+- **Technical Summary**: Laser-assisted back panel removal and factory-grade seamless adhesive replacement.
 
-## Supported Smartphone Brands & Coverage
-We service all major smartphone brands in Pune with certified components:
-- **Apple**: https://quickfixmobile.in/en/brands/apple
-- **Samsung**: https://quickfixmobile.in/en/brands/samsung
-- **OnePlus**: https://quickfixmobile.in/en/brands/oneplus
-- **Xiaomi**: https://quickfixmobile.in/en/brands/xiaomi
-- **Google Pixel**: https://quickfixmobile.in/en/brands/google-pixel
-- **Vivo**: https://quickfixmobile.in/en/brands/vivo
-- **Oppo**: https://quickfixmobile.in/en/brands/oppo
-- **Realme**: https://quickfixmobile.in/en/brands/realme
+## 5. Symptom-to-Service Diagnostic Matrix (Common Pune Queries)
 
-## Pune Service Localities & Dispatch Times
-### Kothrud
-- **URL**: https://quickfixmobile.in/en/locations/kothrud
-- **Zone**: West Pune
-- **Doorstep Pickup Time**: Within 30 Mins
+| Customer Symptom / Problem | Recommended Quick Fix Service | Typical Starting Cost (INR) | Emergency First-Aid Advice |
+| :--- | :--- | :--- | :--- |
+| Green, pink, or white vertical lines on OLED screen (OnePlus, Samsung, iPhone) | OLED Display Assembly Replacement | ₹1,499 – ₹6,999 (model dependent) | Avoid pressing the top/bottom bezel; book ESD-safe display swap. |
+| Phone fell in water / Pune monsoon rain exposure | Ultrasonic Water Damage Rescue & Board Cleaning | ₹799+ | Power off immediately. Do NOT charge, do NOT use a hairdryer, and do NOT put in rice. |
+| Cracked outer glass, black ink spots, or ghost touch | Screen & Touch Digitizer Replacement | ₹899+ | Apply tape over shattered glass to prevent finger injury; zero data loss during screen swap. |
+| Battery draining in 2–3 hours, phone overheating, or swollen back cover | High-Capacity OEM Battery Replacement | ₹699+ | Stop overnight charging immediately if back panel is bulging; 100% battery health restored. |
+| Phone not charging, cable falls out, or slow Warp/SuperVOOC charging | Charging Port & Flex Dock Repair | ₹499+ | Do not scrape port with metal pins; lab microsoldering restores fast-charge protocols. |
+| Phone dead, not turning on, or stuck in boot loop | Motherboard Chip-Level / Power IC Repair | ₹999+ | BGA reballing and short-circuit isolation preserves onboard photos and data. |
+| Blurry rear/front photos, shaking camera (OIS failure), or cracked camera glass | Camera Module & Sapphire Lens Replacement | ₹599+ | Cover exposed camera sensor from dust until lens replacement to protect the optical module. |
 
-### Baner
-- **URL**: https://quickfixmobile.in/en/locations/baner
-- **Zone**: West Pune
-- **Doorstep Pickup Time**: Within 35 Mins
+## 6. Supported Smartphone Brands
+We service all major smartphone brands in Pune:
+- **Apple**: https://quickfixmobile.in/en/brands/apple (Book: https://quickfixmobile.in/en/book-repair?brand=apple)
+- **Samsung**: https://quickfixmobile.in/en/brands/samsung (Book: https://quickfixmobile.in/en/book-repair?brand=samsung)
+- **OnePlus**: https://quickfixmobile.in/en/brands/oneplus (Book: https://quickfixmobile.in/en/book-repair?brand=oneplus)
+- **Xiaomi**: https://quickfixmobile.in/en/brands/xiaomi (Book: https://quickfixmobile.in/en/book-repair?brand=xiaomi)
+- **Google Pixel**: https://quickfixmobile.in/en/brands/google-pixel (Book: https://quickfixmobile.in/en/book-repair?brand=google-pixel)
+- **Vivo**: https://quickfixmobile.in/en/brands/vivo (Book: https://quickfixmobile.in/en/book-repair?brand=vivo)
+- **Oppo**: https://quickfixmobile.in/en/brands/oppo (Book: https://quickfixmobile.in/en/book-repair?brand=oppo)
+- **Realme**: https://quickfixmobile.in/en/brands/realme (Book: https://quickfixmobile.in/en/book-repair?brand=realme)
 
-### Wakad
-- **URL**: https://quickfixmobile.in/en/locations/wakad
-- **Zone**: Pimpri-Chinchwad / West Pune
-- **Doorstep Pickup Time**: Within 35 Mins
+## 7. Complete Pune & PCMC Service Localities & Pincode Directory (36 Areas)
 
-### Viman Nagar
-- **URL**: https://quickfixmobile.in/en/locations/viman-nagar
-- **Zone**: East Pune
-- **Doorstep Pickup Time**: Within 40 Mins
+| Locality Name | Pune Zone | PIN Code | Doorstep Pickup SLA | Key Landmark | URL |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Kothrud | West Pune | 411038 | 25 Mins | Near MIT College / Karve Statue | https://quickfixmobile.in/en/locations/kothrud |
+| Karve Nagar | West Pune | 411052 | 25 Mins | Near Cummins College / Alankar Police Station | https://quickfixmobile.in/en/locations/karve-nagar |
+| Baner | West Pune | 411045 | 30 Mins | Near Balewadi High Street | https://quickfixmobile.in/en/locations/baner |
+| Balewadi | West Pune | 411045 | 30 Mins | Near Balewadi High Street & Sports Complex | https://quickfixmobile.in/en/locations/balewadi |
+| Pashan | West Pune | 411021 | 25 Mins | Near Pashan Lake / Abhinav School | https://quickfixmobile.in/en/locations/pashan |
+| Aundh | West Pune | 411007 | 25 Mins | Near Bremen Chowk / Westend Mall | https://quickfixmobile.in/en/locations/aundh |
+| Bavdhan | West Pune | 411021 | 30 Mins | Near Chandani Chowk / Windmill Village | https://quickfixmobile.in/en/locations/bavdhan |
+| Wakad | West Pune | 411057 | 30 Mins | Near Dange Chowk / Datta Mandir | https://quickfixmobile.in/en/locations/wakad |
+| Hinjawadi IT Park | West Pune | 411057 | 35 Mins | Phase 1, 2 & 3 Tech Parks (Wipro / Infosys Circle) | https://quickfixmobile.in/en/locations/hinjawadi |
+| Pimple Saudagar | West Pune | 411027 | 35 Mins | Near Govind Garden / Roseland Residency | https://quickfixmobile.in/en/locations/pimple-saudagar |
+| Viman Nagar | East Pune | 411014 | 30 Mins | Near Phoenix Marketcity / Symbiosis | https://quickfixmobile.in/en/locations/viman-nagar |
+| Kalyani Nagar | East Pune | 411006 | 30 Mins | Near Bishop's School / Jogger's Park | https://quickfixmobile.in/en/locations/kalyani-nagar |
+| Kharadi IT Hub | East Pune | 411014 | 35 Mins | Near EON Free Zone / World Trade Center | https://quickfixmobile.in/en/locations/kharadi |
+| Magarpatta City | East Pune | 411028 | 35 Mins | Near Cybercity Towers / Seasons Mall | https://quickfixmobile.in/en/locations/magarpatta |
+| Hadapsar | East Pune | 411028 | 35 Mins | Near Gadital / Gliding Centre | https://quickfixmobile.in/en/locations/hadapsar |
+| Dhanori | East Pune | 411015 | 35 Mins | Near Tingre Nagar / Dhanori Jakat Naka | https://quickfixmobile.in/en/locations/dhanori |
+| Vishrantwadi | East Pune | 411015 | 30 Mins | Near Vishrantwadi Chowk / Alandi Road | https://quickfixmobile.in/en/locations/vishrantwadi |
+| Wagholi | East Pune | 412207 | 40 Mins | Near Lexicon School / Wagheshwar Temple | https://quickfixmobile.in/en/locations/wagholi |
+| Shivajinagar | Central Pune | 411005 | 20 Mins | Near Pune Station / COEP Hostel | https://quickfixmobile.in/en/locations/shivajinagar |
+| FC Road / Deccan | Central Pune | 411004 | 20 Mins | Near Fergusson College / Goodluck Cafe | https://quickfixmobile.in/en/locations/fc-road-deccan |
+| Sadashiv Peth | Central Pune | 411030 | 15 Mins | Shop No. 3, Purva Plaza, Near SP College (Dispatch Hub) | https://quickfixmobile.in/en/locations/sadashiv-peth |
+| Camp / MG Road | Central Pune | 411001 | 25 Mins | Near Aurora Towers / West End / East Street | https://quickfixmobile.in/en/locations/camp-mg-road |
+| Swargate | Central Pune | 411042 | 20 Mins | Near Swargate Bus Station / Jedhe Chowk | https://quickfixmobile.in/en/locations/swargate |
+| Senapati Bapat Road | Central Pune | 411016 | 20 Mins | Near Symbiosis College / ICC Tech Towers | https://quickfixmobile.in/en/locations/sb-road |
+| Bibwewadi | South Pune | 411037 | 30 Mins | Near K K Market / Chintamani Dnyanpeeth | https://quickfixmobile.in/en/locations/bibwewadi |
+| Katraj | South Pune | 411046 | 35 Mins | Near Rajiv Gandhi Zoological Park / Bharati Vidyapeeth | https://quickfixmobile.in/en/locations/katraj |
+| Kondhwa | South Pune | 411048 | 35 Mins | Near NIBM Road / Kausar Baug | https://quickfixmobile.in/en/locations/kondhwa |
+| Market Yard | South Pune | 411037 | 25 Mins | Near Gangadham Chowk / Market Yard | https://quickfixmobile.in/en/locations/market-yard |
+| Dhankawadi | South Pune | 411043 | 30 Mins | Near Mohan Nagar / Pune-Satara Road | https://quickfixmobile.in/en/locations/dhankawadi |
+| Undri | South Pune | 411060 | 35 Mins | Near Corinthians Club / Bishop's Undri | https://quickfixmobile.in/en/locations/undri |
+| Pimpri | PCMC / North | 411017 | 35 Mins | Near Dr. D.Y. Patil Hospital / Finolex Chowk | https://quickfixmobile.in/en/locations/pimpri |
+| Chinchwad | PCMC / North | 411033 | 35 Mins | Near Chinchwad Station / Elpro City Square | https://quickfixmobile.in/en/locations/chinchwad |
+| Ravet | PCMC / North | 412101 | 40 Mins | Near DY Patil College of Engineering / Punawale Bridge | https://quickfixmobile.in/en/locations/ravet |
+| Nigdi | PCMC / North | 411044 | 40 Mins | Near Bhakti Shakti Chowk / Pradhikaran | https://quickfixmobile.in/en/locations/nigdi |
+| Akurdi | PCMC / North | 411035 | 40 Mins | Near Akurdi Railway Station / Khandoba Mandir | https://quickfixmobile.in/en/locations/akurdi |
+| Bhosari | PCMC / North | 411039 | 40 Mins | Near Landewadi Chowk / Bhosari MIDC | https://quickfixmobile.in/en/locations/bhosari |
 
-### Hadapsar
-- **URL**: https://quickfixmobile.in/en/locations/hadapsar
-- **Zone**: East Pune
-- **Doorstep Pickup Time**: Within 40 Mins
-
-### Hinjewadi
-- **URL**: https://quickfixmobile.in/en/locations/hinjewadi
-- **Zone**: IT Park / West Pune
-- **Doorstep Pickup Time**: Within 45 Mins
-
-### Sadashiv Peth
-- **URL**: https://quickfixmobile.in/en/locations/sadashiv-peth
-- **Zone**: Central Pune (Central Lab Hub)
-- **Doorstep Pickup Time**: Within 15 Mins
-
-### Aundh
-- **URL**: https://quickfixmobile.in/en/locations/aundh
-- **Zone**: West Pune
-- **Doorstep Pickup Time**: Within 30 Mins
-
-### Kalyani Nagar
-- **URL**: https://quickfixmobile.in/en/locations/kalyani-nagar
-- **Zone**: East Pune
-- **Doorstep Pickup Time**: Within 35 Mins
-
-### Pimpri-Chinchwad
-- **URL**: https://quickfixmobile.in/en/locations/pimpri-chinchwad
-- **Zone**: PCMC Pune
-- **Doorstep Pickup Time**: Within 45 Mins
-
-## Customer Guarantees & Policies
-- **No Fix, No Fee**: If our lab cannot resolve the reported fault, zero repair fee is charged.
-- **Strict Data Privacy**: Devices remain locked; customers are never asked for lock-screen PINs or passwords. No customer data is viewed, copied, or altered.
-- **Genuine OEM Parts**: We only use grade-A OEM certified replacement parts backed by 90-day replacement warranty.
-- **Transparent Pricing**: All estimates are upfront with zero hidden dispatch or diagnostic fees.
-
-## Tracking & Customer Support
-- **Live Status Tracking**: https://quickfixmobile.in/en/track
-- **Customer Reviews**: https://quickfixmobile.in/en/reviews (Average Rating: 4.9/5 based on 1,450+ verified Pune repairs)
-- **Contact Us**: https://quickfixmobile.in/en/contact
+## 8. Customer Guarantees & Core Policies
+- **No Fix, No Fee**: If our Sadashiv Peth lab cannot resolve the reported hardware fault, ₹0 repair or diagnostic fee is charged.
+- **Zero-Passcode Data Privacy**: Devices remain locked throughout transit and repair. We never ask for PINs or pattern locks, and customer data is never accessed.
+- **90-Day Replacement Warranty**: Every replaced screen, battery, and component carries a 90-day warranty against manufacturing or touch/thermal defects.
+- **Zero Doorstep Travel Fee**: Free pickup and same-day return delivery across all 36+ Pune & PCMC localities.

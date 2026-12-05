@@ -5,7 +5,7 @@ import {
   Eye,
   CreditCard,
 } from "lucide-react";
-import SectionHeader from "@/components/landing/SectionHeader";
+import { SectionHeader } from "@/components/ui";
 import DoorstepPickupAssurance from "@/components/landing/DoorstepPickupAssurance";
 
 export default function HowItWorks() {
@@ -62,7 +62,7 @@ export default function HowItWorks() {
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="font-heading text-2xl sm:text-3xl font-black text-flash-orange/40">
+                    <span className="font-heading text-2xl sm:text-3xl font-black text-flash-orange">
                       {step.num}
                     </span>
                     <div className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-clean-white text-flash-orange shadow-2xs border border-border-default">

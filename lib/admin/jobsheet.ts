@@ -111,6 +111,19 @@ export function isChecklistPending(checklist?: DeviceIntakeChecklist): boolean {
   return Object.values(checklist).every((val) => val === "untested");
 }
 
+/**
+ * Formats INR currency amounts cleanly for HTML/print and ASCII-safe PDF views.
+ */
+export function formatJobSheetCurrency(
+  amount?: number,
+  currencyPrefix: string = "₹"
+): string {
+  if (amount === undefined || amount === null || isNaN(amount)) {
+    return `${currencyPrefix}0`;
+  }
+  return `${currencyPrefix}${amount.toLocaleString("en-IN")}`;
+}
+
 export const STANDARD_REPAIR_TERMS = [
   {
     title: "Data Backup & Privacy",

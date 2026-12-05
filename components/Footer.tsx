@@ -1,6 +1,5 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import contactConfig from "@/config/contact";
 import { Link } from "@/i18n/navigation";
 import {
@@ -18,11 +17,7 @@ import Image from "next/image";
 
 export default function Footer() {
   const t = useTranslations("Footer");
-  const [currentYear, setCurrentYear] = useState<number>(2026);
-
-  useEffect(() => {
-    setCurrentYear(new Date().getFullYear());
-  }, []);
+  const currentYear = 2026;
 
   return (
     <footer className="bg-tech-slate text-clean-white pt-12 sm:pt-16 pb-24 md:pb-12 border-t border-border-dark">
@@ -39,23 +34,23 @@ export default function Footer() {
                 className="h-10 w-10 object-contain rounded-xl"
               />
               <span className="font-heading text-xl font-black text-clean-white tracking-tight">
-                QuickFix<span className="text-flash-orange">Mobile</span>
-                <span className="text-clean-white/60 text-sm font-semibold">.in</span>
+                QuickFix<span className="text-flash-orange-on-dark">Mobile</span>
+                <span className="text-text-on-dark-muted text-sm font-semibold">.in</span>
               </span>
             </Link>
 
-            <p className="mt-4 text-xs sm:text-sm text-clean-white/75 font-body leading-relaxed max-w-sm">
+            <p className="mt-4 text-xs sm:text-sm text-text-on-dark-muted font-body leading-relaxed max-w-sm">
               {t("brandDesc")}
             </p>
 
-            <div className="mt-5 flex items-center gap-2 text-xs font-bold text-electric-amber">
+            <div className="mt-5 flex items-center gap-2 text-xs font-bold text-electric-amber-on-dark">
               <ShieldCheck className="h-4 w-4 shrink-0" />
               <span>Pune Express Doorstep Coverage</span>
             </div>
 
             {/* Social Media Links from contactConfig */}
             <div className="mt-5">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-clean-white/70 mb-2">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-text-on-dark-muted mb-2">
                 Follow & Connect
               </p>
               <div className="flex items-center gap-2">
@@ -63,7 +58,7 @@ export default function Footer() {
                   href={contactConfig.social.instagram.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-border-dark bg-tech-slate-dark text-clean-white/80 hover:bg-flash-orange hover:text-clean-white hover:border-flash-orange transition-colors"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-border-on-dark bg-tech-slate-dark text-text-on-dark-muted hover:bg-flash-orange hover:text-clean-white hover:border-flash-orange transition-colors"
                   aria-label="Instagram"
                   title="Instagram"
                 >
@@ -75,7 +70,7 @@ export default function Footer() {
                   href={contactConfig.social.youtube.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-border-dark bg-tech-slate-dark text-clean-white/80 hover:bg-flash-orange hover:text-clean-white hover:border-flash-orange transition-colors"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-border-dark bg-tech-slate-dark text-text-on-dark-muted hover:bg-flash-orange hover:text-clean-white hover:border-flash-orange transition-colors"
                   aria-label="YouTube"
                   title="YouTube"
                 >
@@ -92,11 +87,11 @@ export default function Footer() {
             <h4 className="font-heading text-xs font-extrabold uppercase tracking-wider text-clean-white mb-4">
               {t("quickLinks")}
             </h4>
-            <ul className="space-y-2.5 text-xs sm:text-sm text-clean-white/75 font-medium">
+            <ul className="space-y-2.5 text-xs sm:text-sm text-text-on-dark-muted font-medium">
               <li>
                 <Link
                   href="/about"
-                  className="hover:text-flash-orange transition-colors"
+                  className="hover:text-flash-orange-on-dark transition-colors"
                 >
                   {t("aboutUs")}
                 </Link>
@@ -104,31 +99,47 @@ export default function Footer() {
               <li>
                 <Link
                   href="/book-repair"
-                  className="hover:text-flash-orange transition-colors"
+                  className="hover:text-flash-orange-on-dark transition-colors"
                 >
                   {t("bookDoorstep")}
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/services"
-                  className="hover:text-flash-orange transition-colors"
+                  href="/estimate"
+                  className="hover:text-flash-orange-on-dark transition-colors"
                 >
-                  {t("allServices")}
+                  Price Calculator & Rate Card
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/brands"
-                  className="hover:text-flash-orange transition-colors"
+                  href="/diagnostics"
+                  className="hover:text-flash-orange-on-dark transition-colors"
                 >
-                  {t("allBrands")}
+                  Symptom Diagnostics
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/locations"
+                  className="hover:text-flash-orange-on-dark transition-colors"
+                >
+                  {t("puneLocations")}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/faq"
+                  className="hover:text-flash-orange-on-dark transition-colors"
+                >
+                  FAQs & 90-Day Warranty
                 </Link>
               </li>
               <li>
                 <Link
                   href="/blogs"
-                  className="hover:text-flash-orange transition-colors"
+                  className="hover:text-flash-orange-on-dark transition-colors"
                 >
                   Blogs & Guides
                 </Link>
@@ -136,7 +147,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/reviews"
-                  className="hover:text-flash-orange transition-colors"
+                  className="hover:text-flash-orange-on-dark transition-colors"
                 >
                   Customer Reviews
                 </Link>
@@ -144,7 +155,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/track"
-                  className="hover:text-flash-orange transition-colors"
+                  className="hover:text-flash-orange-on-dark transition-colors"
                 >
                   Track Repair
                 </Link>
@@ -152,7 +163,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/contact"
-                  className="hover:text-flash-orange transition-colors"
+                  className="hover:text-flash-orange-on-dark transition-colors"
                 >
                   {t("contactUs")}
                 </Link>
@@ -160,7 +171,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/terms"
-                  className="hover:text-flash-orange transition-colors"
+                  className="hover:text-flash-orange-on-dark transition-colors"
                 >
                   {t("termsOfService")}
                 </Link>
@@ -168,7 +179,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/privacy"
-                  className="hover:text-flash-orange transition-colors"
+                  className="hover:text-flash-orange-on-dark transition-colors"
                 >
                   {t("privacyPolicy")}
                 </Link>
@@ -181,11 +192,11 @@ export default function Footer() {
             <h4 className="font-heading text-xs font-extrabold uppercase tracking-wider text-clean-white mb-4">
               {t("services")}
             </h4>
-            <ul className="space-y-2.5 text-xs sm:text-sm text-clean-white/75 font-medium">
+            <ul className="space-y-2.5 text-xs sm:text-sm text-text-on-dark-muted font-medium">
               <li>
                 <Link
                   href="/services/screen-replacement"
-                  className="hover:text-flash-orange transition-colors"
+                  className="hover:text-flash-orange-on-dark transition-colors"
                 >
                   {t("screenRepair")}
                 </Link>
@@ -193,7 +204,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/services/battery-replacement"
-                  className="hover:text-flash-orange transition-colors"
+                  className="hover:text-flash-orange-on-dark transition-colors"
                 >
                   {t("batteryReplacement")}
                 </Link>
@@ -201,7 +212,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/services/charging-port"
-                  className="hover:text-flash-orange transition-colors"
+                  className="hover:text-flash-orange-on-dark transition-colors"
                 >
                   {t("chargingPort")}
                 </Link>
@@ -209,7 +220,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/services/front-rear-camera"
-                  className="hover:text-flash-orange transition-colors"
+                  className="hover:text-flash-orange-on-dark transition-colors"
                 >
                   {t("cameraRepair")}
                 </Link>
@@ -217,7 +228,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/services/motherboard-chip-level"
-                  className="hover:text-flash-orange transition-colors"
+                  className="hover:text-flash-orange-on-dark transition-colors"
                 >
                   {t("motherboardRepair")}
                 </Link>
@@ -225,15 +236,15 @@ export default function Footer() {
               <li>
                 <Link
                   href="/services/water-damage-rescue"
-                  className="hover:text-flash-orange transition-colors"
+                  className="hover:text-flash-orange-on-dark transition-colors"
                 >
                   {t("waterDamage")}
                 </Link>
               </li>
-              <li className="pt-2 border-t border-border-dark/80">
+              <li className="pt-2 border-t border-border-on-dark">
                 <Link
                   href="/services"
-                  className="inline-flex items-center gap-1.5 font-bold text-flash-orange hover:text-clean-white transition-colors"
+                  className="inline-flex items-center gap-1.5 font-bold text-flash-orange-on-dark hover:text-clean-white transition-colors"
                 >
                   <span>{t("viewAllServices")}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -247,11 +258,11 @@ export default function Footer() {
             <h4 className="font-heading text-xs font-extrabold uppercase tracking-wider text-clean-white mb-4">
               {t("brands")}
             </h4>
-            <ul className="space-y-2.5 text-xs sm:text-sm text-clean-white/75 font-medium">
+            <ul className="space-y-2.5 text-xs sm:text-sm text-text-on-dark-muted font-medium">
               <li>
                 <Link
                   href="/brands/apple"
-                  className="hover:text-flash-orange transition-colors"
+                  className="hover:text-flash-orange-on-dark transition-colors"
                 >
                   Apple iPhone
                 </Link>
@@ -259,7 +270,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/brands/samsung"
-                  className="hover:text-flash-orange transition-colors"
+                  className="hover:text-flash-orange-on-dark transition-colors"
                 >
                   Samsung Galaxy
                 </Link>
@@ -267,7 +278,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/brands/oneplus"
-                  className="hover:text-flash-orange transition-colors"
+                  className="hover:text-flash-orange-on-dark transition-colors"
                 >
                   OnePlus
                 </Link>
@@ -275,7 +286,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/brands/xiaomi"
-                  className="hover:text-flash-orange transition-colors"
+                  className="hover:text-flash-orange-on-dark transition-colors"
                 >
                   Xiaomi / Redmi
                 </Link>
@@ -283,15 +294,15 @@ export default function Footer() {
               <li>
                 <Link
                   href="/brands/google-pixel"
-                  className="hover:text-flash-orange transition-colors"
+                  className="hover:text-flash-orange-on-dark transition-colors"
                 >
                   Google Pixel
                 </Link>
               </li>
-              <li className="pt-2 border-t border-border-dark/80">
+              <li className="pt-2 border-t border-border-on-dark">
                 <Link
                   href="/brands"
-                  className="inline-flex items-center gap-1.5 font-bold text-flash-orange hover:text-clean-white transition-colors"
+                  className="inline-flex items-center gap-1.5 font-bold text-flash-orange-on-dark hover:text-clean-white transition-colors"
                 >
                   <span>{t("viewAllBrands")}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -305,49 +316,49 @@ export default function Footer() {
             <h4 className="font-heading text-xs font-extrabold uppercase tracking-wider text-clean-white mb-4">
               {t("contactInfo")}
             </h4>
-            <div className="space-y-3 text-xs sm:text-sm text-clean-white/80">
+            <div className="space-y-3 text-xs sm:text-sm text-text-on-dark-muted">
               <div className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 text-flash-orange shrink-0" />
+                <Phone className="h-4 w-4 text-flash-orange-on-dark shrink-0" />
                 <a
                   href={`tel:${contactConfig.phone.value}`}
-                  className="font-bold text-clean-white hover:text-flash-orange transition-colors"
+                  className="font-bold text-clean-white hover:text-flash-orange-on-dark transition-colors"
                 >
                   {contactConfig.phone.display}
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
-                <MessageSquare className="h-4 w-4 text-flash-orange shrink-0" />
+                <MessageSquare className="h-4 w-4 text-flash-orange-on-dark shrink-0" />
                 <a
                   href={contactConfig.whatsapp.getDefaultUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-bold text-clean-white hover:text-flash-orange transition-colors"
+                  className="font-bold text-clean-white hover:text-flash-orange-on-dark transition-colors"
                 >
                   WhatsApp Quick Support
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 text-flash-orange shrink-0" />
+                <Mail className="h-4 w-4 text-flash-orange-on-dark shrink-0" />
                 <a
                   href={`mailto:${contactConfig.email}`}
-                  className="font-bold text-clean-white hover:text-flash-orange transition-colors"
+                  className="font-bold text-clean-white hover:text-flash-orange-on-dark transition-colors"
                 >
                   {contactConfig.email}
                 </a>
               </div>
               <div className="flex items-start gap-2.5">
-                <Clock className="h-4 w-4 text-flash-orange shrink-0 mt-0.5" />
-                <span className="text-clean-white/80">{contactConfig.hours.display}</span>
+                <Clock className="h-4 w-4 text-flash-orange-on-dark shrink-0 mt-0.5" />
+                <span className="text-text-on-dark-muted">{contactConfig.hours.display}</span>
               </div>
               <div className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 text-flash-orange shrink-0 mt-0.5" />
-                <span className="text-clean-white/75 text-xs leading-relaxed">
+                <MapPin className="h-4 w-4 text-flash-orange-on-dark shrink-0 mt-0.5" />
+                <span className="text-text-on-dark-muted text-xs leading-relaxed">
                   {contactConfig.address.full}
                 </span>
               </div>
               <div className="flex items-start gap-2.5">
-                <ShieldCheck className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
-                <span className="text-clean-white/75 text-xs">
+                <ShieldCheck className="h-4 w-4 text-success-on-dark shrink-0 mt-0.5" />
+                <span className="text-text-on-dark-muted text-xs">
                   {contactConfig.serviceAreas.doorstepSla}
                 </span>
               </div>
@@ -356,21 +367,21 @@ export default function Footer() {
         </div>
 
         {/* Bottom Strip: Copyright & Privacy Links paired together on left, Credit on right */}
-        <div className="mt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-clean-white/70 text-center md:text-left">
+        <div className="mt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-text-on-dark-muted text-center md:text-left">
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
             <p>{t("copyright", { year: currentYear })}</p>
-            <span className="hidden sm:inline text-clean-white/30">•</span>
+            <span className="hidden sm:inline text-border-on-dark">•</span>
             <div className="flex items-center gap-3 text-xs font-medium">
               <Link
                 href="/privacy"
-                className="text-clean-white/75 hover:text-clean-white hover:underline transition-colors"
+                className="text-text-on-dark-muted hover:text-clean-white hover:underline transition-colors"
               >
                 {t("privacyPolicy")}
               </Link>
-              <span className="text-clean-white/30">•</span>
+              <span className="text-border-on-dark">•</span>
               <Link
                 href="/terms"
-                className="text-clean-white/75 hover:text-clean-white hover:underline transition-colors"
+                className="text-text-on-dark-muted hover:text-clean-white hover:underline transition-colors"
               >
                 {t("termsOfService")}
               </Link>
@@ -378,14 +389,14 @@ export default function Footer() {
           </div>
 
           {/* Multilingual Developer Credit with clean brand link */}
-          <p className="flex items-center justify-center gap-1 text-clean-white/70">
+          <p className="flex items-center justify-center gap-1 text-text-on-dark-muted">
             {t.rich("designedAndDeveloped", {
               heart: () => (
                 <span
-                  className="inline-flex items-center text-rose-400 mx-0.5 align-middle"
+                  className="inline-flex items-center text-heart-on-dark mx-0.5 align-middle"
                   title="love"
                 >
-                  <Heart className="h-3.5 w-3.5 fill-rose-400 shrink-0 inline" />
+                  <Heart className="h-3.5 w-3.5 fill-heart-on-dark shrink-0 inline" />
                   <span className="sr-only">&lt;3</span>
                 </span>
               ),
@@ -394,7 +405,7 @@ export default function Footer() {
                   href="https://codemedialabs.in"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-bold text-clean-white hover:text-flash-orange hover:underline transition-colors ml-0.5"
+                  className="font-bold text-clean-white hover:text-flash-orange-on-dark hover:underline transition-colors ml-0.5"
                 >
                   {chunks}
                 </a>

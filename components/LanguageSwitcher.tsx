@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect, useTransition } from "react";
 import { useLocale } from "next-intl";
-import { Globe, ChevronDown, Check } from "lucide-react";
+import { Globe, ChevronDown, Check, Loader2 } from "lucide-react";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 
@@ -34,8 +34,11 @@ export default function LanguageSwitcher() {
   const handleSelect = (nextLocale: Locale) => {
     setIsOpen(false);
     if (nextLocale === currentLocale) return;
+    const search = typeof window !== "undefined" ? window.location.search : "";
+    const hash = typeof window !== "undefined" ? window.location.hash : "";
+    const target = `${pathname}${search}${hash}`;
     startTransition(() => {
-      router.replace(pathname, { locale: nextLocale });
+      router.replace(target, { locale: nextLocale });
     });
   };
 
@@ -47,9 +50,13 @@ export default function LanguageSwitcher() {
         disabled={isPending}
         aria-label={`Change language, current is ${languageMeta[currentLocale].label}`}
         aria-expanded={isOpen}
-        className="inline-flex items-center gap-1.5 rounded-xl border border-border-default bg-clean-white px-2.5 py-1.5 text-xs font-bold text-tech-slate hover:bg-mist-gray hover:border-border-strong transition-colors cursor-pointer disabled:opacity-60"
+        className="inline-flex items-center gap-1 sm:gap-1.5 rounded-xl border border-border-default bg-clean-white px-2 sm:px-2.5 py-1.5 text-xs font-bold text-tech-slate hover:bg-mist-gray hover:border-border-strong transition-colors cursor-pointer disabled:opacity-60"
       >
-        <Globe className="h-3.5 w-3.5 text-text-muted shrink-0" />
+        {isPending ? (
+          <Loader2 className="h-3.5 w-3.5 text-flash-orange animate-spin shrink-0" />
+        ) : (
+          <Globe className="h-3.5 w-3.5 text-text-muted shrink-0" />
+        )}
         <span className="uppercase text-[11px] tracking-wider">{languageMeta[currentLocale].code}</span>
         <ChevronDown
           className={`h-3 w-3 text-text-muted transition-transform duration-150 ${

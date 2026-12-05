@@ -127,7 +127,7 @@ export default function AspectBox({
                 </h4>
               )}
               {label && (
-                <p className="text-[11px] sm:text-xs text-clean-white/80 font-medium line-clamp-2 mt-0.5 drop-shadow-xs">
+                <p className="text-[11px] sm:text-xs text-text-on-dark-muted font-medium line-clamp-2 mt-0.5 drop-shadow-xs">
                   {label}
                 </p>
               )}
@@ -198,12 +198,12 @@ export default function AspectBox({
                     : "bg-tech-slate text-clean-white border border-border-dark/40"
                 }`}
               >
-                {fallbackType === "service" && <Wrench className="h-7 w-7 sm:h-8 sm:w-8 text-flash-orange" />}
-                {fallbackType === "model" && <Smartphone className="h-7 w-7 sm:h-8 sm:w-8 text-electric-amber" />}
-                {fallbackType === "brand" && <Sparkles className="h-7 w-7 sm:h-8 sm:w-8 text-flash-orange" />}
-                {fallbackType === "blog" && <BookOpen className="h-7 w-7 sm:h-8 sm:w-8 text-flash-orange" />}
-                {fallbackType === "lab" && <ShieldCheck className="h-7 w-7 sm:h-8 sm:w-8 text-success" />}
-                {fallbackType === "generic" && <ImageIcon className="h-7 w-7 sm:h-8 sm:w-8 text-electric-amber" />}
+                {fallbackType === "service" && <Wrench className={`h-7 w-7 sm:h-8 sm:w-8 ${variant === "glass" ? "text-flash-orange-on-dark" : "text-flash-orange"}`} />}
+                {fallbackType === "model" && <Smartphone className={`h-7 w-7 sm:h-8 sm:w-8 ${variant === "glass" ? "text-electric-amber-on-dark" : "text-electric-amber"}`} />}
+                {fallbackType === "brand" && <Sparkles className={`h-7 w-7 sm:h-8 sm:w-8 ${variant === "glass" ? "text-flash-orange-on-dark" : "text-flash-orange"}`} />}
+                {fallbackType === "blog" && <BookOpen className={`h-7 w-7 sm:h-8 sm:w-8 ${variant === "glass" ? "text-flash-orange-on-dark" : "text-flash-orange"}`} />}
+                {fallbackType === "lab" && <ShieldCheck className={`h-7 w-7 sm:h-8 sm:w-8 ${variant === "glass" ? "text-success-on-dark" : "text-success"}`} />}
+                {fallbackType === "generic" && <ImageIcon className={`h-7 w-7 sm:h-8 sm:w-8 ${variant === "glass" ? "text-electric-amber-on-dark" : "text-electric-amber"}`} />}
               </div>
             )}
 
@@ -220,7 +220,7 @@ export default function AspectBox({
             {label && (
               <p
                 className={`mt-1 text-xs max-w-xs line-clamp-2 leading-relaxed ${
-                  variant === "glass" ? "text-clean-white/80" : "text-text-muted"
+                  variant === "glass" ? "text-clean-white" : "text-text-muted"
                 }`}
               >
                 {label}
@@ -232,12 +232,14 @@ export default function AspectBox({
           <div
             className={`relative z-10 pt-2 border-t flex items-center justify-between text-[11px] font-medium ${
               variant === "glass"
-                ? "border-clean-white/20 text-clean-white/80"
-                : "border-border-default/60 text-text-secondary"
+                ? "border-border-on-dark text-clean-white"
+                : "border-border-default text-text-secondary"
             }`}
           >
             <span>Sadashiv Peth Lab</span>
-            <span className="font-bold text-flash-orange">Express Doorstep Dispatch</span>
+            <span className={`font-bold ${variant === "glass" ? "text-clean-white" : "text-flash-orange"}`}>
+              Express Doorstep Dispatch
+            </span>
           </div>
         </div>
       )}

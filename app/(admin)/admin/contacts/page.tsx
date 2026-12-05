@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { RefreshCw, Mail, Phone, Trash2, MapPin } from "lucide-react";
+import { Mail, Phone, Trash2, MapPin } from "lucide-react";
 import AdminShell from "@/components/admin/AdminShell";
 import { adminFetch } from "@/lib/admin/api";
 import AdminTable, { AdminTableColumn } from "@/components/admin/ui/AdminTable";
@@ -10,6 +10,7 @@ import AdminPagination from "@/components/admin/ui/AdminPagination";
 import AdminStatusBadge from "@/components/admin/ui/AdminStatusBadge";
 import AdminModal from "@/components/admin/ui/AdminModal";
 import AdminConfirmModal from "@/components/admin/ui/AdminConfirmModal";
+import AdminRefreshButton from "@/components/admin/ui/AdminRefreshButton";
 
 interface ContactItem {
   _id: string;
@@ -153,15 +154,10 @@ export default function AdminContactsPage() {
       title="Contact Inquiries"
       subtitle="View, follow up and resolve customer inquiries from website forms"
       actions={
-        <button
-          type="button"
+        <AdminRefreshButton
           onClick={() => setRefreshIndex((k) => k + 1)}
-          disabled={loading}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-border-default bg-clean-white px-3 py-1.5 text-xs font-bold text-text-secondary hover:bg-mist-gray cursor-pointer"
-        >
-          <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
-          <span className="hidden sm:inline">Refresh</span>
-        </button>
+          loading={loading}
+        />
       }
     >
       <div className="space-y-6">
@@ -299,7 +295,7 @@ export default function AdminContactsPage() {
             <div className="space-y-4">
               {/* Sender Details Box */}
               <div className="bg-mist-gray p-3.5 rounded-xl border border-border-default/80 space-y-2 text-xs">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-bold text-tech-slate text-sm">
                     {selectedContact.name}
                   </span>

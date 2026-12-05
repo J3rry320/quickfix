@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { useTranslations } from "next-intl";
 import {
   BookOpen,
@@ -10,7 +10,8 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { EmptyState, Badge, AspectBox } from "@/components/ui";
+import { EmptyState, AspectBox } from "@/components/ui";
+import { useHorizontalScroll } from "@/lib/hooks/useHorizontalScroll";
 
 export interface BlogPostHighlightItem {
   _id: string;
@@ -38,9 +39,12 @@ export default function BlogHighlights({ initialPosts }: BlogHighlightsProps) {
     !initialPosts || initialPosts.length === 0
   );
 
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(false);
+  const {
+    scrollContainerRef,
+    canScrollLeft,
+    canScrollRight,
+    handleScroll,
+  } = useHorizontalScroll([posts], { stepPx: 340 });
 
   useEffect(() => {
     if (initialPosts && initialPosts.length > 0) return;
@@ -69,37 +73,6 @@ export default function BlogHighlights({ initialPosts }: BlogHighlightsProps) {
     };
   }, [initialPosts]);
 
-  // Update scroll buttons state
-  const updateScrollButtons = () => {
-    const el = scrollContainerRef.current;
-    if (!el) return;
-    const { scrollLeft, scrollWidth, clientWidth } = el;
-    setCanScrollLeft(scrollLeft > 8);
-    setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 8);
-  };
-
-  useEffect(() => {
-    updateScrollButtons();
-    const el = scrollContainerRef.current;
-    if (el) {
-      el.addEventListener("scroll", updateScrollButtons, { passive: true });
-      window.addEventListener("resize", updateScrollButtons);
-    }
-    return () => {
-      if (el) {
-        el.removeEventListener("scroll", updateScrollButtons);
-      }
-      window.removeEventListener("resize", updateScrollButtons);
-    };
-  }, [posts]);
-
-  const handleScroll = (direction: "left" | "right") => {
-    const el = scrollContainerRef.current;
-    if (!el) return;
-    const scrollOffset = direction === "left" ? -340 : 340;
-    el.scrollBy({ left: scrollOffset, behavior: "smooth" });
-  };
-
   return (
     <section
       id="blog-highlights"
@@ -109,11 +82,6 @@ export default function BlogHighlights({ initialPosts }: BlogHighlightsProps) {
         {/* Header with Navigation Controls */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-12">
           <div className="max-w-2xl">
-            <div className="mb-2.5">
-              <Badge variant="accent" size="sm">
-                {t("badge")}
-              </Badge>
-            </div>
             <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-tech-slate tracking-tight">
               {t("title")}
             </h2>

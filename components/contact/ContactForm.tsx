@@ -4,7 +4,12 @@ import { useState, useEffect, useRef } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { Send, AlertCircle, Loader2 } from "lucide-react";
 import contactConfig from "@/config/contact";
-import { contactFormSchema } from "@/lib/validations/contact";
+import {
+  contactFormSchema,
+  extractZodFieldErrors,
+  ContactSubmissionError,
+  submitContactInquiry,
+} from "@/lib/validations/contact";
 
 import { FormLoadingState, FormSuccessState } from "@/components/ui/form-states";
 
@@ -61,14 +66,7 @@ export default function ContactForm() {
     });
 
     if (!result.success) {
-      const errors: Record<string, string> = {};
-      for (const issue of result.error.issues) {
-        const key = issue.path[issue.path.length - 1] as string;
-        if (key && !errors[key]) {
-          errors[key] = issue.message;
-        }
-      }
-      setFieldErrors(errors);
+      setFieldErrors(extractZodFieldErrors(result.error.issues));
       setErrorMessage(result.error.issues[0]?.message || "Please correct the highlighted fields.");
       setTimeout(() => {
         if (errorRef.current) {
@@ -85,40 +83,27 @@ export default function ContactForm() {
     setIsSubmitting(true);
 
     try {
-      const res = await fetch("/api/contacts", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-quickfix-csrf": "quickfix-valid",
-        },
-        body: JSON.stringify({
-          name: name.trim(),
-          phone: cleanPhone,
-          email: email.trim() || undefined,
-          subject: subject.trim(),
-          area: area.trim() || undefined,
-          message: message.trim(),
-          source: "contact_page",
-          locale,
-        }),
+      await submitContactInquiry({
+        name: name.trim(),
+        phone: cleanPhone,
+        email: email.trim() || undefined,
+        subject: subject.trim(),
+        area: area.trim() || undefined,
+        message: message.trim(),
+        source: "contact_page",
+        locale,
       });
-
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        if (data.error?.details && typeof data.error.details === "object") {
-          const sErrors: Record<string, string> = {};
-          for (const [k, v] of Object.entries(data.error.details)) {
-            const field = k.split(".").pop() || k;
-            sErrors[field] = String(v);
-          }
-          setFieldErrors(sErrors);
-        }
-        throw new Error(data.error?.message || "Failed to send your inquiry. Please try calling directly.");
-      }
 
       setIsSuccess(true);
     } catch (err) {
-      setErrorMessage(err instanceof Error ? err.message : "Something went wrong. Please call or WhatsApp us.");
+      if (err instanceof ContactSubmissionError && err.fieldErrors) {
+        setFieldErrors(err.fieldErrors);
+      }
+      setErrorMessage(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please call or WhatsApp us."
+      );
       setTimeout(() => {
         errorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 50);

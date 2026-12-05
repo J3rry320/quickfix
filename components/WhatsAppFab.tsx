@@ -1,13 +1,51 @@
 "use client";
 
+import { usePathname } from "@/i18n/navigation";
 import contactConfig from "@/config/contact";
 
 interface WhatsAppFabProps {
   message?: string;
 }
 
+function humanizeSlug(slug: string): string {
+  return slug
+    .split("-")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+}
+
+export function getContextualWhatsAppMessage(pathname: string, customMessage?: string): string | undefined {
+  if (customMessage) return customMessage;
+  if (!pathname) return undefined;
+
+  const segments = pathname.split("/").filter(Boolean);
+  if (segments[0] === "locations" && segments[1]) {
+    const areaName = humanizeSlug(segments[1]);
+    return `Hello QuickFix, I am in ${areaName}, Pune and need doorstep mobile repair service.`;
+  }
+  if (segments[0] === "brands" && segments[1] && segments[2]) {
+    const brandName = humanizeSlug(segments[1]);
+    const modelName = humanizeSlug(segments[2]);
+    return `Hello QuickFix Pune, I need a doorstep repair quote for my ${brandName} ${modelName}.`;
+  }
+  if (segments[0] === "brands" && segments[1]) {
+    const brandName = humanizeSlug(segments[1]);
+    return `Hello QuickFix Pune, I need doorstep repair service for my ${brandName} smartphone.`;
+  }
+  if (segments[0] === "services" && segments[1]) {
+    const serviceName = humanizeSlug(segments[1]);
+    return `Hello QuickFix Pune, I need ${serviceName} service for my phone.`;
+  }
+  if (segments[0] === "diagnostics") {
+    return "Hello QuickFix Pune, I need help diagnosing an issue with my smartphone.";
+  }
+  return undefined;
+}
+
 export default function WhatsAppFab({ message }: WhatsAppFabProps) {
-  const whatsappUrl = contactConfig.whatsapp.getDefaultUrl(message);
+  const pathname = usePathname();
+  const contextualMsg = getContextualWhatsAppMessage(pathname, message);
+  const whatsappUrl = contactConfig.whatsapp.getDefaultUrl(contextualMsg);
 
   return (
     <aside aria-label="WhatsApp Support Floating Button">
@@ -18,7 +56,6 @@ export default function WhatsAppFab({ message }: WhatsAppFabProps) {
         aria-label="Chat with QuickFix on WhatsApp"
         className="hidden md:flex fixed bottom-6 right-6 z-40 items-center justify-center gap-2.5 rounded-full bg-whatsapp-dark p-3.5 sm:py-3 sm:px-5 text-clean-white shadow-lg shadow-black/15 hover:bg-whatsapp-hover hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-200 select-none"
       >
-        {/* Clean Official WhatsApp Icon */}
         <div className="flex h-6 w-6 items-center justify-center shrink-0">
           <svg
             viewBox="0 0 448 512"
@@ -30,7 +67,6 @@ export default function WhatsAppFab({ message }: WhatsAppFabProps) {
           </svg>
         </div>
 
-        {/* Text Label on desktop, compact round on small mobile */}
         <span className="hidden sm:inline-block font-heading font-extrabold text-sm tracking-tight text-clean-white">
           WhatsApp Us
         </span>

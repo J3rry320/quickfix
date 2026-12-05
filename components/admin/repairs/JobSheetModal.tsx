@@ -43,6 +43,12 @@ interface RepairBookingReference {
     model: string;
     color?: string;
   };
+  services?: Array<{
+    serviceId?: string | { _id?: string; name?: string };
+    name: string;
+    slug?: string;
+    price?: number;
+  }>;
   service?: {
     _id?: string;
     name?: string;
@@ -113,29 +119,29 @@ function JobSheetModalContent({
     repair?.pricing?.estimatedPrice ??
     (repair ? 1499 : 1999);
 
-  // Editable states for Job Sheet
-  const [jobSheetNo, setJobSheetNo] = useState(() =>
+  // Editable states & stable metadata for Job Sheet
+  const [jobSheetNo] = useState(() =>
     repair ? formatJobSheetNumber(repair.bookingReference) : formatJobSheetNumber()
   );
-  const [bookingRef, setBookingRef] = useState(
+  const [bookingRef] = useState(
     () => repair?.bookingReference || `QF-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`
   );
-  const [date, setDate] = useState(() => repair?.createdAt || new Date().toISOString());
+  const [date] = useState(() => repair?.createdAt || new Date().toISOString());
   const [serviceMode, setServiceMode] = useState<"doorstep" | "pickup_drop" | "walk_in">(
     () => repair?.serviceMode || "doorstep"
   );
-  const [status, setStatus] = useState(() => repair?.status || "confirmed");
+  const status = repair?.status || "confirmed";
 
   // Customer
   const [custName, setCustName] = useState(() => repair?.customer?.name || "");
   const [custPhone, setCustPhone] = useState(() => repair?.customer?.phone || "");
   const [custAltPhone, setCustAltPhone] = useState("");
-  const [custEmail, setCustEmail] = useState(() => repair?.customer?.email || "");
+  const custEmail = repair?.customer?.email || "";
   const [custAddress, setCustAddress] = useState(() => repair?.address?.streetAddress || "");
   const [custArea, setCustArea] = useState(() => repair?.address?.area || "Sadashiv Peth");
-  const [custCity, setCustCity] = useState(() => repair?.address?.city || "Pune");
+  const custCity = repair?.address?.city || "Pune";
   const [custPincode, setCustPincode] = useState(() => repair?.address?.pincode || "411030");
-  const [custLandmark, setCustLandmark] = useState(() => repair?.address?.landmark || "");
+  const custLandmark = repair?.address?.landmark || "";
 
   // Device
   const [brand, setBrand] = useState(() => repair?.device?.brand || "Apple");
@@ -151,38 +157,51 @@ function JobSheetModalContent({
   const [checklist, setChecklist] = useState<DeviceIntakeChecklist>(DEFAULT_CHECKLIST);
 
   // Issues & Work
-  const [reportedFault, setReportedFault] = useState(
-    () =>
-      repair?.issueDescription ||
-      (repair ? "Device service requested" : "")
-  );
-  const [serviceName, setServiceName] = useState(
-    () => (repair ? sName : "")
-  );
+  const reportedFault =
+    repair?.issueDescription ||
+    (repair ? "Device service requested" : "");
+  const serviceName =
+    repair?.services && repair.services.length > 0
+      ? repair.services.map((s) => s.name).join(", ")
+      : repair
+        ? sName
+        : "";
   const [workshopNotes, setWorkshopNotes] = useState("");
 
   // Pricing & Items
-  const [items, setItems] = useState<JobSheetItem[]>(() => [
-    {
-      description: repair
-        ? `${sName} (${repair.device?.brand || ""} ${repair.device?.model || ""})`
-        : "Mobile Diagnostic & Repair",
-      type: "service",
-      quantity: 1,
-      unitPrice: initialPrice,
-      totalPrice: initialPrice,
-    },
-  ]);
+  const [items, setItems] = useState<JobSheetItem[]>(() => {
+    if (repair?.services && repair.services.length > 0) {
+      return repair.services.map((svc) => {
+        const itemPrice = svc.price ?? Math.round(initialPrice / repair.services!.length);
+        return {
+          description: `${svc.name} (${repair.device?.brand || ""} ${repair.device?.model || ""})`,
+          type: "service" as const,
+          quantity: 1,
+          unitPrice: itemPrice,
+          totalPrice: itemPrice,
+        };
+      });
+    }
+    return [
+      {
+        description: repair
+          ? `${sName} (${repair.device?.brand || ""} ${repair.device?.model || ""})`
+          : "Mobile Diagnostic & Repair",
+        type: "service",
+        quantity: 1,
+        unitPrice: initialPrice,
+        totalPrice: initialPrice,
+      },
+    ];
+  });
   const [totalPrice, setTotalPrice] = useState<number>(initialPrice);
   const [advancePaid, setAdvancePaid] = useState<number>(0);
-  const [diagnosticFee, setDiagnosticFee] = useState<number>(0);
-  const [discount, setDiscount] = useState<number>(0);
+  const diagnosticFee = 0;
+  const discount = 0;
   const [paymentStatus, setPaymentStatus] = useState<"unpaid" | "paid" | "cod">(
     () => repair?.pricing?.paymentStatus || "unpaid"
   );
-  const [paymentMethod, setPaymentMethod] = useState<string>(
-    () => repair?.pricing?.paymentMethod || "UPI"
-  );
+  const paymentMethod = repair?.pricing?.paymentMethod || "UPI";
 
   // Catalogue Options
   const [brandsList, setBrandsList] = useState<Array<{ _id: string; name: string }>>([]);

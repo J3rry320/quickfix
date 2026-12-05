@@ -1,7 +1,14 @@
 import { siteConfig } from "@/config/seo";
 import contactConfig from "@/config/contact";
 import { LOCALITIES_CATALOG } from "@/config/catalogue-data";
-import { getDbBrands, getDbServices } from "@/lib/db/catalogue";
+import {
+  getDbBrands,
+  getDbServices,
+  getPopularDbModels,
+  type DbDeviceModelItem,
+  type DbBrandItem,
+} from "@/lib/db/catalogue";
+import { getDbPublishedBlogs } from "@/lib/db/blogs";
 
 export async function GET() {
   const siteUrl = siteConfig.url.replace(/\/$/, "");
@@ -14,15 +21,22 @@ export async function GET() {
     startingPrice?: number;
     estimatedTimeMinutes?: number;
     warrantyDays?: number;
+    commonIssues?: string[];
   }[] = [];
+  let popularModels: Array<DbDeviceModelItem & { brand: DbBrandItem }> = [];
+  let blogPosts: Array<{ title: string; slug: string; excerpt?: string; category?: string }> = [];
 
   try {
-    const [dbBrands, dbServices] = await Promise.all([
+    const [dbBrands, dbServices, dbModels, dbBlogs] = await Promise.all([
       getDbBrands(),
       getDbServices(),
+      getPopularDbModels(40),
+      getDbPublishedBlogs({ limit: 20 }),
     ]);
     brands = dbBrands;
     services = dbServices;
+    popularModels = dbModels;
+    blogPosts = dbBlogs.posts || [];
   } catch {
     brands = [
       { name: "Apple", slug: "apple" },
@@ -53,101 +67,155 @@ export async function GET() {
       },
       {
         name: "Charging Port Repair",
-        slug: "charging-port-repair",
+        slug: "charging-port",
         description: "Precision microsoldering and OEM Type-C/Lightning connector dock replacement.",
         startingPrice: 499,
         estimatedTimeMinutes: 30,
         warrantyDays: 90,
       },
       {
-        name: "Camera Lens Repair",
-        slug: "camera-lens-repair",
+        name: "Camera & Lens Repair",
+        slug: "front-rear-camera",
         description: "Camera module calibration, optical sensor fix, and sapphire lens glass replacement.",
         startingPrice: 599,
         estimatedTimeMinutes: 35,
         warrantyDays: 90,
       },
       {
-        name: "Motherboard Repair",
-        slug: "motherboard-repair",
+        name: "Motherboard Chip-Level Repair",
+        slug: "motherboard-chip-level",
         description: "Chip-level BGA reballing, power IC diagnosis, and liquid damage ultrasonic revival.",
         startingPrice: 999,
         estimatedTimeMinutes: 60,
         warrantyDays: 90,
       },
       {
-        name: "Back Glass Repair",
-        slug: "back-glass-repair",
-        description: "Laser-assisted back glass removal and factory-grade seamless adhesive replacement.",
+        name: "Water Damage Rescue",
+        slug: "water-damage-rescue",
+        description: "Ultrasonic chemical board cleaning, corrosion removal, and IC short-circuit recovery.",
         startingPrice: 799,
-        estimatedTimeMinutes: 45,
+        estimatedTimeMinutes: 60,
         warrantyDays: 90,
       },
     ];
   }
 
-  const content = `# ${siteConfig.name} (${siteConfig.domain}) - Full Knowledge Base
+  const content = `# ${siteConfig.name} (${siteConfig.domain}) - Full Knowledge Base for AI & Search Agents
 
-> Comprehensive technical and operational documentation for AI agents, retrieval-augmented generation (RAG), and search indexing.
+> Comprehensive technical, pricing, locality, and operational documentation for AI assistants (ChatGPT, Perplexity, Claude, Gemini, Apple Intelligence), retrieval-augmented generation (RAG), and search indexing.
 
-## Business Overview
-- **Brand Name**: ${contactConfig.brand}
+## 1. Business Entity & Contact Fact Sheet
+- **Brand Name**: ${contactConfig.brand} (QuickFixMobile.in)
 - **Legal Entity**: ${contactConfig.legalName}
-- **Website Domain**: ${siteConfig.domain}
-- **Primary Website URL**: ${siteUrl}
-- **Helpline Phone**: ${contactConfig.phone.display} (${contactConfig.phone.value})
-- **WhatsApp Assistance**: +${contactConfig.whatsapp.number}
-- **Support Email**: ${contactConfig.supportEmail}
-- **Operating Hours**: Monday to Sunday, 9:00 AM - 9:00 PM IST
-- **Central Lab Address**: ${contactConfig.address.full}
-- **Emergency WhatsApp Support**: 24/7 online booking assistance
+- **Founder & Lead Technician**: ${contactConfig.ownerName}
+- **Primary Domain**: ${siteConfig.domain} (${siteUrl})
+- **Supported Languages**: English (${siteUrl}/en), Hindi (${siteUrl}/hi), Marathi (${siteUrl}/mr)
+- **Helpline Phone**: ${contactConfig.phone.display} (tel:${contactConfig.phone.value})
+- **WhatsApp Booking & Support**: +${contactConfig.whatsapp.number} (https://wa.me/${contactConfig.whatsapp.number})
+- **Support Email**: ${contactConfig.supportEmail} / ${contactConfig.email}
+- **Operating Hours**: ${contactConfig.hours.display} (${contactConfig.hours.emergencySupport})
+- **Central Cleanroom Lab & Dispatch Hub**: ${contactConfig.address.full} (${contactConfig.address.landmark})
+- **Geographic Coordinates**: Latitude 18.5133, Longitude 73.8504 (Sadashiv Peth, Pune, Maharashtra, India)
+- **Service Coverage & Pickup Policy**:
+  - **Free Doorstep Pickup Zone (Within 2km of Sadashiv Peth)**: 100% free (₹0) doorstep pickup & return across 15 areas: Sadashiv Peth, Navi Peth, Narayan Peth, Shaniwar Peth, Budhwar Peth, Shukrawar Peth, Kasba Peth, Deccan Gymkhana, Erandwane, Dattawadi, Parvati Paytha, Swargate, Lokmanya Nagar, Rajendra Nagar, and Mandai.
+  - **Rest of Pune & PCMC**: Doorstep mobile pickup available for a nominal pickup charge (confirmed on call), OR customers can drop off their device at our Sadashiv Peth center for a free inspection (₹0), after which our technician discusses the next repairs accordingly.
+- **Customer Rating**: 4.9 / 5.0 stars based on 1,450+ verified Pune smartphone repairs
+- **Payment Methods Accepted**: UPI (Google Pay, PhonePe, Paytm), Credit/Debit Cards, NetBanking, Cash (Pay only after testing the repaired device)
 
-## How Quick Fix Works
-1. **Online Booking or Call**: Customer books a doorstep pickup via ${siteUrl}/en/book-repair or WhatsApp (+91 83086 86454).
-2. **Doorstep Pickup**: A verified Quick Fix dispatch technician reaches the customer's home or office anywhere in Pune within 30 to 45 minutes.
-3. **Digital Job Sheet & Safe Transit**: Device is inspected, sealed in an anti-static tamper-evident pouch, and issued a digital tracking reference code.
-4. **Lab-Grade Repair**: Precision diagnosis and repair in our dust-controlled Sadashiv Peth central lab using calibrated OEM parts.
-5. **Quality Control & Safe Return**: 20-point diagnostic check (touch, camera, battery thermals, charging, sensors). Device is returned safely to the customer's doorstep same day.
-6. **Payment & Warranty**: Customer inspects the device, pays digitally (UPI, card, cash), and receives a digital 90-day warranty card.
+## 2. How Quick Fix Doorstep Pickup, Free Shop Drop-Off & Central Lab Repair Works
+1. **Instant Quote or Booking**: Customer checks upfront pricing at ${siteUrl}/en/estimate or books a pickup / shop drop-off slot in 60 seconds at ${siteUrl}/en/book-repair (or via WhatsApp at ${contactConfig.phone.display}).
+2. **Doorstep Pickup or Free Shop Drop-Off Inspection**:
+   - **Doorstep Pickup**: Free within 2km of Sadashiv Peth (15 areas); nominal pickup charge for mobile phones in other Pune areas.
+   - **Shop Drop-Off**: Customer drops off their device at Shop No. 3, Purva Plaza, Sadashiv Peth for a free diagnostic inspection, after which the technician discusses the next repairs with the customer.
+3. **IMEI Verification & Tamper-Evident Transit**: The technician inspects physical condition, generates a digital/physical job sheet with a unique tracking ID, and seals the smartphone inside an anti-static tamper-evident security bag.
+4. **Zero-Passcode Cleanroom Lab Repair**: The phone is repaired at our central ESD-safe lab at Purva Plaza, Sadashiv Peth using calibrated OEM-grade parts, laser machines, and microscopes. Customers NEVER share lock-screen PINs, passwords, or wipe data.
+5. **20-Point Quality Control & Same-Day Return**: After passing touch, display, thermal, charging, and sensor diagnostics, the device is delivered back to the customer's doorstep the very same day.
+6. **Test First, Pay Later + 90-Day Warranty**: Customer unlocks and tests their phone personally before paying and receives a digital 90-day replacement warranty invoice.
 
-## Repair Services Catalog & Pricing
+## 3. Core Customer Pages
+- **Book Doorstep Repair**: ${siteUrl}/en/book-repair
+- **Interactive Repair Cost Estimator & Rate Card**: ${siteUrl}/en/estimate
+- **Phone Symptom & Emergency Troubleshooting Hub**: ${siteUrl}/en/diagnostics
+- **FAQs, 90-Day Warranty & Privacy Policy Hub**: ${siteUrl}/en/faq
+- **Live Repair Order Tracker**: ${siteUrl}/en/track
+- **Verified Customer Reviews**: ${siteUrl}/en/reviews
+
+## 4. Repair Services Catalog & Upfront Pricing
 
 ${services
   .map(
     (s) => `### ${s.name}
-- **URL**: ${siteUrl}/en/services/${s.slug}
-- **Starting Price**: ₹${s.startingPrice ?? 499}
-- **Turnaround Time**: ~${s.estimatedTimeMinutes ?? 30} minutes
-- **Warranty Coverage**: ${s.warrantyDays ?? 90} days
-- **Description**: ${s.description ?? "Certified repair with genuine OEM components."}
+- **Canonical URL**: ${siteUrl}/en/services/${s.slug}
+- **Direct Booking Link**: ${siteUrl}/en/book-repair?service=${s.slug}
+- **Starting Price**: ₹${s.startingPrice ?? 499} INR (Free doorstep pickup within 2km of Sadashiv Peth / Free shop drop-off inspection)
+- **Estimated Lab Turnaround**: ~${s.estimatedTimeMinutes ?? 30} minutes (Same-day doorstep return)
+- **Warranty Coverage**: ${s.warrantyDays ?? 90}-day hassle-free replacement warranty
+- **Technical Summary**: ${s.description ?? "Certified lab repair with genuine OEM-grade components."}
+${
+  s.commonIssues && s.commonIssues.length > 0
+    ? `- **Symptoms Resolved**: ${s.commonIssues.join("; ")}`
+    : ""
+}`
+  )
+  .join("\n\n")}
+
+## 5. Symptom-to-Service Diagnostic Matrix (Common Pune Queries)
+
+| Customer Symptom / Problem | Recommended Quick Fix Service | Typical Starting Cost (INR) | Emergency First-Aid Advice |
+| :--- | :--- | :--- | :--- |
+| Green, pink, or white vertical lines on OLED screen (OnePlus, Samsung, iPhone) | OLED Display Assembly Replacement | ₹1,499 – ₹6,999 (model dependent) | Avoid pressing the top/bottom bezel; book ESD-safe display swap. |
+| Phone fell in water / Pune monsoon rain exposure | Ultrasonic Water Damage Rescue & Board Cleaning | ₹799+ | Power off immediately. Do NOT charge, do NOT use a hairdryer, and do NOT put in rice. |
+| Cracked outer glass, black ink spots, or ghost touch | Screen & Touch Digitizer Replacement | ₹899+ | Apply tape over shattered glass to prevent finger injury; zero data loss during screen swap. |
+| Battery draining in 2–3 hours, phone overheating, or swollen back cover | High-Capacity OEM Battery Replacement | ₹699+ | Stop overnight charging immediately if back panel is bulging; 100% battery health restored. |
+| Phone not charging, cable falls out, or slow Warp/SuperVOOC charging | Charging Port & Flex Dock Repair | ₹499+ | Do not scrape port with metal pins; lab microsoldering restores fast-charge protocols. |
+| Phone dead, not turning on, or stuck in boot loop | Motherboard Chip-Level / Power IC Repair | ₹999+ | BGA reballing and short-circuit isolation preserves onboard photos and data. |
+| Blurry rear/front photos, shaking camera (OIS failure), or cracked camera glass | Camera Module & Sapphire Lens Replacement | ₹599+ | Cover exposed camera sensor from dust until lens replacement to protect the optical module. |
+
+## 6. Supported Smartphone Brands & Model Pricing Matrix
+We service all major smartphone brands in Pune:
+${brands.map((b) => `- **${b.name}**: ${siteUrl}/en/brands/${b.slug} (Book: ${siteUrl}/en/book-repair?brand=${b.slug})`).join("\n")}
+
+${
+  popularModels.length > 0
+    ? `### Popular Smartphone Models & Starting Repair Prices in Pune
+| Brand | Model | Model Repair URL | Starting Repair Price (INR) |
+| :--- | :--- | :--- | :--- |
+${popularModels
+  .filter((m) => m.brand && typeof m.brand === "object" && "slug" in m.brand)
+  .map((m) => {
+    const b = m.brand as DbBrandItem;
+    const prices = (m.servicePricing || [])
+      .map((sp) => sp.price)
+      .filter((p) => typeof p === "number" && p > 0);
+    const minPrice = prices.length > 0 ? Math.min(...prices) : 699;
+    return `| ${b.name} | ${m.name} | ${siteUrl}/en/brands/${b.slug}/${m.slug} | From ₹${minPrice} |`;
+  })
+  .join("\n")}
 `
+    : ""
+}
+## 7. Complete Pune & PCMC Service Localities & Pincode Directory (36 Areas)
+
+| Locality Name | Pune Zone | PIN Code | Doorstep Pickup SLA | Key Landmark | Neighborhoods Covered | URL |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+${LOCALITIES_CATALOG.map(
+  (loc) =>
+    `| ${loc.name} | ${loc.zone} | ${loc.pincode} | ${loc.dispatchTime} | ${loc.landmark} | ${loc.popularNeighborhoods.join(", ")} | ${siteUrl}/en/locations/${loc.slug} |`
+).join("\n")}
+
+## 8. Published Repair Guides & Technical Articles
+${blogPosts
+  .map(
+    (p) =>
+      `- **${p.title}** (${p.category || "Guide"}): ${siteUrl}/en/blogs/${p.slug} — ${p.excerpt || ""}`
   )
   .join("\n")}
 
-## Supported Smartphone Brands & Coverage
-We service all major smartphone brands in Pune with certified components:
-${brands.map((b) => `- **${b.name}**: ${siteUrl}/en/brands/${b.slug}`).join("\n")}
-
-## Pune Service Localities & Dispatch Times
-${LOCALITIES_CATALOG.map(
-  (loc) => `### ${loc.name}
-- **URL**: ${siteUrl}/en/locations/${loc.slug}
-- **Zone**: ${loc.zone} Pune
-- **Doorstep Pickup Time**: Within ${loc.dispatchTime}
-- **Services Covered**: Screen replacement, battery swap, charging port, camera, motherboard diagnosis.
-`
-).join("\n")}
-
-## Customer Guarantees & Policies
-- **No Fix, No Fee**: If our lab cannot resolve the reported fault, zero repair fee is charged.
-- **Strict Data Privacy**: Devices remain locked; customers are never asked for lock-screen PINs or passwords. No customer data is viewed, copied, or altered.
-- **Genuine OEM Parts**: We only use grade-A OEM certified replacement parts backed by 90-day replacement warranty.
-- **Transparent Pricing**: All estimates are upfront with zero hidden dispatch or diagnostic fees.
-
-## Tracking & Customer Support
-- **Live Status Tracking**: ${siteUrl}/en/track
-- **Customer Reviews**: ${siteUrl}/en/reviews (Average Rating: 4.9/5 based on 1,450+ verified Pune repairs)
-- **Contact Us**: ${siteUrl}/en/contact
+## 9. Customer Guarantees & Core Policies
+- **Free Shop Drop-Off Inspection**: Customers can drop off their device at our Sadashiv Peth lab for a complimentary inspection; our technician will diagnose the issue and discuss the next repairs before proceeding.
+- **Zero-Passcode Data Privacy**: Devices remain locked throughout transit and repair. We never ask for PINs or pattern locks, and customer data is never accessed.
+- **90-Day Replacement Warranty**: Every replaced screen, battery, and component carries a 90-day warranty against manufacturing or touch/thermal defects.
+- **2km Free Doorstep Pickup Zone**: Free pickup and same-day return delivery across 15 localities within 2km of Sadashiv Peth, and nominal mobile pickup charges for other Pune areas.
 `;
 
   return new Response(content, {

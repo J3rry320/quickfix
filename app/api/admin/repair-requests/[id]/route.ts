@@ -16,6 +16,7 @@ export const GET = withAdminAuth<{ id: string }>(
 
     const requestDoc = await RepairRequest.findById(id)
       .populate("service", "name slug startingPrice image icon")
+      .populate("services.serviceId", "name slug startingPrice image icon")
       .lean();
     if (!requestDoc) {
       return apiError("Repair request not found", 404, "NOT_FOUND");
@@ -40,6 +41,10 @@ export const PATCH = withAdminAuth<{ id: string }>(
 
     if (validated.status) {
       updateFields.status = validated.status;
+    }
+
+    if (validated.services) {
+      updateFields.services = validated.services;
     }
 
     if (validated.pricing) {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { RefreshCw, Smartphone, FileText, Plus } from "lucide-react";
+import { Smartphone, FileText, Plus } from "lucide-react";
 import AdminShell from "@/components/admin/AdminShell";
 import AdminImage from "@/components/admin/AdminImage";
 import { adminFetch } from "@/lib/admin/api";
@@ -10,6 +10,7 @@ import AdminFilterBar, { FilterTab } from "@/components/admin/ui/AdminFilterBar"
 import AdminPagination from "@/components/admin/ui/AdminPagination";
 import AdminStatusBadge from "@/components/admin/ui/AdminStatusBadge";
 import AdminModal from "@/components/admin/ui/AdminModal";
+import AdminRefreshButton from "@/components/admin/ui/AdminRefreshButton";
 import JobSheetModal from "@/components/admin/repairs/JobSheetModal";
 import { formatIstDisplayDate } from "@/lib/date";
 
@@ -26,6 +27,12 @@ interface RepairItem {
     model: string;
     color?: string;
   };
+  services?: Array<{
+    serviceId?: string | { _id?: string; name?: string; image?: string; icon?: string };
+    name: string;
+    slug?: string;
+    price?: number;
+  }>;
   service?: {
     _id?: string;
     name?: string;
@@ -210,15 +217,10 @@ export default function AdminRepairsPage() {
             <span className="hidden sm:inline">Create Job Sheet</span>
             <span className="sm:hidden">Job Sheet</span>
           </button>
-          <button
-            type="button"
+          <AdminRefreshButton
             onClick={() => setRefreshIndex((k) => k + 1)}
-            disabled={loading}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border-default bg-clean-white px-3 py-1.5 text-xs font-bold text-text-secondary hover:bg-mist-gray cursor-pointer"
-          >
-            <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
-            <span className="hidden sm:inline">Refresh</span>
-          </button>
+            loading={loading}
+          />
         </div>
       }
     >
@@ -274,9 +276,20 @@ export default function AdminRepairsPage() {
                     <div className="font-semibold text-tech-slate">
                       {r.device?.brand} {r.device?.model}
                     </div>
-                    <div className="text-[11px] text-text-muted truncate max-w-[180px]">
-                      {r.service?.name || "Diagnostic Check"}
-                    </div>
+                    {r.services && r.services.length > 1 ? (
+                      <div className="flex items-center gap-1.5 mt-0.5">
+                        <span className="text-[11px] text-text-muted font-medium truncate max-w-[130px]">
+                          {r.services[0].name}
+                        </span>
+                        <span className="inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-bold bg-flash-orange/10 text-flash-orange border border-flash-orange/20">
+                          +{r.services.length - 1} more
+                        </span>
+                      </div>
+                    ) : (
+                      <div className="text-[11px] text-text-muted truncate max-w-[180px]">
+                        {r.services?.[0]?.name || r.service?.name || "Diagnostic Check"}
+                      </div>
+                    )}
                   </div>
                 </div>
               </td>
@@ -395,17 +408,32 @@ export default function AdminRepairsPage() {
 
                 <div className="space-y-1 bg-mist-gray p-3 rounded-xl border border-border-default/80">
                   <span className="font-bold text-text-muted uppercase text-[10px]">
-                    Device & Issue
+                    Device & Booked Services
                   </span>
                   <p className="font-bold text-tech-slate">
                     {selectedRepair.device.brand} {selectedRepair.device.model}
                   </p>
-                  <p className="text-text-secondary font-medium">
-                    {selectedRepair.service?.name || "Standard Diagnostic"}
-                  </p>
-                  <p className="text-text-muted text-[11px] italic mt-1">
-                    &quot;{selectedRepair.issueDescription}&quot;
-                  </p>
+                  {selectedRepair.services && selectedRepair.services.length > 0 ? (
+                    <div className="space-y-1 pt-1">
+                      {selectedRepair.services.map((svc, i) => (
+                        <div key={i} className="flex items-center justify-between text-xs text-tech-slate font-medium">
+                          <span>• {svc.name}</span>
+                          {svc.price !== undefined && svc.price > 0 && (
+                            <span className="font-mono text-flash-orange font-bold">₹{svc.price}</span>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-text-secondary font-medium">
+                      {selectedRepair.service?.name || "Standard Diagnostic"}
+                    </p>
+                  )}
+                  {selectedRepair.issueDescription && (
+                    <p className="text-text-muted text-[11px] italic mt-1">
+                      &quot;{selectedRepair.issueDescription}&quot;
+                    </p>
+                  )}
                 </div>
 
                 <div className="space-y-1 bg-mist-gray p-3 rounded-xl border border-border-default/80">

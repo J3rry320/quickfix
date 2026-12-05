@@ -60,7 +60,7 @@ function AdminLoginForm() {
   };
 
   return (
-    <div className="w-full max-w-md rounded-2xl bg-clean-white p-8 shadow-xl border border-border-default">
+    <div className="w-full max-w-md rounded-2xl bg-clean-white p-5 sm:p-8 shadow-xl border border-border-default">
       {/* Brand Header */}
       <div className="flex flex-col items-center text-center">
         <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-flash-orange text-clean-white shadow-md mb-4">

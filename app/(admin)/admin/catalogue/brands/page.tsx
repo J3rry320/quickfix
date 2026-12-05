@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Plus, RefreshCw, Edit2, Trash2 } from "lucide-react";
+import { Plus, Edit2, Trash2 } from "lucide-react";
 import AdminShell from "@/components/admin/AdminShell";
 import AdminImage from "@/components/admin/AdminImage";
 import ImageUploadField from "@/components/admin/ImageUploadField";
@@ -12,6 +12,7 @@ import AdminPagination from "@/components/admin/ui/AdminPagination";
 import AdminStatusBadge from "@/components/admin/ui/AdminStatusBadge";
 import AdminModal from "@/components/admin/ui/AdminModal";
 import AdminConfirmModal from "@/components/admin/ui/AdminConfirmModal";
+import AdminRefreshButton from "@/components/admin/ui/AdminRefreshButton";
 
 interface BrandItem {
   _id: string;
@@ -183,15 +184,10 @@ export default function AdminBrandsPage() {
       subtitle="Manage manufacturer brands supported by QuickFix doorstep technicians"
       actions={
         <div className="flex items-center gap-1.5 sm:gap-2">
-          <button
-            type="button"
+          <AdminRefreshButton
             onClick={() => setRefreshIndex((k) => k + 1)}
-            disabled={loading}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border-default bg-clean-white px-2.5 sm:px-3 py-1.5 sm:py-2 text-xs font-bold text-text-secondary hover:bg-mist-gray cursor-pointer"
-          >
-            <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
-            <span className="hidden sm:inline">Refresh</span>
-          </button>
+            loading={loading}
+          />
           <button
             type="button"
             onClick={openCreateModal}
@@ -353,7 +349,7 @@ export default function AdminBrandsPage() {
                 />
               </div>
 
-              <div className="flex items-center gap-6 pt-2">
+              <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-2">
                 <label className="inline-flex items-center gap-2 font-bold text-text-secondary cursor-pointer">
                   <input
                     type="checkbox"

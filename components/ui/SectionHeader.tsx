@@ -1,8 +1,7 @@
 import React from "react";
-import Badge from "./Badge";
 
 export interface SectionHeaderProps {
-  /** Optional badge or status pill above the heading */
+  /** Optional legacy badge prop (unused for clean typography) */
   badge?: React.ReactNode;
   /** The primary heading text or elements */
   title: React.ReactNode;
@@ -23,7 +22,6 @@ export interface SectionHeaderProps {
 }
 
 export default function SectionHeader({
-  badge,
   title,
   subtitle,
   align = "center",
@@ -35,29 +33,14 @@ export default function SectionHeader({
 }: SectionHeaderProps) {
   const isCenter = align === "center" && !action;
 
-  const renderBadge = () => {
-    if (!badge) return null;
-    if (typeof badge === "string") {
-      return (
-        <div className={`mb-3 flex ${isCenter ? "justify-center" : "justify-start"}`}>
-          <Badge variant="accent" size="md">
-            {badge}
-          </Badge>
-        </div>
-      );
-    }
-    return <div className={`mb-3 flex ${isCenter ? "justify-center" : "justify-start"}`}>{badge}</div>;
-  };
-
   if (action) {
     return (
       <div
         className={`flex flex-col md:flex-row items-start md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12 ${className}`}
       >
         <div className="max-w-2xl">
-          {renderBadge()}
           <h2
-            className={`font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-tech-slate tracking-tight ${titleClassName}`}
+            className={`font-heading text-xl sm:text-3xl lg:text-4xl font-extrabold text-tech-slate tracking-tight ${titleClassName}`}
           >
             {title}
           </h2>
@@ -81,9 +64,8 @@ export default function SectionHeader({
         isCenter ? "text-center max-w-3xl mx-auto" : "text-left max-w-3xl"
       } mb-8 sm:mb-12 ${className}`}
     >
-      {renderBadge()}
       <h2
-        className={`font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-tech-slate tracking-tight ${titleClassName}`}
+        className={`font-heading text-xl sm:text-3xl lg:text-4xl font-extrabold text-tech-slate tracking-tight ${titleClassName}`}
       >
         {title}
       </h2>

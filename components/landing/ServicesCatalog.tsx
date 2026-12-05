@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import {
@@ -8,16 +8,13 @@ import {
   Clock,
   ArrowRight,
   Wrench,
-  Smartphone,
-  BatteryCharging,
-  Camera,
-  Cpu,
-  Zap,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { SectionHeader, EmptyState, Skeleton } from "@/components/ui";
+import { useHorizontalScroll } from "@/lib/hooks/useHorizontalScroll";
+import { getServiceIcon } from "@/lib/service-icons";
 
 interface ServiceDoc {
   _id: string;
@@ -32,19 +29,27 @@ interface ServiceDoc {
   isPopular?: boolean;
 }
 
-export default function ServicesCatalog() {
+interface ServicesCatalogProps {
+  initialServices?: ServiceDoc[];
+}
+
+export default function ServicesCatalog({
+  initialServices = [],
+}: ServicesCatalogProps) {
   const t = useTranslations("ServicesCatalog");
   const tCommon = useTranslations("Common");
 
-  const [services, setServices] = useState<ServiceDoc[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [services, setServices] = useState<ServiceDoc[]>(initialServices);
+  const [isLoading, setIsLoading] = useState<boolean>(
+    initialServices.length === 0
+  );
   const [activeFilter, setActiveFilter] = useState<string>("all");
 
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const [canScrollLeft, setCanScrollLeft] = useState<boolean>(false);
-  const [canScrollRight, setCanScrollRight] = useState<boolean>(false);
-
   useEffect(() => {
+    if (initialServices.length > 0) {
+      return;
+    }
+
     async function loadServices() {
       setIsLoading(true);
       try {
@@ -63,7 +68,7 @@ export default function ServicesCatalog() {
       }
     }
     loadServices();
-  }, []);
+  }, [initialServices]);
 
   // Filter services by category if tags/slugs match
   const filteredServices = services.filter((service) => {
@@ -93,46 +98,12 @@ export default function ServicesCatalog() {
     return true;
   });
 
-  const checkScroll = () => {
-    const el = scrollContainerRef.current;
-    if (!el) return;
-    setCanScrollLeft(el.scrollLeft > 10);
-    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 10);
-  };
-
-  useEffect(() => {
-    checkScroll();
-    const el = scrollContainerRef.current;
-    if (!el) return;
-
-    el.addEventListener("scroll", checkScroll, { passive: true });
-    window.addEventListener("resize", checkScroll);
-
-    return () => {
-      el.removeEventListener("scroll", checkScroll);
-      window.removeEventListener("resize", checkScroll);
-    };
-  }, [filteredServices, isLoading]);
-
-  const handleScroll = (direction: "left" | "right") => {
-    const el = scrollContainerRef.current;
-    if (!el) return;
-    const scrollAmount = el.clientWidth * 0.75;
-    el.scrollBy({
-      left: direction === "left" ? -scrollAmount : scrollAmount,
-      behavior: "smooth",
-    });
-  };
-
-  const getServiceIcon = (slug: string, name: string) => {
-    const s = (slug + " " + name).toLowerCase();
-    if (s.includes("screen") || s.includes("display")) return Smartphone;
-    if (s.includes("battery") || s.includes("power")) return BatteryCharging;
-    if (s.includes("camera") || s.includes("lens")) return Camera;
-    if (s.includes("motherboard") || s.includes("chip")) return Cpu;
-    if (s.includes("charging") || s.includes("port")) return Zap;
-    return Wrench;
-  };
+  const {
+    scrollContainerRef,
+    canScrollLeft,
+    canScrollRight,
+    handleScroll,
+  } = useHorizontalScroll([filteredServices, isLoading], { thresholdPx: 10 });
 
   return (
     <section

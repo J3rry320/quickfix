@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useEffect, useMemo } from "react";
+import React, { useState, useMemo } from "react";
 import {
   ChevronLeft,
   ChevronRight,
@@ -10,7 +10,8 @@ import {
   RotateCcw,
 } from "lucide-react";
 import ModelCard, { ModelCardItem } from "./ModelCard";
-import { Container, Section, Badge } from "@/components/ui";
+import { Container, Section } from "@/components/ui";
+import { useHorizontalScroll } from "@/lib/hooks/useHorizontalScroll";
 
 export interface BrandFilterOption {
   _id?: string;
@@ -23,7 +24,6 @@ interface ModelsScrollSectionProps {
   models: ModelCardItem[];
   title: string;
   subtitle?: string;
-  badge?: string;
   brands?: BrandFilterOption[];
   allBrandsLabel?: string;
   showBrandFilter?: boolean;
@@ -43,7 +43,6 @@ export default function ModelsScrollSection({
   models,
   title,
   subtitle,
-  badge,
   brands = [],
   allBrandsLabel,
   showBrandFilter = false,
@@ -60,9 +59,6 @@ export default function ModelsScrollSection({
 }: ModelsScrollSectionProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedBrandSlug, setSelectedBrandSlug] = useState<string>("all");
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(false);
 
   // Only display brands in the filter tabs that actually have models present in the provided models list
   const activeFilterBrands = useMemo(() => {
@@ -81,28 +77,25 @@ export default function ModelsScrollSection({
     return brands.filter((b) => modelBrandSlugs.has(b.slug));
   }, [brands, models]);
 
-  // Reset filter to 'all' if the selected brand is not in activeFilterBrands
-  useEffect(() => {
-    if (
-      selectedBrandSlug !== "all" &&
-      !activeFilterBrands.some((b) => b.slug === selectedBrandSlug)
-    ) {
-      setSelectedBrandSlug("all");
-    }
-  }, [activeFilterBrands, selectedBrandSlug]);
+  // Fall back to "all" if the selected brand is absent from activeFilterBrands
+  const effectiveBrandSlug =
+    selectedBrandSlug !== "all" &&
+    activeFilterBrands.some((b) => b.slug === selectedBrandSlug)
+      ? selectedBrandSlug
+      : "all";
 
   // Filter models by brand pill and search query
   const filteredModels = useMemo(() => {
     return models.filter((model) => {
       // Brand filter
-      if (showBrandFilter && selectedBrandSlug !== "all") {
+      if (showBrandFilter && effectiveBrandSlug !== "all") {
         const bSlug =
           typeof model.brand === "object" && model.brand
             ? model.brand.slug
             : typeof model.brand === "string"
               ? model.brand.toLowerCase()
               : "";
-        if (bSlug !== selectedBrandSlug) {
+        if (bSlug !== effectiveBrandSlug) {
           return false;
         }
       }
@@ -123,38 +116,14 @@ export default function ModelsScrollSection({
 
       return true;
     });
-  }, [models, showBrandFilter, selectedBrandSlug, searchQuery]);
+  }, [models, showBrandFilter, effectiveBrandSlug, searchQuery]);
 
-  // Check scroll position for desktop arrow states
-  const updateScrollButtons = () => {
-    const el = scrollContainerRef.current;
-    if (!el) return;
-    const { scrollLeft, scrollWidth, clientWidth } = el;
-    setCanScrollLeft(scrollLeft > 8);
-    setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 8);
-  };
-
-  useEffect(() => {
-    updateScrollButtons();
-    const el = scrollContainerRef.current;
-    if (el) {
-      el.addEventListener("scroll", updateScrollButtons, { passive: true });
-      window.addEventListener("resize", updateScrollButtons);
-    }
-    return () => {
-      if (el) {
-        el.removeEventListener("scroll", updateScrollButtons);
-      }
-      window.removeEventListener("resize", updateScrollButtons);
-    };
-  }, [filteredModels]);
-
-  const handleScroll = (direction: "left" | "right") => {
-    const el = scrollContainerRef.current;
-    if (!el) return;
-    const scrollOffset = direction === "left" ? -320 : 320;
-    el.scrollBy({ left: scrollOffset, behavior: "smooth" });
-  };
+  const {
+    scrollContainerRef,
+    canScrollLeft,
+    canScrollRight,
+    handleScroll,
+  } = useHorizontalScroll([filteredModels], { stepPx: 320 });
 
   // Format count string
   const countText = useMemo(() => {
@@ -173,13 +142,6 @@ export default function ModelsScrollSection({
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <div className="max-w-2xl">
-            {badge && (
-              <div className="mb-2.5">
-                <Badge variant="accent" size="sm">
-                  {badge}
-                </Badge>
-              </div>
-            )}
             <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-tech-slate tracking-tight">
               {title}
             </h2>
@@ -269,7 +231,7 @@ export default function ModelsScrollSection({
               type="button"
               onClick={() => setSelectedBrandSlug("all")}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 transition-all ${
-                selectedBrandSlug === "all"
+                effectiveBrandSlug === "all"
                   ? "bg-flash-orange text-clean-white shadow-2xs"
                   : "bg-mist-gray text-text-secondary hover:text-tech-slate hover:bg-surface-hover border border-border-default/60"
               }`}
@@ -282,7 +244,7 @@ export default function ModelsScrollSection({
                 type="button"
                 onClick={() => setSelectedBrandSlug(brand.slug)}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 transition-all ${
-                  selectedBrandSlug === brand.slug
+                  effectiveBrandSlug === brand.slug
                     ? "bg-flash-orange text-clean-white shadow-2xs"
                     : "bg-mist-gray text-text-secondary hover:text-tech-slate hover:bg-surface-hover border border-border-default/60"
                 }`}

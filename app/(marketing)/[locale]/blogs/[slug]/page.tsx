@@ -77,6 +77,7 @@ export async function generateMetadata({
         en: `${siteUrl}/en/blogs/${post.slug}`,
         hi: `${siteUrl}/hi/blogs/${post.slug}`,
         mr: `${siteUrl}/mr/blogs/${post.slug}`,
+        "x-default": `${siteUrl}/en/blogs/${post.slug}`,
       },
     },
     openGraph: {

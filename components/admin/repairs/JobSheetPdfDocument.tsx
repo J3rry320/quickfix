@@ -3,6 +3,7 @@ import { themeColors } from "@/config/theme";
 import {
   JobSheetData,
   STANDARD_REPAIR_TERMS,
+  formatJobSheetCurrency,
   isChecklistPending,
 } from "@/lib/admin/jobsheet";
 import {
@@ -520,11 +521,8 @@ export const JobSheetPdfDocument: React.FC<JobSheetPdfDocumentProps> = ({
   data,
   logoSrc,
 }) => {
-  const formatCurrency = (amount?: number) => {
-    if (amount === undefined || amount === null || isNaN(amount))
-      return "Rs. 0";
-    return `Rs. ${amount.toLocaleString("en-IN")}`;
-  };
+  const formatCurrency = (amount?: number) =>
+    formatJobSheetCurrency(amount, "Rs. ");
 
   const formattedDate = data.date
     ? new Date(data.date).toLocaleDateString("en-IN", {
@@ -964,10 +962,10 @@ export const JobSheetPdfDocument: React.FC<JobSheetPdfDocumentProps> = ({
             {/* Travel Fee */}
             <View style={styles.subtotalRow}>
               <Text style={{ color: themeColors.text.secondary }}>
-                Doorstep Convenience & Travel Charge:
+                Doorstep Pickup / Shop Drop-Off Inspection:
               </Text>
               <Text style={{ fontFamily: "Helvetica-Bold", color: themeColors.status.successText }}>
-                FREE (Zero Pune Travel Fee)
+                Free Inspection / 2km Zone Free Pickup
               </Text>
             </View>
 

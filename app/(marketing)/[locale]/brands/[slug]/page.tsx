@@ -6,6 +6,7 @@ import {
   BrandLogo,
   Container,
   CTABlock,
+  HeroActions,
   PageHero,
   Section,
 } from "@/components/ui";
@@ -13,7 +14,6 @@ import { ServiceCard } from "@/components/services";
 import contactConfig from "@/config/contact";
 import { getBrandServiceSchema, getBreadcrumbSchema } from "@/config/jsonld";
 import { getBrandSeoMetadata, siteConfig } from "@/config/seo";
-import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import {
   getDbBrandBySlug,
@@ -22,13 +22,8 @@ import {
   getStaticBrandSlugs,
 } from "@/lib/db/catalogue";
 import {
-  ArrowRight,
   Clock,
-  Lock,
-  Phone,
   ShieldCheck,
-  Sparkles,
-  Zap,
 } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
@@ -98,29 +93,6 @@ export default async function BrandDetailPage({
     { name: brand.name, url: `${siteUrl}/${locale}/brands/${brand.slug}` },
   ]);
 
-  const guarantees = [
-    {
-      icon: ShieldCheck,
-      title: t("standards.oemTitle"),
-      desc: t("standards.oemDesc", { brandName: brand.name }),
-    },
-    {
-      icon: Lock,
-      title: t("standards.dataTitle"),
-      desc: t("standards.dataDesc"),
-    },
-    {
-      icon: Clock,
-      title: t("standards.liveTitle"),
-      desc: t("standards.liveDesc"),
-    },
-    {
-      icon: Sparkles,
-      title: t("standards.warrantyTitle"),
-      desc: t("standards.warrantyDesc"),
-    },
-  ];
-
   const brandServiceSchema = getBrandServiceSchema({
     brandName: brand.name,
     slug: brand.slug,
@@ -143,20 +115,13 @@ export default async function BrandDetailPage({
           { label: brand.name },
         ]}
         title={
-          <div className="space-y-3">
-            {/* Small Brand Logo Badge Fetched from DB */}
-            <div className="flex items-center gap-3">
-              <BrandLogo
-                src={brand.logoUrl}
-                brandName={brand.name}
-                size="md"
-                className="shadow-md"
-              />
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-flash-orange/10 text-flash-orange-text px-3 py-1 text-xs font-extrabold uppercase tracking-wider">
-                <span className="h-1.5 w-1.5 rounded-full bg-flash-orange" />
-                <span>{t("hero.badge")}</span>
-              </span>
-            </div>
+          <div className="flex items-center gap-3.5">
+            <BrandLogo
+              src={brand.logoUrl}
+              brandName={brand.name}
+              size="md"
+              className="shadow-sm shrink-0"
+            />
             <span>{t("hero.title", { brandName: brand.name })}</span>
           </div>
         }
@@ -169,48 +134,20 @@ export default async function BrandDetailPage({
             color: "text-flash-orange-text",
           },
           {
-            icon: Lock,
-            label: t("hero.highlights.privacy"),
-            value: t("hero.highlights.privacyVal"),
-            color: "text-success-text",
-          },
-          {
             icon: ShieldCheck,
             label: t("hero.highlights.warranty"),
             value: t("hero.highlights.warrantyVal"),
             color: "text-info",
           },
-          {
-            icon: Zap,
-            label: t("hero.highlights.dispatch"),
-            value: t("hero.highlights.dispatchVal"),
-            color: "text-electric-amber-text",
-          },
         ]}
         actions={
-          <>
-            <Link
-              href={`/book-repair?brand=${encodeURIComponent(brand.slug)}`}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-flash-orange px-7 py-3.5 text-sm font-extrabold text-clean-white shadow-lg hover:bg-flash-orange-hover active:scale-95 transition-all"
-            >
-              <span>
-                {t("hero.actions.bookBrand", { brandName: brand.name })}
-              </span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-
-            <a
-              href={`tel:${contactConfig.phone.value}`}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-clean-white border border-border-strong text-tech-slate px-6 py-3.5 text-sm font-extrabold hover:bg-mist-gray active:scale-95 transition-all"
-            >
-              <Phone className="h-4 w-4 text-flash-orange" />
-              <span>
-                {t("hero.actions.callUs", {
-                  phone: contactConfig.phone.display,
-                })}
-              </span>
-            </a>
-          </>
+          <HeroActions
+            primaryHref={`/book-repair?brand=${encodeURIComponent(brand.slug)}`}
+            primaryLabel={t("hero.actions.bookBrand", { brandName: brand.name })}
+            secondaryLabel={t("hero.actions.callUs", {
+              phone: contactConfig.phone.display,
+            })}
+          />
         }
         media={
           <AspectBox
@@ -249,47 +186,9 @@ export default async function BrandDetailPage({
         sectionVariant="muted"
       />
 
-      {/* 3. OEM Parts Warranty & Quality Guarantee Block */}
-      <Section variant="white" padding="default">
-        <Container>
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-tech-slate tracking-tight">
-              {t("standards.title", { brandName: brand.name })}
-            </h2>
-            <p className="mt-2 text-xs sm:text-sm text-text-secondary">
-              {t("standards.subtitle")}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {guarantees.map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={idx}
-                  className="rounded-2xl border border-border-default bg-clean-white p-5 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-mist-gray text-flash-orange mb-3">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <h3 className="font-heading text-sm font-bold text-tech-slate mb-1.5">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-text-muted leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </Container>
-      </Section>
-
-      {/* 4. Common Repairs for this Brand (Loaded from DB) */}
+      {/* 3. Common Repairs for this Brand (Loaded from DB) */}
       {services && services.length > 0 && (
-        <Section variant="muted" padding="default">
+        <Section variant="white" padding="default">
           <Container>
             <div className="max-w-3xl mb-8">
               <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-tech-slate tracking-tight">
@@ -333,6 +232,7 @@ export default async function BrandDetailPage({
           <CTABlock
             title={t("cta.title", { brandName: brand.name })}
             subtitle={t("cta.subtitle")}
+            bookHref={`/book-repair?brand=${encodeURIComponent(brand.slug)}`}
           />
         </Container>
       </Section>

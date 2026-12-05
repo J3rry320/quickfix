@@ -4,12 +4,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import {
   Navigation,
   Zap,
-  ShieldCheck,
-  Tag,
-  ArrowRight,
-  Phone,
 } from "lucide-react";
-import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { getLocationsHubSeoMetadata, siteConfig } from "@/config/seo";
 import { getBreadcrumbSchema, getItemListSchema } from "@/config/jsonld";
@@ -23,7 +18,9 @@ import {
   CTABlock,
   PageHero,
   CoverageMapView,
+  HeroActions,
 } from "@/components/ui";
+import { ServiceCard } from "@/components/services";
 import DoorstepPickupAssurance from "@/components/landing/DoorstepPickupAssurance";
 import BrandsShowcase from "@/components/landing/BrandsShowcase";
 import LocationsDirectoryClient from "@/components/locations/LocationsDirectoryClient";
@@ -66,14 +63,16 @@ export default async function LocationsHubPage({
   ]);
 
   const locationsCatalogSchema = getItemListSchema({
-    name: "Doorstep Mobile Repair Service Areas in Pune",
+    name: "Doorstep Mobile Repair & Free Shop Inspection Areas in Pune",
     description:
-      "Certified doorstep smartphone pickup and lab repair services across 30+ Pune localities with 90-day warranty.",
+      "Free doorstep smartphone pickup within 2km of Sadashiv Peth (15 areas), nominal-fee mobile doorstep pickup across Pune, and free walk-in device inspection at our Sadashiv Peth lab with 90-day warranty.",
     url: `${siteUrl}/${locale}/locations`,
     items: LOCALITIES_CATALOG.map((loc) => ({
       name: `Mobile Repair in ${loc.name}, Pune`,
       url: `${siteUrl}/${locale}/locations/${loc.slug}`,
-      description: `Rapid doorstep pickup within ${loc.dispatchTime} in ${loc.name}, Pune (${loc.zone}). Cleanroom lab repair in Sadashiv Peth with 90-day warranty.`,
+      description: loc.isFreePickupZone
+        ? `Free doorstep pickup within ${loc.dispatchTime} in ${loc.name} (within 2km of Sadashiv Peth) or free walk-in inspection at our Sadashiv Peth lab.`
+        : `Doorstep mobile pickup (nominal charge) within ${loc.dispatchTime} in ${loc.name}, Pune (${loc.zone}) or free device drop-off inspection at our Sadashiv Peth lab.`,
     })),
   });
 
@@ -105,41 +104,15 @@ export default async function LocationsHubPage({
             value: t("hero.highlights.dispatch.value"),
             color: "text-electric-amber",
           },
-          {
-            icon: ShieldCheck,
-            label: t("hero.highlights.warranty.label"),
-            value: t("hero.highlights.warranty.value"),
-            color: "text-success",
-          },
-          {
-            icon: Tag,
-            label: t("hero.highlights.pricing.label"),
-            value: t("hero.highlights.pricing.value"),
-            color: "text-info",
-          },
         ]}
         actions={
-          <>
-            <Link
-              href="/book-repair"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-flash-orange px-7 py-3.5 text-sm font-extrabold text-clean-white shadow-lg hover:bg-flash-orange-hover active:scale-95 transition-all"
-            >
-              <span>{t("hero.actions.bookRepair")}</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-
-            <a
-              href={`tel:${contactConfig.phone.value}`}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-clean-white border border-border-strong text-tech-slate px-6 py-3.5 text-sm font-extrabold hover:bg-mist-gray active:scale-95 transition-all"
-            >
-              <Phone className="h-4 w-4 text-flash-orange" />
-              <span>
-                {t("hero.actions.callHelpline", {
-                  phone: contactConfig.phone.display,
-                })}
-              </span>
-            </a>
-          </>
+          <HeroActions
+            primaryHref="/book-repair"
+            primaryLabel={t("hero.actions.bookRepair")}
+            secondaryLabel={t("hero.actions.callHelpline", {
+              phone: contactConfig.phone.display,
+            })}
+          />
         }
         media={
           <CoverageMapView
@@ -179,34 +152,15 @@ export default async function LocationsHubPage({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {services.slice(0, 6).map((service) => (
-              <Link
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            {services.slice(0, 6).map((service, idx) => (
+              <ServiceCard
                 key={service.slug}
-                href={`/services/${service.slug}`}
-                className="p-5 rounded-2xl bg-elevated-surface border border-border-default/90 hover:border-flash-orange/50 hover:shadow-md transition-all flex flex-col justify-between group"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-xs font-bold text-flash-orange uppercase tracking-wider">
-                      {service.name.split("&")[0].trim()}
-                    </span>
-                    <span className="text-xs font-bold text-text-muted">
-                      from ₹{service.startingPrice}
-                    </span>
-                  </div>
-                  <h3 className="font-heading text-base font-bold text-tech-slate group-hover:text-flash-orange transition-colors">
-                    {service.name}
-                  </h3>
-                  <p className="mt-1.5 text-xs text-text-secondary leading-relaxed line-clamp-2">
-                    {service.description}
-                  </p>
-                </div>
-                <div className="mt-4 pt-3 border-t border-border-subtle flex items-center justify-between text-xs font-bold text-flash-orange">
-                  <span>View Details & Pricing</span>
-                  <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
-                </div>
-              </Link>
+                service={service}
+                fromPriceLabel={t("repairs.fromPrice", { price: service.startingPrice })}
+                actionLabel={t("repairs.viewDetails")}
+                priority={idx < 3}
+              />
             ))}
           </div>
         </Container>

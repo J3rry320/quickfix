@@ -18,6 +18,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/services", changeFrequency: "daily" as const, priority: 0.95 },
     { path: "/brands", changeFrequency: "daily" as const, priority: 0.95 },
     { path: "/locations", changeFrequency: "daily" as const, priority: 0.9 },
+    { path: "/estimate", changeFrequency: "weekly" as const, priority: 0.9 },
+    { path: "/diagnostics", changeFrequency: "weekly" as const, priority: 0.9 },
+    { path: "/faq", changeFrequency: "weekly" as const, priority: 0.85 },
     { path: "/book-repair", changeFrequency: "weekly" as const, priority: 0.9 },
     { path: "/blogs", changeFrequency: "daily" as const, priority: 0.9 },
     { path: "/about", changeFrequency: "monthly" as const, priority: 0.8 },
@@ -85,6 +88,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             en: `${siteUrl}/en${route.path}`,
             hi: `${siteUrl}/hi${route.path}`,
             mr: `${siteUrl}/mr${route.path}`,
+            "x-default": `${siteUrl}/en${route.path}`,
           },
         },
       });

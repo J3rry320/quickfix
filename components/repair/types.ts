@@ -57,9 +57,27 @@ export interface QuickSlot {
   sub: string;
 }
 
+export interface ItemizedServicePrice {
+  service: ServiceItem;
+  originalPrice: number;
+  discountedPrice: number;
+  discountAmount: number;
+  discountPercent: number;
+  isSecondary: boolean;
+  isDiscounted: boolean;
+}
+
+export interface MultiServicePricingBreakdown {
+  subtotal: number;
+  comboDiscount: number;
+  estimatedTotal: number;
+  itemizedPrices: ItemizedServicePrice[];
+}
+
 export interface BookingFormData {
   brand: string;
   model: string;
+  selectedServiceSlugs?: string[];
   issueDescription: string;
   additionalNotes?: string;
   serviceMode: "doorstep" | "pickup_drop" | "walk_in";

@@ -79,6 +79,20 @@ export default async function MarketingLayout({
       lang={locale}
       className={`${figtree.variable} ${plusJakartaSans.variable}`}
     >
+      <head>
+        <link
+          rel="alternate"
+          type="text/plain"
+          href="/llms.txt"
+          title="Quick Fix Pune LLM Index & Sitemap"
+        />
+        <link
+          rel="alternate"
+          type="text/plain"
+          href="/llms-full.txt"
+          title="Quick Fix Pune Full LLM Knowledge Base"
+        />
+      </head>
       <body className="antialiased min-h-screen bg-base-surface text-dark-neutral font-body flex flex-col">
         <TopLoadingBar />
         <JsonLd

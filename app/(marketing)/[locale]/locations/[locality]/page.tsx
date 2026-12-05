@@ -3,29 +3,43 @@ import {
   Container,
   CoverageMapView,
   CTABlock,
+  FaqSection,
   PageHero,
   Section,
 } from "@/components/ui";
+import { ServiceCard } from "@/components/services";
+import { ModelCard } from "@/components/models";
 import { LOCALITIES_CATALOG } from "@/config/catalogue-data";
-import contactConfig from "@/config/contact";
-import { getBreadcrumbSchema, getLocalityServiceSchema } from "@/config/jsonld";
+import {
+  getBreadcrumbSchema,
+  getFaqPageSchema,
+  getLocalityServiceSchema,
+} from "@/config/jsonld";
 import { getLocationSeoMetadata, siteConfig } from "@/config/seo";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { getDbServices, getDbBrands } from "@/lib/db/catalogue";
+import {
+  getDbServices,
+  getDbBrands,
+  getPopularDbModels,
+} from "@/lib/db/catalogue";
 import BrandsShowcase from "@/components/landing/BrandsShowcase";
 import DoorstepPickupAssurance from "@/components/landing/DoorstepPickupAssurance";
 import {
   ArrowRight,
+  Calculator,
+  CheckCircle2,
   MapPin,
   Navigation,
-  Phone,
   ShieldCheck,
+  Store,
+  Truck,
   Zap,
 } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { cacheLife, cacheTag } from "next/cache";
 
 export function generateStaticParams() {
   const params: { locale: string; locality: string }[] = [];
@@ -61,8 +75,6 @@ export async function generateMetadata({
   });
 }
 
-import { cacheLife, cacheTag } from "next/cache";
-
 export default async function LocalityPage({
   params,
 }: {
@@ -72,18 +84,60 @@ export default async function LocalityPage({
   cacheLife("days");
 
   const { locale, locality } = await params;
-  cacheTag("locations", `location-${locality}`, "brands");
+  cacheTag("locations", `location-${locality}`, "brands", "models");
 
   const loc = LOCALITIES_CATALOG.find((l) => l.slug === locality);
   if (!loc) {
     notFound();
   }
 
-  const [services, brands, t] = await Promise.all([
+  const [services, brands, popularModels, t] = await Promise.all([
     getDbServices(),
     getDbBrands(),
+    getPopularDbModels(8),
     getTranslations({ locale, namespace: "LocalityPage" }),
   ]);
+
+  const nearbyLocalities = LOCALITIES_CATALOG.filter(
+    (l) => l.zone === loc.zone && l.slug !== loc.slug
+  );
+
+  const localityBookHref = `/book-repair?area=${encodeURIComponent(
+    loc.name
+  )}&pincode=${encodeURIComponent(loc.pincode)}`;
+  const localityDropoffHref = `/book-repair?mode=walk_in&area=${encodeURIComponent(
+    loc.name
+  )}&pincode=${encodeURIComponent(loc.pincode)}`;
+
+  const localityWhatsAppMsg = `Hello QuickFix, I am in ${loc.name}, Pune (${loc.pincode}) and need mobile repair assistance.`;
+
+  const isFreeZone = Boolean(loc.isFreePickupZone);
+
+  const localityFaqs = [
+    {
+      question: t("faqs.q1", { name: loc.name, pincode: loc.pincode }),
+      answer: isFreeZone
+        ? t("faqs.a1Free", { name: loc.name, dispatchTime: loc.dispatchTime })
+        : t("faqs.a1Nominal", {
+            name: loc.name,
+            dispatchTime: loc.dispatchTime,
+            landmark: loc.landmark,
+            areas: loc.popularNeighborhoods.slice(0, 3).join(", "),
+          }),
+    },
+    {
+      question: t("faqs.q2", { name: loc.name }),
+      answer: t("faqs.a2"),
+    },
+    {
+      question: t("faqs.q3", { name: loc.name }),
+      answer: t("faqs.a3"),
+    },
+    {
+      question: t("faqs.q4", { name: loc.name }),
+      answer: t("faqs.a4"),
+    },
+  ];
 
   const siteUrl = siteConfig.url.replace(/\/$/, "");
   const breadcrumbSchema = getBreadcrumbSchema([
@@ -100,10 +154,12 @@ export default async function LocalityPage({
     locale,
   });
 
+  const faqSchema = getFaqPageSchema(localityFaqs);
+
   return (
     <div className="flex flex-col w-full bg-clean-white">
       <JsonLd
-        schema={[breadcrumbSchema, localityServiceSchema]}
+        schema={[breadcrumbSchema, localityServiceSchema, faqSchema]}
         id={`locality-${loc.slug}-structured-data`}
       />
 
@@ -115,15 +171,22 @@ export default async function LocalityPage({
           { label: loc.name },
         ]}
         title={t("hero.title", { name: loc.name })}
-        subtitle={t("hero.subtitle", {
-          name: loc.name,
-          dispatchTime: loc.dispatchTime,
-        })}
+        subtitle={
+          isFreeZone
+            ? t("hero.subtitleFreeZone", {
+                name: loc.name,
+                dispatchTime: loc.dispatchTime,
+              })
+            : t("hero.subtitleNominalZone", {
+                name: loc.name,
+                dispatchTime: loc.dispatchTime,
+              })
+        }
         highlights={[
           {
             icon: Navigation,
             label: t("hero.dispatchZone"),
-            value: loc.zone,
+            value: isFreeZone ? t("hero.free2kmBadge") : loc.zone,
             color: "text-flash-orange",
           },
           {
@@ -148,20 +211,20 @@ export default async function LocalityPage({
         actions={
           <>
             <Link
-              href="/book-repair"
+              href={localityBookHref}
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-flash-orange px-7 py-3.5 text-sm font-extrabold text-clean-white shadow-lg hover:bg-flash-orange-hover active:scale-95 transition-all"
             >
               <span>{t("hero.bookPickup", { name: loc.name })}</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
 
-            <a
-              href={`tel:${contactConfig.phone.value}`}
+            <Link
+              href={localityDropoffHref}
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-clean-white border border-border-strong text-tech-slate px-6 py-3.5 text-sm font-extrabold hover:bg-mist-gray active:scale-95 transition-all"
             >
-              <Phone className="h-4 w-4 text-flash-orange" />
-              <span>{t("hero.callNow", { phone: contactConfig.phone.display })}</span>
-            </a>
+              <Store className="h-4 w-4 text-flash-orange" />
+              <span>{t("hero.bookFreeInspection")}</span>
+            </Link>
           </>
         }
         media={
@@ -174,6 +237,91 @@ export default async function LocalityPage({
         }
       />
 
+      {/* 1.5 Service Options Banner for this Locality (Doorstep Pickup + Free Shop Drop-Off Inspection) */}
+      <Section variant="white" padding="tight">
+        <Container>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {/* Option 1: Doorstep Mobile Pickup */}
+            <div className="rounded-2xl border border-border-default bg-elevated-surface p-5 flex flex-col justify-between gap-4">
+              <div className="flex items-start gap-3.5">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-flash-orange/10 text-flash-orange">
+                  <Truck className="h-5 w-5" />
+                </div>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="font-heading text-sm sm:text-base font-bold text-tech-slate">
+                      {t("options.doorstepTitle", { name: loc.name })}
+                    </h3>
+                    {isFreeZone ? (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-success-light border border-success-border px-2.5 py-0.5 text-2xs font-extrabold text-success-text">
+                        <CheckCircle2 className="h-3 w-3 text-success" />
+                        <span>{t("options.freePickupTag")}</span>
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center rounded-full bg-clean-white border border-border-default px-2.5 py-0.5 text-2xs font-bold text-text-secondary">
+                        {t("options.nominalPickupTag")}
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-1.5 text-xs text-text-secondary leading-relaxed">
+                    {isFreeZone
+                      ? t("options.doorstepFreeDesc", {
+                          name: loc.name,
+                          time: loc.dispatchTime,
+                        })
+                      : t("options.doorstepNominalDesc", {
+                          name: loc.name,
+                          time: loc.dispatchTime,
+                        })}
+                  </p>
+                </div>
+              </div>
+              <div className="pl-13.5">
+                <Link
+                  href={localityBookHref}
+                  className="inline-flex items-center gap-1.5 text-xs font-extrabold text-flash-orange hover:underline"
+                >
+                  <span>{t("hero.bookPickup", { name: loc.name })}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Option 2: Free Shop Drop-Off Inspection at Sadashiv Peth */}
+            <div className="rounded-2xl border border-border-default bg-elevated-surface p-5 flex flex-col justify-between gap-4">
+              <div className="flex items-start gap-3.5">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-success-light text-success">
+                  <Store className="h-5 w-5" />
+                </div>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="font-heading text-sm sm:text-base font-bold text-tech-slate">
+                      {t("options.dropoffTitle")}
+                    </h3>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-success-light border border-success-border px-2.5 py-0.5 text-2xs font-extrabold text-success-text">
+                      <CheckCircle2 className="h-3 w-3 text-success" />
+                      <span>{t("options.freeInspectionTag")}</span>
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-xs text-text-secondary leading-relaxed">
+                    {t("options.dropoffDesc")}
+                  </p>
+                </div>
+              </div>
+              <div className="pl-13.5">
+                <Link
+                  href={localityDropoffHref}
+                  className="inline-flex items-center gap-1.5 text-xs font-extrabold text-flash-orange hover:underline"
+                >
+                  <span>{t("hero.bookFreeInspection")}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
       {/* 2. Neighborhoods & Societies Served */}
       <Section variant="muted" padding="default">
         <Container>
@@ -182,7 +330,9 @@ export default async function LocalityPage({
               {t("neighborhoods.title", { name: loc.name })}
             </h2>
             <p className="mt-2 text-xs sm:text-sm text-text-secondary">
-              {t("neighborhoods.subtitle")}
+              {isFreeZone
+                ? t("neighborhoods.subtitleFreeZone")
+                : t("neighborhoods.subtitleNominalZone")}
             </p>
           </div>
 
@@ -196,6 +346,9 @@ export default async function LocalityPage({
                 <span>{area}</span>
               </span>
             ))}
+            <span className="inline-flex items-center gap-1.5 rounded-xl bg-flash-orange/10 border border-flash-orange/25 px-3.5 py-2 text-xs font-bold text-flash-orange">
+              <span>PIN Code: {loc.pincode}</span>
+            </span>
           </div>
         </Container>
       </Section>
@@ -203,52 +356,72 @@ export default async function LocalityPage({
       {/* 3. Popular Repairs in this locality (Loaded from DB) */}
       <Section variant="white" padding="default">
         <Container>
-          <div className="max-w-3xl mb-8">
-            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-tech-slate tracking-tight">
-              {t("repairs.title", { name: loc.name })}
-            </h2>
-            <p className="mt-2 text-xs sm:text-sm text-text-secondary">
-              {t("repairs.subtitle")}
-            </p>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div className="max-w-2xl">
+              <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-tech-slate tracking-tight">
+                {t("repairs.title", { name: loc.name })}
+              </h2>
+              <p className="mt-2 text-xs sm:text-sm text-text-secondary">
+                {t("repairs.subtitle")}
+              </p>
+            </div>
+
+            <Link
+              href="/estimate"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-mist-gray border border-border-default px-4 py-2.5 text-xs font-extrabold text-tech-slate hover:border-flash-orange/50 hover:text-flash-orange transition-colors shrink-0"
+            >
+              <Calculator className="h-3.5 w-3.5 text-flash-orange" />
+              <span>{t("repairs.calculateBtn")}</span>
+            </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {services.slice(0, 6).map((service) => (
-              <Link
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            {services.slice(0, 6).map((service, idx) => (
+              <ServiceCard
                 key={service.slug}
-                href={`/services/${service.slug}`}
-                className="p-5 rounded-2xl bg-elevated-surface border border-border-default/90 hover:border-flash-orange/50 hover:shadow-md transition-all flex flex-col justify-between group"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-xs font-bold text-flash-orange uppercase tracking-wider">
-                      {service.name.split("&")[0].trim()}
-                    </span>
-                    <span className="text-xs font-bold text-text-muted">
-                      {t("repairs.fromPrice", { price: service.startingPrice })}
-                    </span>
-                  </div>
-                  <h3 className="font-heading text-base font-bold text-tech-slate group-hover:text-flash-orange transition-colors">
-                    {t("repairs.serviceInLocality", {
-                      serviceName: service.name,
-                      name: loc.name,
-                    })}
-                  </h3>
-                  <p className="mt-1.5 text-xs text-text-secondary leading-relaxed line-clamp-2">
-                    {service.description}
-                  </p>
-                </div>
-                <div className="mt-4 pt-3 border-t border-border-subtle flex items-center justify-between text-xs font-bold text-flash-orange">
-                  <span>{t("repairs.viewDetails")}</span>
-                  <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
-                </div>
-              </Link>
+                service={service}
+                href={`/book-repair?service=${encodeURIComponent(service.slug)}&area=${encodeURIComponent(loc.name)}&pincode=${encodeURIComponent(loc.pincode)}`}
+                fromPriceLabel={t("repairs.fromPrice", { price: service.startingPrice })}
+                actionLabel={t("repairs.bookInLocality", { name: loc.name })}
+                priority={idx < 3}
+              />
             ))}
           </div>
         </Container>
       </Section>
 
-      {/* 4. Supported Smartphone Brands in Locality */}
+      {/* 4. Popular Smartphone Models Repaired in Locality */}
+      {popularModels.length > 0 && (
+        <Section variant="muted" padding="default">
+          <Container>
+            <div className="max-w-3xl mb-8">
+              <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-tech-slate tracking-tight">
+                {t("models.title", { name: loc.name })}
+              </h2>
+              <p className="mt-2 text-xs sm:text-sm text-text-secondary">
+                {t("models.subtitle", {
+                  name: loc.name,
+                  dispatchTime: loc.dispatchTime,
+                })}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              {popularModels.slice(0, 8).map((m) => (
+                <ModelCard
+                  key={m.slug}
+                  model={m}
+                  variant="compact"
+                  startingPriceLabel={t("models.startingFrom")}
+                  viewDetailsLabel={t("models.pricingCta")}
+                />
+              ))}
+            </div>
+          </Container>
+        </Section>
+      )}
+
+      {/* 5. Supported Smartphone Brands in Locality */}
       <BrandsShowcase
         initialBrands={brands}
         title={t("brands.title", { name: loc.name })}
@@ -256,19 +429,69 @@ export default async function LocalityPage({
         variant="white"
       />
 
-      {/* 4.5 Cleanroom Lab & Doorstep Pickup Assurance */}
+      {/* 6. Cleanroom Lab & Doorstep Pickup Assurance */}
       <DoorstepPickupAssurance
         variant="section"
         videoSrc="/assets/videos/quickfixabout.mp4"
         posterSrc="/logo.png"
       />
 
-      {/* 5. Reusable CTA Block */}
-      <Section variant="muted" padding="default">
+      {/* 7. Localized FAQs for this Pune Area (Shared Reusable FaqSection) */}
+      <FaqSection
+        title={t("faqs.title", { name: loc.name, pincode: loc.pincode })}
+        items={localityFaqs}
+        sectionVariant="white"
+        padding="default"
+      />
+
+      {/* 8. Nearby Service Areas in Same Pune Zone (Internal Link Cluster) */}
+      {nearbyLocalities.length > 0 && (
+        <Section variant="muted" padding="tight">
+          <Container>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 className="font-heading text-base sm:text-lg font-extrabold text-tech-slate">
+                  {t("nearby.title", { zone: loc.zone })}
+                </h3>
+                <p className="text-xs text-text-muted">
+                  {t("nearby.subtitle", { zone: loc.zone })}
+                </p>
+              </div>
+              <Link
+                href="/locations"
+                className="text-xs font-extrabold text-flash-orange hover:underline shrink-0"
+              >
+                {t("nearby.viewAll")}
+              </Link>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {nearbyLocalities.map((near) => (
+                <Link
+                  key={near.slug}
+                  href={`/locations/${near.slug}`}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-clean-white border border-border-default px-3.5 py-2 text-xs font-bold text-tech-slate hover:border-flash-orange hover:text-flash-orange transition-colors shadow-2xs"
+                >
+                  <MapPin className="h-3.5 w-3.5 text-flash-orange shrink-0" />
+                  <span>{near.name}</span>
+                  <span className="text-[10px] text-text-muted font-medium">
+                    ({near.dispatchTime})
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </Container>
+        </Section>
+      )}
+
+      {/* 9. Reusable CTA Block with Locality Context */}
+      <Section variant="white" padding="default">
         <Container>
           <CTABlock
             title={t("cta.title", { name: loc.name })}
             subtitle={t("cta.subtitle", { zone: loc.zone })}
+            bookHref={localityBookHref}
+            whatsappMessage={localityWhatsAppMsg}
           />
         </Container>
       </Section>

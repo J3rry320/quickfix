@@ -28,6 +28,11 @@ interface RepairRequestDoc {
     model: string;
     color?: string;
   };
+  services?: Array<{
+    name: string;
+    price?: number;
+    slug?: string;
+  }>;
   service?: {
     _id?: string;
     name?: string;
@@ -162,16 +167,31 @@ function JobSheetContent({
     checklist: DEFAULT_CHECKLIST,
     reportedFault: repair.issueDescription,
     workshopNotes: "",
-    primaryServiceName: repair.service?.name || "Mobile Repair Service",
-    items: [
-      {
-        description: `${repair.service?.name || "Mobile Repair"} (${repair.device.brand} ${repair.device.model})`,
-        type: "service",
-        quantity: 1,
-        unitPrice: finalPrice,
-        totalPrice: finalPrice,
-      },
-    ],
+    primaryServiceName:
+      repair.services && repair.services.length > 0
+        ? repair.services.map((s) => s.name).join(", ")
+        : repair.service?.name || "Mobile Repair Service",
+    items:
+      repair.services && repair.services.length > 0
+        ? repair.services.map((svc) => {
+            const itemPrice = svc.price ?? Math.round(finalPrice / repair.services!.length);
+            return {
+              description: `${svc.name} (${repair.device.brand} ${repair.device.model})`,
+              type: "service" as const,
+              quantity: 1,
+              unitPrice: itemPrice,
+              totalPrice: itemPrice,
+            };
+          })
+        : [
+            {
+              description: `${repair.service?.name || "Mobile Repair"} (${repair.device.brand} ${repair.device.model})`,
+              type: "service",
+              quantity: 1,
+              unitPrice: finalPrice,
+              totalPrice: finalPrice,
+            },
+          ],
     subtotal: finalPrice,
     diagnosticFee: 0,
     discount: 0,

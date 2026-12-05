@@ -4,6 +4,7 @@ import contactConfig from "@/config/contact";
 import {
   JobSheetData,
   STANDARD_REPAIR_TERMS,
+  formatJobSheetCurrency,
   isChecklistPending,
 } from "@/lib/admin/jobsheet";
 import Image from "next/image";
@@ -21,10 +22,7 @@ export default function RepairJobSheet({
   isPrintOnly = false,
   id,
 }: RepairJobSheetProps) {
-  const formatCurrency = (amount?: number) => {
-    if (amount === undefined || amount === null || isNaN(amount)) return "₹0";
-    return `₹${amount.toLocaleString("en-IN")}`;
-  };
+  const formatCurrency = formatJobSheetCurrency;
 
   const containerId = id || `jobsheet-doc-${data.jobSheetNumber}`;
 
@@ -1086,13 +1084,13 @@ export default function RepairJobSheet({
                     colSpan={3}
                     className="py-1.5 px-3 text-right text-text-secondary text-[10px]"
                   >
-                    Doorstep Convenience & Travel Charge:
+                    Doorstep Pickup / Shop Drop-Off Inspection:
                   </td>
                   <td
                     colSpan={2}
                     className="py-1.5 px-3 text-right font-bold text-success-text text-[11px]"
                   >
-                    FREE (Zero Pune Travel Fee)
+                    Free Inspection / 2km Zone Free Pickup
                   </td>
                 </tr>
 

@@ -42,7 +42,7 @@ export default function ProcessStepGrid({
             className="relative rounded-2xl bg-clean-white border border-border-default p-6 shadow-2xs hover:shadow-md hover:border-flash-orange/40 transition-all flex flex-col justify-between"
           >
             <div>
-              <span className="font-heading text-2xl font-black text-flash-orange/80">
+              <span className="font-heading text-2xl font-black text-flash-orange">
                 {item.step}
               </span>
               <h3 className="mt-3 font-heading text-base font-bold text-tech-slate">
@@ -51,10 +51,6 @@ export default function ProcessStepGrid({
               <p className="mt-2 text-xs sm:text-sm text-text-muted leading-relaxed">
                 {item.desc}
               </p>
-            </div>
-            <div className="mt-4 pt-3 border-t border-border-default/60 flex items-center justify-between text-2xs text-text-muted font-medium">
-              <span>Step {index + 1} of {steps.length}</span>
-              <span className="text-success font-bold">Pune On-Site</span>
             </div>
           </div>
         ))}

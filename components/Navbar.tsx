@@ -5,13 +5,15 @@ import { Link, usePathname } from "@/i18n/navigation";
 import {
   ArrowRight,
   BookOpen,
-  Building2,
+  Calculator,
   ChevronDown,
+  HelpCircle,
   MapPin,
   Menu,
   MessageSquare,
   Phone,
   Search,
+  ShieldCheck,
   Smartphone,
   Star,
   Wrench,
@@ -72,19 +74,29 @@ const TOP_BRANDS: BrandNav[] = [
 
 const COMPANY_LINKS = [
   {
-    key: "about",
-    href: "/about",
-    icon: Building2,
+    key: "diagnostics",
+    href: "/diagnostics",
+    icon: Wrench,
   },
   {
-    key: "contact",
-    href: "/contact",
-    icon: MessageSquare,
+    key: "faq",
+    href: "/faq",
+    icon: HelpCircle,
   },
   {
     key: "locations",
     href: "/locations",
     icon: MapPin,
+  },
+  {
+    key: "about",
+    href: "/about",
+    icon: ShieldCheck,
+  },
+  {
+    key: "contact",
+    href: "/contact",
+    icon: MessageSquare,
   },
 ];
 
@@ -126,20 +138,20 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border-default bg-clean-white/95 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-14 sm:h-16 max-w-7xl items-center justify-between px-3 sm:px-6 lg:px-8">
         {/* Left: Brand Logo & Pune Tag */}
-        <div className="flex items-center gap-2.5 shrink-0">
-          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0 min-w-0">
+          <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group shrink-0">
             <Image
               src="/logo.png"
               alt="QuickFixMobile.in Logo"
               width={34}
               height={34}
               priority
-              className="h-8 w-8 object-contain rounded-lg group-hover:scale-105 transition-transform"
+              className="h-7 w-7 sm:h-8 sm:w-8 object-contain rounded-lg group-hover:scale-105 transition-transform"
             />
             <div className="flex items-baseline">
-              <span className="font-heading text-lg font-extrabold tracking-tight text-tech-slate">
+              <span className="font-heading text-base sm:text-lg font-extrabold tracking-tight text-tech-slate">
                 QuickFix<span className="text-flash-orange">Mobile</span>
               </span>
             </div>
@@ -263,6 +275,19 @@ export default function Navbar() {
             )}
           </div>
 
+          {/* Price Estimator */}
+          <Link
+            href="/estimate"
+            onClick={closeMenus}
+            className={`hover:text-flash-orange transition-colors whitespace-nowrap ${
+              pathname.startsWith("/estimate")
+                ? "text-flash-orange font-bold"
+                : ""
+            }`}
+          >
+            {t("nav.pricing")}
+          </Link>
+
           {/* Customer Reviews */}
           <Link
             href="/reviews"
@@ -306,7 +331,7 @@ export default function Navbar() {
               onClick={() => toggleDropdown("company")}
               onMouseEnter={() => setOpenDropdown("company")}
               className={`flex items-center gap-1 py-2 hover:text-flash-orange transition-colors whitespace-nowrap cursor-pointer ${
-                ["/about", "/contact", "/locations"].some((p) =>
+                ["/about", "/contact", "/locations", "/diagnostics", "/faq"].some((p) =>
                   pathname.startsWith(p),
                 )
                   ? "text-flash-orange font-bold"
@@ -382,12 +407,12 @@ export default function Navbar() {
         </div>
 
         {/* Mobile / Tablet Controls (<lg screens) */}
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden shrink-0">
           <LanguageSwitcher />
 
           <a
             href={`tel:${contactConfig.phone.value}`}
-            className="inline-flex items-center justify-center rounded-xl border border-border-default p-2 text-tech-slate hover:bg-mist-gray"
+            className="inline-flex items-center justify-center rounded-xl border border-border-default p-1.5 sm:p-2 text-tech-slate hover:bg-mist-gray"
             aria-label="Call Helpline"
           >
             <Phone className="h-4 w-4 text-flash-orange" />
@@ -396,7 +421,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="inline-flex items-center justify-center rounded-xl p-2 text-tech-slate hover:bg-mist-gray focus:outline-none cursor-pointer"
+            className="inline-flex items-center justify-center rounded-xl p-1.5 sm:p-2 text-tech-slate hover:bg-mist-gray focus:outline-none cursor-pointer"
             aria-expanded={mobileMenuOpen}
             aria-label="Toggle navigation menu"
           >
@@ -448,6 +473,30 @@ export default function Navbar() {
               {t("explore.title")}
             </div>
             <div className="grid grid-cols-1 gap-1">
+              <Link
+                href="/estimate"
+                onClick={closeMenus}
+                className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-bold text-tech-slate hover:bg-mist-gray transition-colors"
+              >
+                <Calculator className="h-4 w-4 text-flash-orange shrink-0" />
+                <span>{t("explore.estimate")}</span>
+              </Link>
+              <Link
+                href="/diagnostics"
+                onClick={closeMenus}
+                className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-bold text-tech-slate hover:bg-mist-gray transition-colors"
+              >
+                <Wrench className="h-4 w-4 text-info shrink-0" />
+                <span>{t("explore.diagnostics")}</span>
+              </Link>
+              <Link
+                href="/faq"
+                onClick={closeMenus}
+                className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-bold text-tech-slate hover:bg-mist-gray transition-colors"
+              >
+                <HelpCircle className="h-4 w-4 text-success shrink-0" />
+                <span>{t("explore.faq")}</span>
+              </Link>
               <Link
                 href="/reviews"
                 onClick={closeMenus}
@@ -549,7 +598,7 @@ export default function Navbar() {
                 onClick={closeMenus}
                 className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold text-tech-slate hover:bg-mist-gray transition-colors"
               >
-                <Building2 className="h-3.5 w-3.5 text-text-muted shrink-0" />
+                <ShieldCheck className="h-3.5 w-3.5 text-text-muted shrink-0" />
                 <span>{t("nav.about")}</span>
               </Link>
               <Link

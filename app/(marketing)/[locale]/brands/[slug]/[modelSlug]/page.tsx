@@ -5,13 +5,20 @@ import {
   AspectBox,
   Container,
   CTABlock,
+  FaqSection,
+  HeroActions,
   PageHero,
   ProcessStepGrid,
   Section,
 } from "@/components/ui";
 import { ServiceCard } from "@/components/services";
+import { LOCALITIES_CATALOG } from "@/config/catalogue-data";
 import contactConfig from "@/config/contact";
-import { getBreadcrumbSchema, getModelDetailPageSchema } from "@/config/jsonld";
+import {
+  getBreadcrumbSchema,
+  getFaqPageSchema,
+  getModelDetailPageSchema,
+} from "@/config/jsonld";
 import { getModelSeoMetadata, siteConfig } from "@/config/seo";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -21,10 +28,17 @@ import {
   getDbServices,
   getStaticModelParams,
 } from "@/lib/db/catalogue";
-import { ArrowRight, Clock, Phone, ShieldCheck, Zap } from "lucide-react";
+import {
+  Calculator,
+  Clock,
+  MapPin,
+  ShieldCheck,
+  Zap,
+} from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { cacheLife, cacheTag } from "next/cache";
 
 export async function generateStaticParams() {
   const modelParams = await getStaticModelParams();
@@ -65,8 +79,6 @@ export async function generateMetadata({
     image: modelImage,
   });
 }
-
-import { cacheLife, cacheTag } from "next/cache";
 
 export default async function ModelDetailPage({
   params,
@@ -134,6 +146,34 @@ export default async function ModelDetailPage({
   const maxPrice = prices.length > 0 ? Math.max(...prices) : 4999;
   const offerCount = modelServices.length > 0 ? modelServices.length : 6;
 
+  const modelBookHref = `/book-repair?brand=${encodeURIComponent(
+    brand.slug
+  )}&model=${encodeURIComponent(model.slug)}`;
+  const modelWhatsAppMsg = `Hello QuickFix Pune, I need a doorstep repair quote for my ${brand.name} ${model.name}.`;
+
+  const modelFaqs = [
+    {
+      question: t("faqs.q1", { brandName: brand.name, modelName: model.name }),
+      answer: t("faqs.a1", {
+        brandName: brand.name,
+        modelName: model.name,
+        minPrice: minPrice.toLocaleString("en-IN"),
+      }),
+    },
+    {
+      question: t("faqs.q2", { brandName: brand.name, modelName: model.name }),
+      answer: t("faqs.a2", { brandName: brand.name, modelName: model.name }),
+    },
+    {
+      question: t("faqs.q3", { brandName: brand.name, modelName: model.name }),
+      answer: t("faqs.a3", { brandName: brand.name, modelName: model.name }),
+    },
+    {
+      question: t("faqs.q4", { brandName: brand.name, modelName: model.name }),
+      answer: t("faqs.a4", { brandName: brand.name, modelName: model.name }),
+    },
+  ];
+
   const siteUrl = siteConfig.url.replace(/\/$/, "");
   const breadcrumbSchema = getBreadcrumbSchema([
     { name: t("breadcrumbs.home"), url: `${siteUrl}/${locale}` },
@@ -157,10 +197,12 @@ export default async function ModelDetailPage({
     image: model.imageUrl || brand.logoUrl || siteConfig.defaultOgImage,
   });
 
+  const faqSchema = getFaqPageSchema(modelFaqs);
+
   return (
     <div className="flex flex-col w-full bg-clean-white">
       <JsonLd
-        schema={[breadcrumbSchema, productSchema]}
+        schema={[breadcrumbSchema, productSchema, faqSchema]}
         id={`model-${model.slug}-structured-data`}
       />
 
@@ -187,12 +229,6 @@ export default async function ModelDetailPage({
             value: t("hero.highlights.warrantyVal"),
             color: "text-info",
           },
-          // {
-          //   icon: Lock,
-          //   label: t("hero.highlights.privacy"),
-          //   value: t("hero.highlights.privacyVal"),
-          //   color: "text-success",
-          // },
           {
             icon: Zap,
             label: t("hero.highlights.startingFrom"),
@@ -201,29 +237,13 @@ export default async function ModelDetailPage({
           },
         ]}
         actions={
-          <>
-            <Link
-              href={`/book-repair?brand=${brand.slug}&model=${encodeURIComponent(model.name)}`}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-flash-orange px-7 py-3.5 text-sm font-extrabold text-clean-white shadow-lg hover:bg-flash-orange-hover active:scale-95 transition-all"
-            >
-              <span>
-                {t("hero.actions.bookModel", { modelName: model.name })}
-              </span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-
-            <a
-              href={`tel:${contactConfig.phone.value}`}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-clean-white border border-border-strong text-tech-slate px-6 py-3.5 text-sm font-extrabold hover:bg-mist-gray active:scale-95 transition-all"
-            >
-              <Phone className="h-4 w-4 text-flash-orange" />
-              <span>
-                {t("hero.actions.callHelpline", {
-                  phone: contactConfig.phone.display,
-                })}
-              </span>
-            </a>
-          </>
+          <HeroActions
+            primaryHref={modelBookHref}
+            primaryLabel={t("hero.actions.bookModel", { modelName: model.name })}
+            secondaryLabel={t("hero.actions.callHelpline", {
+              phone: contactConfig.phone.display,
+            })}
+          />
         }
         media={
           <AspectBox
@@ -244,13 +264,23 @@ export default async function ModelDetailPage({
       {/* 2. Model Repair Pricing Catalog */}
       <Section variant="muted" padding="default">
         <Container>
-          <div className="max-w-3xl mb-8">
-            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-tech-slate tracking-tight">
-              {t("pricing.title", { modelName: model.name })}
-            </h2>
-            <p className="mt-2 text-xs sm:text-sm text-text-secondary">
-              {t("pricing.subtitle")}
-            </p>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div className="max-w-2xl">
+              <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-tech-slate tracking-tight">
+                {t("pricing.title", { modelName: model.name })}
+              </h2>
+              <p className="mt-2 text-xs sm:text-sm text-text-secondary">
+                {t("pricing.subtitle")}
+              </p>
+            </div>
+
+            <Link
+              href={`/estimate?brand=${encodeURIComponent(brand.slug)}&model=${encodeURIComponent(model.slug)}`}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-clean-white border border-border-default px-4 py-2.5 text-xs font-extrabold text-tech-slate hover:border-flash-orange hover:text-flash-orange transition-colors shadow-2xs shrink-0"
+            >
+              <Calculator className="h-3.5 w-3.5 text-flash-orange" />
+              <span>{t("pricing.bundleCta")}</span>
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
@@ -258,7 +288,7 @@ export default async function ModelDetailPage({
               <ServiceCard
                 key={service.slug}
                 service={service}
-                href={`/book-repair?brand=${brand.slug}&model=${encodeURIComponent(model.name)}&service=${service.slug}`}
+                href={`/book-repair?brand=${encodeURIComponent(brand.slug)}&model=${encodeURIComponent(model.slug)}&service=${encodeURIComponent(service.slug)}`}
                 fromPriceLabel={`₹${service.startingPrice}`}
                 estimatedTimeLabel={t("pricing.mins", {
                   minutes: service.estimatedTimeMinutes,
@@ -278,8 +308,8 @@ export default async function ModelDetailPage({
       <Section variant="white" padding="default">
         <Container>
           <ProcessStepGrid
-            title={`How ${model.name} Doorstep Pickup & Repair Works`}
-            subtitle="Secure doorstep pickup, precision cleanroom repair in Sadashiv Peth, and safe same-day return."
+            title={t("process.title", { modelName: model.name })}
+            subtitle={t("process.subtitle")}
           />
         </Container>
       </Section>
@@ -303,12 +333,60 @@ export default async function ModelDetailPage({
         posterSrc="/logo.png"
       />
 
-      {/* 5. CTA Block */}
+      {/* 5. Model-Specific FAQs (Shared Reusable FaqSection) */}
+      <FaqSection
+        title={t("faqs.title", {
+          brandName: brand.name,
+          modelName: model.name,
+        })}
+        items={modelFaqs}
+        sectionVariant="white"
+        padding="default"
+      />
+
+      {/* 6. Pune Doorstep Pickup Coverage Strip for this Model */}
+      <Section variant="muted" padding="tight">
+        <Container>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 className="font-heading text-base sm:text-lg font-extrabold text-tech-slate">
+                {t("areas.title", { modelName: model.name })}
+              </h3>
+              <p className="text-xs text-text-muted">
+                {t("areas.subtitle")}
+              </p>
+            </div>
+            <Link
+              href="/locations"
+              className="text-xs font-extrabold text-flash-orange hover:underline shrink-0"
+            >
+              {t("areas.viewAll")}
+            </Link>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {LOCALITIES_CATALOG.slice(0, 15).map((loc) => (
+              <Link
+                key={loc.slug}
+                href={`/locations/${loc.slug}`}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-clean-white border border-border-default px-3 py-1.5 text-xs font-bold text-tech-slate hover:border-flash-orange hover:text-flash-orange transition-colors"
+              >
+                <MapPin className="h-3 w-3 text-flash-orange shrink-0" />
+                <span>{loc.name}</span>
+              </Link>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      {/* 7. CTA Block */}
       <Section variant="white" padding="default">
         <Container>
           <CTABlock
             title={t("cta.title", { modelName: model.name })}
             subtitle={t("cta.subtitle")}
+            bookHref={modelBookHref}
+            whatsappMessage={modelWhatsAppMsg}
           />
         </Container>
       </Section>

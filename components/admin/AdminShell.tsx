@@ -398,7 +398,7 @@ export default function AdminShell({
 
             {user && (
               <div className="hidden lg:flex items-center gap-2 rounded-full bg-surface-hover px-3 py-1 text-xs font-bold text-tech-slate border border-border-default/80 shrink-0">
-                <span className="h-2 w-2 rounded-full bg-success animate-pulse" />
+                <span className="h-2 w-2 rounded-full bg-success" />
                 <span className="max-w-[140px] truncate">
                   Welcome, {user.name || user.email.split("@")[0]}
                 </span>

@@ -1,6 +1,10 @@
 {
-  "name": "QuickFix Mobile",
-  "short_name": "QuickFixMobile",
+  "name": "QuickFixMobile.in | Pune Doorstep Mobile Repair",
+  "short_name": "QuickFix Pune",
+  "description": "Doorstep smartphone pickup and certified central lab repair in Pune with genuine OEM parts, 90-day warranty, and zero passcode access.",
+  "start_url": "/en",
+  "lang": "en-IN",
+  "categories": ["utilities", "business", "shopping"],
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
@@ -15,7 +19,7 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#000",
+  "theme_color": "#0F172A",
   "background_color": "#ffffff",
   "display": "standalone"
 }

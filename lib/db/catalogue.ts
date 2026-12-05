@@ -54,6 +54,7 @@ export interface LocalityItem {
   pincode: string;
   landmark: string;
   popularNeighborhoods: string[];
+  isFreePickupZone?: boolean;
 }
 
 export const LOCALITIES_CATALOG: LocalityItem[] = localitiesData as LocalityItem[];
@@ -117,23 +118,192 @@ export async function getDbServices(): Promise<DbServiceItem[]> {
   }
 }
 
+const SERVICE_SLUG_ALIASES: Record<string, string[]> = {
+  "screen-replacement": ["screen-replacement", "display-replacement", "screen-repair"],
+  "battery-replacement": ["battery-replacement", "battery-repair"],
+  "charging-port": ["charging-port", "charging-port-repair", "charging-jack-repair"],
+  "charging-port-repair": ["charging-port-repair", "charging-port", "charging-jack-repair"],
+  "front-rear-camera": ["front-rear-camera", "camera-lens-repair", "camera-lens", "camera-repair"],
+  "camera-lens-repair": ["camera-lens-repair", "front-rear-camera", "camera-lens", "camera-repair"],
+  "camera-lens": ["camera-lens", "front-rear-camera", "camera-lens-repair", "camera-repair"],
+  "motherboard-chip-level": ["motherboard-chip-level", "motherboard-repair", "chip-level-repair"],
+  "motherboard-repair": ["motherboard-repair", "motherboard-chip-level", "chip-level-repair"],
+  "water-damage-rescue": ["water-damage-rescue", "water-damage-repair", "liquid-damage-repair"],
+  "back-glass-repair": ["back-glass-repair", "back-panel-replacement", "back-glass"],
+};
+
+const FALLBACK_SERVICES_BY_SLUG: Record<string, DbServiceItem> = {
+  "screen-replacement": {
+    _id: "fallback-screen-replacement",
+    name: "Screen & Display Replacement",
+    slug: "screen-replacement",
+    description:
+      "OEM-grade OLED/LCD display and touchscreen digitizer replacement with vivid color calibration and zero data loss.",
+    estimatedTimeMinutes: 30,
+    startingPrice: 899,
+    warrantyDays: 90,
+    isPopular: true,
+    commonIssues: [
+      "Cracked or shattered front glass",
+      "Green, pink, or white vertical lines on OLED screen",
+      "Black ink spots, dead pixels, or bleeding display",
+      "Unresponsive touch or ghost touch inputs",
+      "Blank screen while phone still vibrates or rings",
+    ],
+  },
+  "battery-replacement": {
+    _id: "fallback-battery-replacement",
+    name: "OEM Battery Replacement",
+    slug: "battery-replacement",
+    description:
+      "Certified high-capacity OEM battery replacement with thermal protection, IC calibration, and 100% battery health recognition.",
+    estimatedTimeMinutes: 25,
+    startingPrice: 699,
+    warrantyDays: 90,
+    isPopular: true,
+    commonIssues: [
+      "Battery draining rapidly within a few hours",
+      "Unexpected shutdown at 15%–30% charge",
+      "Swollen battery pushing out the screen or back panel",
+      "Phone overheating during normal use or charging",
+      "Battery health degraded below 80%",
+    ],
+  },
+  "charging-port": {
+    _id: "fallback-charging-port",
+    name: "Charging Port & Dock Repair",
+    slug: "charging-port",
+    description:
+      "Precision microsoldering and OEM Type-C or Lightning charging flex replacement for loose cables, slow charging, or dead ports.",
+    estimatedTimeMinutes: 30,
+    startingPrice: 499,
+    warrantyDays: 90,
+    isPopular: true,
+    commonIssues: [
+      "Charging cable feels loose or falls out easily",
+      "Phone only charges when cable is held at an angle",
+      "Fast charging (Warp/SuperVOOC/PD) stopped working",
+      "Moisture or debris detected in USB port alert",
+      "Primary microphone or bottom speaker not working on flex",
+    ],
+  },
+  "front-rear-camera": {
+    _id: "fallback-front-rear-camera",
+    name: "Front & Rear Camera Repair",
+    slug: "front-rear-camera",
+    description:
+      "Original camera sensor module replacement, optical image stabilization (OIS) fix, and sapphire camera lens glass restoration.",
+    estimatedTimeMinutes: 35,
+    startingPrice: 599,
+    warrantyDays: 90,
+    isPopular: false,
+    commonIssues: [
+      "Blurry photos or inability to autofocus",
+      "Camera shaking, buzzing, or vibrating (OIS failure)",
+      "Black screen when opening the camera app",
+      "Cracked or scratched rear camera lens glass",
+      "Dust spots or fog inside the camera module",
+    ],
+  },
+  "motherboard-chip-level": {
+    _id: "fallback-motherboard-chip-level",
+    name: "Motherboard & Chip-Level Repair",
+    slug: "motherboard-chip-level",
+    description:
+      "Master-level BGA IC reballing, power management IC replacement, short-circuit isolation, and dead-phone revival in our ESD-safe Pune lab.",
+    estimatedTimeMinutes: 60,
+    startingPrice: 999,
+    warrantyDays: 90,
+    isPopular: true,
+    commonIssues: [
+      "Phone completely dead and not turning on",
+      "Stuck on Apple/Android boot logo (boot loop)",
+      "No network signal, Wi-Fi greyed out, or baseband issue",
+      "Audio IC failure (no sound during calls)",
+      "Severe motherboard overheating and short-circuit drain",
+    ],
+  },
+  "water-damage-rescue": {
+    _id: "fallback-water-damage-rescue",
+    name: "Water & Liquid Damage Rescue",
+    slug: "water-damage-rescue",
+    description:
+      "Emergency ultrasonic PCB chemical cleaning, corrosion removal, connector restoration, and short-circuit recovery for water-damaged phones.",
+    estimatedTimeMinutes: 60,
+    startingPrice: 799,
+    warrantyDays: 90,
+    isPopular: false,
+    commonIssues: [
+      "Phone dropped in water or exposed to heavy Pune monsoon rain",
+      "Display flickering or green tint after moisture exposure",
+      "Touchscreen or Face ID/fingerprint sensor stopped working after spill",
+      "Corrosion on battery and display flex connectors",
+      "Phone won't boot after liquid contact",
+    ],
+  },
+  "back-glass-repair": {
+    _id: "fallback-back-glass-repair",
+    name: "Back Glass & Housing Replacement",
+    slug: "back-glass-repair",
+    description:
+      "Laser-assisted rear glass removal and OEM factory-finish back panel replacement with waterproof adhesive seal.",
+    estimatedTimeMinutes: 45,
+    startingPrice: 799,
+    warrantyDays: 90,
+    isPopular: false,
+    commonIssues: [
+      "Shattered or spiderweb-cracked rear glass panel",
+      "Bent or dented aluminum/titanium middle frame",
+      "Peeling or loose back cover exposing wireless charging coil",
+      "Sharp glass splinters around the camera island",
+    ],
+  },
+};
+
 /**
- * Fetch single service by slug from MongoDB
+ * Fetch single service by slug from MongoDB (with alias resolution and fallback)
  */
 export async function getDbServiceBySlug(slug: string): Promise<DbServiceItem | null> {
   "use cache";
   cacheLife("days");
   cacheTag("services", `service-${slug}`);
 
+  const cleanSlug = slug.toLowerCase().trim();
+  const candidateSlugs = SERVICE_SLUG_ALIASES[cleanSlug] || [cleanSlug];
+
   try {
     await connectDb();
-    const service = await RepairService.findOne({ slug: slug.toLowerCase(), isActive: true }).lean();
-    if (!service) return null;
-    return JSON.parse(JSON.stringify(service));
+    let service = await RepairService.findOne({
+      slug: { $in: candidateSlugs },
+      isActive: true,
+    }).lean();
+
+    if (!service) {
+      // Fallback keyword match on slug if DB uses slightly different naming
+      const keyword = cleanSlug.split("-")[0];
+      if (keyword && keyword.length >= 4) {
+        service = await RepairService.findOne({
+          slug: { $regex: keyword, $options: "i" },
+          isActive: true,
+        }).lean();
+      }
+    }
+
+    if (service) {
+      return JSON.parse(JSON.stringify(service));
+    }
   } catch (err) {
     console.error("Error fetching service by slug from db:", err);
-    return null;
   }
+
+  // Check static fallback catalog for known canonical or alias slugs
+  for (const cand of candidateSlugs) {
+    if (FALLBACK_SERVICES_BY_SLUG[cand]) {
+      return { ...FALLBACK_SERVICES_BY_SLUG[cand], slug: cleanSlug };
+    }
+  }
+
+  return null;
 }
 
 /**
@@ -321,14 +491,27 @@ export async function getStaticServiceSlugs(): Promise<string[]> {
   cacheLife("days");
   cacheTag("services");
 
+  const defaultSlugs = [
+    "screen-replacement",
+    "battery-replacement",
+    "charging-port",
+    "front-rear-camera",
+    "motherboard-chip-level",
+    "water-damage-rescue",
+    "back-glass-repair",
+  ];
+
   try {
     await connectDb();
     const services = await RepairService.find({ isActive: true }).select("slug").lean();
-    if (services.length > 0) return services.map((s) => s.slug);
-    return ["screen-replacement", "battery-replacement", "charging-port", "camera-lens"];
+    if (services.length > 0) {
+      const merged = new Set([...services.map((s) => s.slug), ...defaultSlugs]);
+      return Array.from(merged);
+    }
+    return defaultSlugs;
   } catch (err) {
     console.warn("Unable to fetch static service slugs at build time, using fallback:", err);
-    return ["screen-replacement", "battery-replacement", "charging-port", "camera-lens"];
+    return defaultSlugs;
   }
 }
 

@@ -1,4 +1,5 @@
 import contactConfig from "@/config/contact";
+import { LOCALITIES_CATALOG } from "@/config/catalogue-data";
 import { siteConfig, seoDictionaries } from "@/config/seo";
 
 export function getPostalAddressSchema() {
@@ -24,13 +25,15 @@ export function getOrganizationAndLocalBusinessSchema(locale: string = "en") {
     "@id": `${siteUrl}/#business`,
     name: contactConfig.brand,
     legalName: contactConfig.legalName,
-    alternateName: "QuickFix Pune",
+    alternateName: ["QuickFix Pune", "QuickFixMobile.in", "Quick Fix Mobile Pune"],
     description: seoDictionaries.landing[safeLocale].description,
     url: `${siteUrl}/${safeLocale}`,
     logo: `${siteUrl}${siteConfig.defaultOgImage}`,
-    image: `${siteUrl}${siteConfig.defaultOgImage}`,
+    image: `${siteUrl}${siteConfig.defaultOgBanner}`,
     telephone: contactConfig.phone.display,
     email: contactConfig.email,
+    hasMap: contactConfig.mapUrl,
+    knowsLanguage: ["en", "hi", "mr"],
     priceRange: "₹₹",
     paymentAccepted: ["Cash", "Credit Card", "Debit Card", "UPI", "Google Pay", "PhonePe", "Paytm"],
     currenciesAccepted: "INR",
@@ -39,6 +42,13 @@ export function getOrganizationAndLocalBusinessSchema(locale: string = "en") {
       "@type": "GeoCoordinates",
       latitude: 18.5133,
       longitude: 73.8504,
+    },
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: "4.9",
+      reviewCount: "1450",
+      bestRating: "5",
+      worstRating: "1",
     },
     openingHoursSpecification: [
       {
@@ -56,9 +66,16 @@ export function getOrganizationAndLocalBusinessSchema(locale: string = "en") {
         closes: "21:00",
       },
     ],
-    areaServed: contactConfig.serviceAreas.all.slice(0, 15).map((loc) => ({
-      "@type": "AdministrativeArea",
-      name: `${loc}, Pune`,
+    areaServed: LOCALITIES_CATALOG.map((loc) => ({
+      "@type": "Place",
+      name: `${loc.name}, Pune (${loc.pincode})`,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: loc.name,
+        addressRegion: "Maharashtra",
+        postalCode: loc.pincode,
+        addressCountry: "IN",
+      },
     })),
     sameAs: [
       contactConfig.social.instagram.url,
@@ -856,4 +873,149 @@ export function getItemListSchema({
     })),
   };
 }
+
+export function getHowToRepairSchema(locale: string = "en") {
+  const safeLocale = (["en", "hi", "mr"].includes(locale) ? locale : "en") as
+    | "en"
+    | "hi"
+    | "mr";
+  const siteUrl = siteConfig.url.replace(/\/$/, "");
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: "How Doorstep Smartphone Pickup & Central Lab Repair Works in Pune",
+    description:
+      "Get your smartphone repaired anywhere in Pune with 30-minute doorstep pickup, ESD-safe cleanroom repair at our Sadashiv Peth lab, zero passcode sharing, and same-day return.",
+    totalTime: "PT45M",
+    estimatedCost: {
+      "@type": "MonetaryAmount",
+      currency: "INR",
+      value: "499",
+    },
+    step: [
+      {
+        "@type": "HowToStep",
+        position: 1,
+        name: "Book Doorstep Pickup Online in 60 Seconds",
+        text: "Select your phone brand, model, issue, and preferred pickup slot across any Pune or PCMC locality.",
+        url: `${siteUrl}/${safeLocale}/book-repair`,
+      },
+      {
+        "@type": "HowToStep",
+        position: 2,
+        name: "Verified Doorstep Pickup & Tamper-Evident Bag",
+        text: "A background-verified QuickFix technician arrives at your home or office, logs the IMEI on a digital job sheet, and seals the phone in an anti-static pouch.",
+        url: `${siteUrl}/${safeLocale}/book-repair`,
+      },
+      {
+        "@type": "HowToStep",
+        position: 3,
+        name: "ESD-Safe Sadashiv Peth Lab Repair (Zero Passcode)",
+        text: "Your phone is repaired in our central cleanroom lab using calibrated OEM parts and micro-soldering equipment without unlocking or accessing personal data.",
+        url: `${siteUrl}/${safeLocale}/about`,
+      },
+      {
+        "@type": "HowToStep",
+        position: 4,
+        name: "Same-Day Doorstep Return, Test & Pay",
+        text: "Test your display, touch, cameras, and charging at your doorstep before paying via UPI, card, or cash. Receive a 90-day replacement warranty invoice.",
+        url: `${siteUrl}/${safeLocale}/track`,
+      },
+    ],
+  };
+}
+
+export interface EstimatorSchemaServiceItem {
+  name: string;
+  slug: string;
+  description?: string;
+  startingPrice: number;
+  warrantyDays?: number;
+}
+
+export function getEstimatorPageSchema(
+  locale: string = "en",
+  services: EstimatorSchemaServiceItem[] = []
+) {
+  const safeLocale = (["en", "hi", "mr"].includes(locale) ? locale : "en") as
+    | "en"
+    | "hi"
+    | "mr";
+  const siteUrl = siteConfig.url.replace(/\/$/, "");
+
+  const validPrices = services
+    .map((s) => s.startingPrice)
+    .filter((p) => typeof p === "number" && p > 0);
+  const lowPrice = validPrices.length > 0 ? Math.min(...validPrices) : 499;
+  const highPrice = validPrices.length > 0 ? Math.max(...validPrices) : 4999;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": `${siteUrl}/${safeLocale}/estimate#app`,
+        name: seoDictionaries.estimate[safeLocale].title,
+        description: seoDictionaries.estimate[safeLocale].description,
+        url: `${siteUrl}/${safeLocale}/estimate`,
+        applicationCategory: "UtilitiesApplication",
+        operatingSystem: "All",
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "INR",
+          description: "Free instant smartphone repair cost estimate in Pune",
+        },
+        provider: {
+          "@id": `${siteUrl}/#business`,
+        },
+      },
+      ...(services.length > 0
+        ? [
+            {
+              "@type": "Service",
+              "@id": `${siteUrl}/${safeLocale}/estimate#rate-card`,
+              name: "Pune Smartphone Repair Rate Card",
+              serviceType: "Smartphone Repair",
+              provider: {
+                "@id": `${siteUrl}/#business`,
+              },
+              areaServed: {
+                "@type": "City",
+                name: "Pune",
+              },
+              offers: {
+                "@type": "AggregateOffer",
+                priceCurrency: "INR",
+                lowPrice: String(lowPrice),
+                highPrice: String(highPrice),
+                offerCount: String(services.length),
+              },
+              hasOfferCatalog: {
+                "@type": "OfferCatalog",
+                name: "Standard Mobile Repair Services in Pune",
+                itemListElement: services.map((srv, idx) => ({
+                  "@type": "Offer",
+                  position: idx + 1,
+                  price: String(srv.startingPrice),
+                  priceCurrency: "INR",
+                  url: `${siteUrl}/${safeLocale}/services/${srv.slug}`,
+                  itemOffered: {
+                    "@type": "Service",
+                    name: srv.name,
+                    description:
+                      srv.description ||
+                      `${srv.name} in Pune with ${srv.warrantyDays || 90}-day warranty.`,
+                    url: `${siteUrl}/${safeLocale}/services/${srv.slug}`,
+                  },
+                })),
+              },
+            },
+          ]
+        : []),
+    ],
+  };
+}
+
 

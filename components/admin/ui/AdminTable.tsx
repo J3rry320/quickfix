@@ -46,7 +46,7 @@ export default function AdminTable({
               {columns.map((col) => (
                 <th
                   key={col.key}
-                  className={`px-3 sm:px-5 py-3.5 whitespace-nowrap ${
+                  className={`px-3.5 sm:px-5 py-3 sm:py-3.5 whitespace-nowrap ${
                     col.align === "right"
                       ? "text-right"
                       : col.align === "center"
@@ -59,7 +59,7 @@ export default function AdminTable({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-border-subtle">
+          <tbody className="divide-y divide-border-subtle [&_td]:px-3.5 sm:[&_td]:px-5 [&_td]:py-3 sm:[&_td]:py-4">
             {loading ? (
               Array.from({ length: skeletonRows }).map((_, i) => (
                 <tr key={i}>

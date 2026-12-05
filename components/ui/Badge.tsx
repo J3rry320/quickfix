@@ -12,7 +12,7 @@ const variantClasses = {
   default: "bg-mist-gray text-tech-slate border border-border-default",
   accent: "bg-flash-orange/10 text-flash-orange border border-flash-orange/20",
   amber: "bg-electric-amber/15 text-tech-slate border border-electric-amber/30",
-  success: "bg-success-green/10 text-success-green border border-success-green/20",
+  success: "bg-success-light text-success-text border border-success-border",
   slate: "bg-tech-slate text-clean-white",
   outline: "bg-transparent text-tech-slate border border-border-default",
 };

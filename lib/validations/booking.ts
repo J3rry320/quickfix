@@ -15,12 +15,13 @@ export const stageDeviceSchema = z.object({
     .max(80, "Model name is too long."),
 });
 
-export const stageServiceSchema = z.object({
+export const stageServiceBaseSchema = z.object({
+  selectedServiceSlugs: z.array(z.string().trim()).default([]),
   issueDescription: z
     .string()
     .trim()
-    .min(1, "Please select the repair service or issue needed.")
-    .max(500, "Issue description is too long (maximum 500 characters)."),
+    .max(500, "Issue description is too long (maximum 500 characters).")
+    .optional(),
   additionalNotes: z
     .string()
     .trim()
@@ -28,7 +29,20 @@ export const stageServiceSchema = z.object({
     .optional(),
 });
 
+export const stageServiceSchema = stageServiceBaseSchema.refine(
+  (val) =>
+    (val.selectedServiceSlugs && val.selectedServiceSlugs.length > 0) ||
+    Boolean(val.issueDescription?.trim()),
+  {
+    message: "Please select at least one repair service or opt for a free shop inspection.",
+    path: ["selectedServiceSlugs"],
+  }
+);
+
 export const stageConfirmBaseSchema = z.object({
+  serviceMode: z
+    .enum(["doorstep", "pickup_drop", "walk_in"])
+    .default("doorstep"),
   name: z
     .string()
     .trim()
@@ -42,36 +56,20 @@ export const stageConfirmBaseSchema = z.object({
   streetAddress: z
     .string()
     .trim()
-    .min(5, "Please enter your flat/house number and building or street name.")
     .max(200, "Address cannot exceed 200 characters.")
-    .refine(
-      (val) => {
-        const pincodeMatch = val.match(/\b\d{6}\b/);
-        if (pincodeMatch && !isPunePincode(pincodeMatch[0])) {
-          return false;
-        }
-        return true;
-      },
-      {
-        message: "We only provide doorstep pickup across Pune & PCMC (Pincode must be in Pune).",
-      }
-    ),
+    .optional()
+    .default(""),
   area: z
     .string()
     .trim()
-    .min(2, "Please enter your Pune area or locality (e.g. Kothrud, Baner, Viman Nagar).")
-    .max(100, "Area name cannot exceed 100 characters."),
+    .max(100, "Area name cannot exceed 100 characters.")
+    .optional()
+    .default(""),
   pincode: z
     .string()
     .trim()
-    .min(1, "Please enter your 6-digit Pune pincode.")
-    .regex(/^\d{6}$/, "Pincode must be exactly 6 digits.")
-    .refine(
-      (val) => isPunePincode(val),
-      {
-        message: "QuickFix operates exclusively in Pune & PCMC. Please enter a valid Pune pincode (e.g. 411038, 411045, 411014).",
-      }
-    ),
+    .optional()
+    .default(""),
   date: z
     .string()
     .trim()
@@ -106,12 +104,73 @@ export const stageConfirmBaseSchema = z.object({
 });
 
 /**
- * Super-refinement for date and timeSlot slot availability based on IST operating hours.
+ * Super-refinement for date, timeSlot, and doorstep pickup address requirements.
  */
-function refineDateTimeSlot(
-  data: { date: string; timeSlot: string },
+function refineConfirmStage(
+  data: {
+    serviceMode?: "doorstep" | "pickup_drop" | "walk_in";
+    streetAddress?: string;
+    area?: string;
+    pincode?: string;
+    date: string;
+    timeSlot: string;
+  },
   ctx: z.RefinementCtx
 ) {
+  const mode = data.serviceMode || "doorstep";
+
+  if (mode !== "walk_in") {
+    const cleanArea = (data.area || "").trim();
+    const cleanPincode = (data.pincode || "").trim();
+    const cleanAddress = (data.streetAddress || "").trim();
+
+    if (cleanArea.length < 2) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["area"],
+        message: "Please select or enter your Pune area or locality.",
+      });
+    }
+
+    if (!cleanPincode) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["pincode"],
+        message: "Please enter your 6-digit Pune pincode.",
+      });
+    } else if (!/^\d{6}$/.test(cleanPincode)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["pincode"],
+        message: "Pincode must be exactly 6 digits.",
+      });
+    } else if (!isPunePincode(cleanPincode)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["pincode"],
+        message:
+          "QuickFix operates exclusively in Pune & PCMC. Please enter a valid Pune pincode (e.g. 411030, 411004, 411038).",
+      });
+    }
+
+    if (cleanAddress.length < 5) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["streetAddress"],
+        message: "Please enter your flat/house number and building or street name.",
+      });
+    } else {
+      const pincodeMatch = cleanAddress.match(/\b\d{6}\b/);
+      if (pincodeMatch && !isPunePincode(pincodeMatch[0])) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["streetAddress"],
+          message: "We only provide doorstep pickup across Pune & PCMC (Pincode must be in Pune).",
+        });
+      }
+    }
+  }
+
   const todayIst = getIstDateString(0);
   const istMinutes = getIstMinutesFromMidnight();
 
@@ -154,12 +213,12 @@ function refineDateTimeSlot(
   }
 }
 
-export const stageConfirmSchema = stageConfirmBaseSchema.superRefine(refineDateTimeSlot);
+export const stageConfirmSchema = stageConfirmBaseSchema.superRefine(refineConfirmStage);
 
 export const fullBookingSchema = stageDeviceSchema
-  .merge(stageServiceSchema)
+  .merge(stageServiceBaseSchema)
   .merge(stageConfirmBaseSchema)
-  .superRefine(refineDateTimeSlot);
+  .superRefine(refineConfirmStage);
 
 export type BookingFieldErrors = Record<string, string>;
 

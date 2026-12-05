@@ -68,32 +68,6 @@ export default async function ContactPage({
         title={t("title")}
         subtitle={t("subtitle")}
         align="center"
-        highlights={[
-          {
-            icon: Phone,
-            label: "Helpline",
-            value: contactConfig.phone.display,
-            color: "text-flash-orange",
-          },
-          {
-            icon: MessageSquare,
-            label: "WhatsApp",
-            value: "Instant Support",
-            color: "text-success",
-          },
-          {
-            icon: MapPin,
-            label: "Lab",
-            value: "Sadashiv Peth",
-            color: "text-info",
-          },
-          {
-            icon: ShieldCheck,
-            label: "Coverage",
-            value: "All Pune & PCMC",
-            color: "text-electric-amber",
-          },
-        ]}
       />
 
       <div className="py-10 sm:py-16 bg-mist-gray/40">
@@ -185,19 +159,14 @@ export default async function ContactPage({
           <div className="lg:col-span-6 space-y-6">
             {/* Sadashiv Peth Central Hub Card */}
             <div className="rounded-3xl border border-border-default bg-clean-white p-6 sm:p-8 shadow-sm">
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-flash-orange">
-                  {t("hub.badge")}
-                </span>
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-success bg-success-light px-2.5 py-0.5 rounded-full">
-                  <span className="h-1.5 w-1.5 rounded-full bg-success animate-pulse" />
+              <div className="flex items-center justify-between mb-3">
+                <h3 className="font-heading text-xl font-extrabold text-tech-slate">
+                  {t("hub.title")}
+                </h3>
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-success bg-success-light px-2.5 py-0.5 rounded-full shrink-0">
                   Open Today
                 </span>
               </div>
-
-              <h3 className="font-heading text-xl font-extrabold text-tech-slate mb-4">
-                {t("hub.title")}
-              </h3>
 
               <div className="space-y-3.5 text-xs sm:text-sm text-text-secondary font-medium">
                 <div className="flex items-start gap-3">

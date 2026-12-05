@@ -26,7 +26,9 @@ export default function StageDeviceSelect() {
 
   const [isInputFocused, setIsInputFocused] = useState(false);
 
-  const canProceed = Boolean(formData.brand.trim() && formData.model.trim());
+  const canProceed = Boolean(
+    formData.brand.trim() && (formData.model.trim() || modelInput.trim())
+  );
 
   // Show suggestions when input is focused, user has typed, and no exact match is active
   const hasExactMatch = models.some(
@@ -118,7 +120,7 @@ export default function StageDeviceSelect() {
                     role="radio"
                     aria-checked={isSelected}
                     onClick={() => handleSelectBrand(brand)}
-                    className={`relative p-2.5 sm:p-3 rounded-xl text-xs sm:text-sm font-bold border transition-all text-center cursor-pointer flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-flash-orange focus-visible:outline-hidden ${
+                    className={`relative min-h-[48px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition-all text-center cursor-pointer flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-flash-orange focus-visible:outline-hidden ${
                       isSelected
                         ? "border-flash-orange bg-flash-orange/10 text-flash-orange shadow-xs ring-2 ring-flash-orange/20"
                         : "border-border-default bg-clean-white text-tech-slate hover:border-border-strong hover:bg-surface-hover"
@@ -225,7 +227,7 @@ export default function StageDeviceSelect() {
                           role="radio"
                           aria-checked={isSelected}
                           onClick={() => handleSelectModel(m)}
-                          className={`group relative p-2 sm:p-2.5 rounded-xl border transition-all text-left cursor-pointer flex items-center gap-2 sm:gap-2.5 focus-visible:ring-2 focus-visible:ring-flash-orange focus-visible:outline-hidden ${
+                          className={`group relative min-h-[54px] p-2.5 rounded-xl border transition-all text-left cursor-pointer flex items-center gap-2.5 focus-visible:ring-2 focus-visible:ring-flash-orange focus-visible:outline-hidden ${
                             isSelected
                               ? "border-flash-orange bg-flash-orange/10 text-tech-slate shadow-xs ring-2 ring-flash-orange/20 font-bold"
                               : "border-border-default bg-clean-white text-tech-slate hover:border-border-strong hover:bg-surface-hover shadow-2xs"
@@ -247,7 +249,7 @@ export default function StageDeviceSelect() {
                           </div>
 
                           <div className="min-w-0 flex-1">
-                            <span className="block text-xs font-bold text-tech-slate leading-tight truncate">
+                            <span className="block text-xs font-bold text-tech-slate leading-tight line-clamp-2">
                               {m.name}
                             </span>
                             {m.releaseYear && (
@@ -292,8 +294,9 @@ export default function StageDeviceSelect() {
                   onBlur={() => {
                     setTimeout(() => {
                       setIsInputFocused(false);
-                      if (modelInput.trim() && !formData.model) {
-                        handleSelectModel(modelInput.trim());
+                      const trimmed = modelInput.trim();
+                      if (trimmed && trimmed.toLowerCase() !== formData.model.trim().toLowerCase()) {
+                        handleSelectModel(trimmed);
                       }
                     }, 200);
                   }}
@@ -351,8 +354,8 @@ export default function StageDeviceSelect() {
         </div>
       )}
 
-      {/* Continue Button */}
-      <div className="pt-6 border-t border-border-default/70 flex items-center justify-between">
+      {/* Continue Button (Sticky on Mobile) */}
+      <div className="sticky bottom-0 -mx-4 -mb-5 sm:mb-0 sm:mx-0 px-4 py-3.5 sm:p-0 sm:pt-6 sm:static bg-clean-white/95 backdrop-blur-md sm:bg-transparent border-t border-border-default/70 flex items-center justify-between gap-3 z-10">
         <div className="text-xs text-text-muted">
           {!canProceed && <span>{t("selectBrandAndModelPrompt")}</span>}
         </div>
@@ -361,7 +364,7 @@ export default function StageDeviceSelect() {
           type="button"
           onClick={goToNextStage}
           disabled={!canProceed}
-          className={`h-11 inline-flex items-center justify-center gap-2 rounded-xl px-6 sm:px-8 text-xs sm:text-sm font-bold transition-all ${
+          className={`h-11 inline-flex items-center justify-center gap-2 rounded-xl px-6 sm:px-8 text-xs sm:text-sm font-bold transition-all shrink-0 ${
             canProceed
               ? "bg-flash-orange text-clean-white hover:bg-flash-orange-hover shadow-md hover:shadow-lg active:scale-[0.99] cursor-pointer"
               : "bg-surface-disabled text-text-disabled cursor-not-allowed"

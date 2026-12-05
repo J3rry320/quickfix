@@ -209,9 +209,9 @@ export default function TopLoadingBar({
               status === "completing" ? "200ms" : status === "idle" ? "0ms" : "300ms",
             transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
             background:
-              "linear-gradient(90deg, #E64A19 0%, #FF5722 45%, #FFA000 80%, #FFB300 100%)",
+              "linear-gradient(90deg, var(--color-flash-orange-hover) 0%, var(--color-flash-orange) 45%, var(--color-electric-amber-on-dark) 100%)",
             boxShadow:
-              "0 0 12px rgba(255, 87, 34, 0.75), 0 0 5px rgba(255, 160, 0, 0.9), 0 1px 2px rgba(0, 0, 0, 0.25)",
+              "0 0 12px var(--color-flash-orange), 0 0 5px var(--color-electric-amber-on-dark)",
           }}
         >
           {/* Subtle light shimmer passing across bar during loading */}
@@ -230,7 +230,7 @@ export default function TopLoadingBar({
             style={{
               width: "100px",
               height: "100%",
-              boxShadow: "0 0 14px #FFA000, 0 0 8px #FF5722",
+              boxShadow: "0 0 14px var(--color-electric-amber-on-dark), 0 0 8px var(--color-flash-orange)",
               opacity: 0.95,
               transform: "rotate(3deg) translate(0px, -4px)",
             }}

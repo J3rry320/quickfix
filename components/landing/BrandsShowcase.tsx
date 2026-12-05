@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Smartphone } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import SectionHeader from "@/components/landing/SectionHeader";
+import { SectionHeader } from "@/components/ui";
 import EmptyState from "@/components/ui/EmptyState";
 import { SkeletonBrandStrip } from "@/components/ui/Skeleton";
 
