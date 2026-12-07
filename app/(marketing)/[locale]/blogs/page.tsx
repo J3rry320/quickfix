@@ -2,7 +2,7 @@ import BlogInfiniteGrid from "@/components/blog/BlogInfiniteGrid";
 import JsonLd from "@/components/seo/JsonLd";
 import { Container, CTABlock, PageHero, Section } from "@/components/ui";
 import { getBlogHubSchema, getBreadcrumbSchema } from "@/config/jsonld";
-import { siteConfig } from "@/config/seo";
+import { getBlogHubSeoMetadata, getSiteUrl } from "@/config/seo";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { getDbBlogCategories, getDbPublishedBlogs } from "@/lib/db/blogs";
@@ -22,44 +22,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const siteUrl = siteConfig.url.replace(/\/$/, "");
-
-  return {
-    title: "Smartphone Repair Guides, Battery & Screen Tips | Quick Fix Pune",
-    description:
-      "Expert smartphone repair tutorials, lithium battery health guides, OLED screen replacement comparisons, and water damage first aid from Pune's leading doorstep technicians.",
-    alternates: {
-      canonical: `${siteUrl}/${locale}/blogs`,
-      languages: {
-        en: `${siteUrl}/en/blogs`,
-        hi: `${siteUrl}/hi/blogs`,
-        mr: `${siteUrl}/mr/blogs`,
-        "x-default": `${siteUrl}/en/blogs`,
-      },
-    },
-    openGraph: {
-      title: "Smartphone Repair Guides & Tips | Quick Fix Pune",
-      description:
-        "Comprehensive guides and troubleshooting advice from certified technicians. Same-day doorstep pickup and lab repair across Pune.",
-      url: `${siteUrl}/${locale}/blogs`,
-      type: "website",
-      images: [
-        {
-          url: `${siteUrl}${siteConfig.defaultOgImage}`,
-          width: 1200,
-          height: 630,
-          alt: "Quick Fix Smartphone Repair Guides & Tech Tips",
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Smartphone Repair Guides & Tips | Quick Fix Pune",
-      description:
-        "Comprehensive guides and troubleshooting advice from certified technicians. Same-day doorstep pickup and lab repair across Pune.",
-      images: [`${siteUrl}${siteConfig.defaultOgImage}`],
-    },
-  };
+  return getBlogHubSeoMetadata({ locale });
 }
 
 function BlogListSkeleton() {
@@ -106,15 +69,29 @@ async function BlogListingSection({
   const currentPage = Math.max(1, parseInt(page || "1", 10));
   const activeCategory = category || "All";
 
-  const [blogData, categories] = await Promise.all([
+  const [initialBlogData, categories] = await Promise.all([
     getDbPublishedBlogs({
       category: activeCategory,
+      language: locale,
       search,
       page: currentPage,
       limit: 9,
     }),
     getDbBlogCategories(),
   ]);
+
+  let blogData = initialBlogData;
+
+  let effectiveLanguage = locale;
+  if (locale !== "en" && blogData.total === 0 && !category && !search) {
+    blogData = await getDbPublishedBlogs({
+      category: activeCategory,
+      language: "en",
+      page: currentPage,
+      limit: 9,
+    });
+    effectiveLanguage = "en";
+  }
 
   const allCategories = ["All", ...categories];
 
@@ -155,6 +132,7 @@ async function BlogListingSection({
           category={activeCategory}
           search={search}
           locale={locale}
+          language={effectiveLanguage}
         />
       </Container>
     </Section>
@@ -170,13 +148,16 @@ export default async function BlogIndexPage({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "BlogsHub" });
-  const siteUrl = siteConfig.url.replace(/\/$/, "");
+  const siteUrl = getSiteUrl();
   const breadcrumbSchema = getBreadcrumbSchema([
     { name: t("breadcrumbs.home"), url: `${siteUrl}/${locale}` },
     { name: t("breadcrumbs.blogs"), url: `${siteUrl}/${locale}/blogs` },
   ]);
 
-  const initialBlogs = await getDbPublishedBlogs({ limit: 12 });
+  let initialBlogs = await getDbPublishedBlogs({ language: locale, limit: 12 });
+  if (locale !== "en" && initialBlogs.total === 0) {
+    initialBlogs = await getDbPublishedBlogs({ language: "en", limit: 12 });
+  }
 
   const blogHubSchema = getBlogHubSchema({
     locale,

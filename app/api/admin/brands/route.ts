@@ -3,6 +3,7 @@ import { Brand } from "@/models/Brand";
 import { withAdminAuth } from "@/lib/api/auth";
 import { apiSuccess, apiError } from "@/lib/api/response";
 import { createBrandSchema, slugify } from "@/lib/api/validators";
+import { revalidateBrandTags } from "@/lib/cache/revalidate";
 
 export const GET = withAdminAuth(async (request: NextRequest) => {
   const { searchParams } = new URL(request.url);
@@ -62,6 +63,8 @@ export const POST = withAdminAuth(async (request: NextRequest) => {
     ...validated,
     slug,
   });
+
+  revalidateBrandTags(slug);
 
   return apiSuccess({ brand }, 201);
 });

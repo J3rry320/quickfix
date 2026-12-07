@@ -147,6 +147,7 @@ export default function MobileActionBar() {
         {/* Book Repair CTA */}
         <Link
           href={bookHref}
+          rel={bookHref.includes("?") ? "nofollow" : undefined}
           tabIndex={isVisible ? undefined : -1}
           className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-flash-orange py-3 px-4 text-xs font-extrabold text-clean-white shadow-md active:scale-95 hover:bg-flash-orange-hover transition-all"
         >

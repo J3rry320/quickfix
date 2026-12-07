@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { cacheLife, cacheTag } from "next/cache";
+import { getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { getSeoMetadata, siteConfig } from "@/config/seo";
 import { getReviewsPageSchema, getBreadcrumbSchema } from "@/config/jsonld";
 import JsonLd from "@/components/seo/JsonLd";
 import { PageHero } from "@/components/ui";
-import ReviewsClient, { ReviewItem } from "@/components/reviews/ReviewsClient";
-import { connectToDatabase } from "@/lib/mongodb";
-import { Review } from "@/models/Review";
+import ReviewsClient from "@/components/reviews/ReviewsClient";
+import { getCachedApprovedReviews } from "@/lib/db/reviews";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -27,61 +26,6 @@ export async function generateMetadata({
   });
 }
 
-async function getCachedApprovedReviews(): Promise<{
-  reviews: ReviewItem[];
-  total: number;
-  avgRating: number;
-}> {
-  "use cache";
-  cacheLife("hours");
-  cacheTag("reviews");
-
-  try {
-    await connectToDatabase();
-    const [dbReviews, total, aggregate] = await Promise.all([
-      Review.find({ status: "approved" })
-        .select("_id name rating comment deviceModel serviceType area createdAt isFeatured")
-        .sort({ isFeatured: -1, createdAt: -1 })
-        .limit(12)
-        .lean(),
-      Review.countDocuments({ status: "approved" }),
-      Review.aggregate([
-        { $match: { status: "approved" } },
-        {
-          $group: {
-            _id: null,
-            avgRating: { $avg: "$rating" },
-            count: { $sum: 1 },
-          },
-        },
-      ]),
-    ]);
-
-    return {
-      reviews: (dbReviews || []).map((r) => ({
-        _id: String(r._id),
-        name: r.name,
-        rating: r.rating,
-        comment: r.comment,
-        deviceModel: r.deviceModel,
-        serviceType: r.serviceType,
-        area: r.area,
-        isFeatured: r.isFeatured,
-        createdAt: r.createdAt ? new Date(r.createdAt).toISOString() : new Date().toISOString(),
-      })),
-      total: total || 0,
-      avgRating: aggregate[0]?.avgRating ? Number(aggregate[0].avgRating.toFixed(1)) : 5.0,
-    };
-  } catch (err) {
-    console.error("Failed to load reviews from database:", err);
-    return {
-      reviews: [],
-      total: 0,
-      avgRating: 5.0,
-    };
-  }
-}
-
 export default async function ReviewsPage({
   params,
 }: {
@@ -90,8 +34,13 @@ export default async function ReviewsPage({
   const { locale } = await params;
   const siteUrl = siteConfig.url.replace(/\/$/, "");
 
-  const { reviews: initialReviews, total: initialTotal, avgRating: initialAvgRating } =
-    await getCachedApprovedReviews();
+  const [
+    { reviews: initialReviews, total: initialTotal, avgRating: initialAvgRating },
+    t,
+  ] = await Promise.all([
+    getCachedApprovedReviews({ limit: 12 }),
+    getTranslations({ locale, namespace: "ReviewsPage" }),
+  ]);
 
   const reviewsSchema = getReviewsPageSchema(locale, {
     avgRating: initialAvgRating,
@@ -99,8 +48,8 @@ export default async function ReviewsPage({
     reviews: initialReviews,
   });
   const breadcrumbSchema = getBreadcrumbSchema([
-    { name: "Home", url: `${siteUrl}/${locale}` },
-    { name: "Customer Reviews", url: `${siteUrl}/${locale}/reviews` },
+    { name: t("breadcrumbs.home"), url: `${siteUrl}/${locale}` },
+    { name: t("breadcrumbs.reviews"), url: `${siteUrl}/${locale}/reviews` },
   ]);
 
   return (
@@ -110,11 +59,11 @@ export default async function ReviewsPage({
       {/* Hero Section without eyebrows */}
       <PageHero
         breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Customer Reviews" },
+          { label: t("breadcrumbs.home"), href: "/" },
+          { label: t("breadcrumbs.reviews") },
         ]}
-        title="Customer Reviews & Ratings"
-        subtitle="Genuine, verified reviews from smartphone users who had their devices repaired by QuickFix Pune."
+        title={t("hero.title")}
+        subtitle={t("hero.subtitle")}
         align="center"
       />
 
@@ -123,7 +72,7 @@ export default async function ReviewsPage({
         <Suspense
           fallback={
             <div className="py-12 text-center text-xs text-text-muted">
-              Loading customer reviews...
+              {t("loading")}
             </div>
           }
         >

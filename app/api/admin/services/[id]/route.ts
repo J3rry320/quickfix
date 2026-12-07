@@ -4,6 +4,7 @@ import { RepairService } from "@/models/RepairService";
 import { withAdminAuth } from "@/lib/api/auth";
 import { apiSuccess, apiError } from "@/lib/api/response";
 import { updateServiceSchema, slugify } from "@/lib/api/validators";
+import { revalidateServiceTags } from "@/lib/cache/revalidate";
 
 export const GET = withAdminAuth<{ id: string }>(
   async (_request: NextRequest, { params }) => {
@@ -54,6 +55,8 @@ export const PATCH = withAdminAuth<{ id: string }>(
       return apiError("Service not found", 404, "NOT_FOUND");
     }
 
+    revalidateServiceTags(updatedService.slug);
+
     return apiSuccess({ service: updatedService });
   }
 );
@@ -74,6 +77,7 @@ export const DELETE = withAdminAuth<{ id: string }>(
       if (!deleted) {
         return apiError("Service not found", 404, "NOT_FOUND");
       }
+      revalidateServiceTags(deleted.slug);
       return apiSuccess({ message: "Service permanently deleted", id });
     }
 
@@ -88,6 +92,7 @@ export const DELETE = withAdminAuth<{ id: string }>(
       return apiError("Service not found", 404, "NOT_FOUND");
     }
 
+    revalidateServiceTags(service.slug);
     return apiSuccess({ message: "Service deactivated (soft deleted)", service });
   }
 );

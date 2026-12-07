@@ -122,9 +122,9 @@ export default function AspectBox({
           {(title || label) && (
             <div className="absolute inset-0 bg-gradient-to-t from-tech-slate/85 via-tech-slate/20 to-transparent flex flex-col justify-end p-4 sm:p-5 pointer-events-none">
               {title && (
-                <h4 className="font-heading text-sm sm:text-base font-bold text-clean-white drop-shadow-sm">
+                <p className="font-heading text-sm sm:text-base font-bold text-clean-white drop-shadow-sm">
                   {title}
-                </h4>
+                </p>
               )}
               {label && (
                 <p className="text-[11px] sm:text-xs text-text-on-dark-muted font-medium line-clamp-2 mt-0.5 drop-shadow-xs">
@@ -208,13 +208,13 @@ export default function AspectBox({
             )}
 
             {title && (
-              <h4
+              <p
                 className={`font-heading text-sm sm:text-base font-extrabold tracking-tight max-w-xs leading-tight ${
                   variant === "glass" ? "text-clean-white" : "text-tech-slate"
                 }`}
               >
                 {title}
-              </h4>
+              </p>
             )}
 
             {label && (

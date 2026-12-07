@@ -1,8 +1,6 @@
 import React from "react";
 
 export interface SectionHeaderProps {
-  /** Optional legacy badge prop (unused for clean typography) */
-  badge?: React.ReactNode;
   /** The primary heading text or elements */
   title: React.ReactNode;
   /** Optional descriptive subtitle or summary text */

@@ -5,6 +5,7 @@ import { Brand } from "@/models/Brand";
 import { withAdminAuth } from "@/lib/api/auth";
 import { apiSuccess, apiError } from "@/lib/api/response";
 import { updateModelSchema, slugify } from "@/lib/api/validators";
+import { revalidateModelTags } from "@/lib/cache/revalidate";
 
 export const GET = withAdminAuth<{ id: string }>(
   async (_request: NextRequest, { params }) => {
@@ -72,6 +73,12 @@ export const PATCH = withAdminAuth<{ id: string }>(
       return apiError("Device model not found", 404, "NOT_FOUND");
     }
 
+    const brandSlug =
+      updatedModel.brand && typeof updatedModel.brand === "object" && "slug" in updatedModel.brand
+        ? (updatedModel.brand as { slug?: string }).slug
+        : undefined;
+    revalidateModelTags(updatedModel.slug, brandSlug);
+
     return apiSuccess({ model: updatedModel });
   }
 );
@@ -92,6 +99,7 @@ export const DELETE = withAdminAuth<{ id: string }>(
       if (!deleted) {
         return apiError("Device model not found", 404, "NOT_FOUND");
       }
+      revalidateModelTags(deleted.slug);
       return apiSuccess({ message: "Device model permanently deleted", id });
     }
 
@@ -106,6 +114,7 @@ export const DELETE = withAdminAuth<{ id: string }>(
       return apiError("Device model not found", 404, "NOT_FOUND");
     }
 
+    revalidateModelTags(model.slug);
     return apiSuccess({ message: "Device model deactivated (soft deleted)", model });
   }
 );

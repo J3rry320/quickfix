@@ -4,6 +4,7 @@ import { Review } from "@/models/Review";
 import { withAdminAuth } from "@/lib/api/auth";
 import { apiSuccess, apiError } from "@/lib/api/response";
 import { updateReviewStatusSchema } from "@/lib/api/validators";
+import { revalidateReviewTags } from "@/lib/cache/revalidate";
 
 export const GET = withAdminAuth<{ id: string }>(
   async (_request: NextRequest, { params }) => {
@@ -72,6 +73,8 @@ export const PATCH = withAdminAuth<{ id: string }>(
       return apiError("Review not found", 404, "NOT_FOUND");
     }
 
+    revalidateReviewTags();
+
     return apiSuccess({ review: updated });
   }
 );
@@ -92,6 +95,7 @@ export const DELETE = withAdminAuth<{ id: string }>(
       if (!deleted) {
         return apiError("Review not found", 404, "NOT_FOUND");
       }
+      revalidateReviewTags();
       return apiSuccess({ message: "Review permanently deleted", id });
     }
 
@@ -106,6 +110,7 @@ export const DELETE = withAdminAuth<{ id: string }>(
       return apiError("Review not found", 404, "NOT_FOUND");
     }
 
+    revalidateReviewTags();
     return apiSuccess({ message: "Review marked as rejected", review: rejected });
   }
 );

@@ -1,10 +1,17 @@
+import type { Metadata } from "next";
+import { cacheLife } from "next/cache";
+import { getTranslations } from "next-intl/server";
+import { CheckCircle2, Shield } from "lucide-react";
+import { routing } from "@/i18n/routing";
 import JsonLd from "@/components/seo/JsonLd";
 import { Container, CTABlock, PageHero, Section } from "@/components/ui";
 import contactConfig from "@/config/contact";
 import { getBreadcrumbSchema, getWebPageSchema } from "@/config/jsonld";
 import { getSeoMetadata, siteConfig } from "@/config/seo";
-import { CheckCircle2, Shield } from "lucide-react";
-import type { Metadata } from "next";
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
 
 export async function generateMetadata({
   params,
@@ -19,8 +26,6 @@ export async function generateMetadata({
   });
 }
 
-import { cacheLife } from "next/cache";
-
 export default async function PrivacyPage({
   params,
 }: {
@@ -30,16 +35,17 @@ export default async function PrivacyPage({
   cacheLife("max");
 
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "PrivacyPage" });
 
   const siteUrl = siteConfig.url.replace(/\/$/, "");
   const breadcrumbSchema = getBreadcrumbSchema([
-    { name: "Home", url: `${siteUrl}/${locale}` },
-    { name: "Privacy Policy", url: `${siteUrl}/${locale}/privacy` },
+    { name: t("breadcrumbs.home"), url: `${siteUrl}/${locale}` },
+    { name: t("breadcrumbs.privacy"), url: `${siteUrl}/${locale}/privacy` },
   ]);
 
   const privacySchema = getWebPageSchema({
-    title: "Privacy Policy | Quick Fix",
-    description: "Quick Fix privacy policy. Understand how we handle device data, customer information, and service communications transparently and securely.",
+    title: t("schemaTitle"),
+    description: t("schemaDescription"),
     path: "/privacy",
     locale,
   });
@@ -53,11 +59,11 @@ export default async function PrivacyPage({
 
       <PageHero
         breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Privacy Policy" },
+          { label: t("breadcrumbs.home"), href: "/" },
+          { label: t("breadcrumbs.privacy") },
         ]}
-        title="Privacy Policy"
-        subtitle="Last updated: September 2026 • Effective across all QuickFix Pune operations"
+        title={t("hero.title")}
+        subtitle={t("hero.subtitle")}
         align="center"
       />
 
@@ -70,121 +76,70 @@ export default async function PrivacyPage({
                 <Shield className="h-5 w-5" />
               </div>
               <h2 className="font-heading text-lg sm:text-xl font-bold text-success-text">
-                Our Zero-Privacy-Invasion Commitment
+                {t("highlights.title")}
               </h2>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm font-medium text-success-text">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-success shrink-0" />
-                <span>Never ask for your device passcode</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-success shrink-0" />
-                <span>Zero phone data resets or wiping required</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-success shrink-0" />
-                <span>Repaired on-site in your presence</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-success shrink-0" />
-                <span>No photos, chats, or apps accessed</span>
-              </div>
+              {(["p1", "p2", "p3", "p4"] as const).map((key) => (
+                <div key={key} className="flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-success shrink-0" />
+                  <span>{t(`highlights.${key}`)}</span>
+                </div>
+              ))}
             </div>
           </div>
 
           {/* Policy Content Sections */}
           <div className="space-y-8 text-xs sm:text-sm md:text-base text-text-secondary font-body leading-relaxed">
             <div>
-              <h3 className="font-heading text-lg font-bold text-tech-slate mb-2">
-                1. Information We Collect
-              </h3>
-              <p>
-                When you schedule a doorstep repair through QuickFixMobile.in,
-                we collect only the necessary details required to dispatch a
-                certified technician to your home or workplace in Pune:
-              </p>
+              <h2 className="font-heading text-lg font-bold text-tech-slate mb-2">
+                {t("sections.s1Title")}
+              </h2>
+              <p>{t("sections.s1Intro")}</p>
               <ul className="mt-2 list-disc list-inside space-y-1 text-text-muted pl-2">
-                <li>Your full name and 10-digit Indian contact number.</li>
-                <li>
-                  Your Pune doorstep address, locality, and optional landmark.
-                </li>
-                <li>
-                  Your smartphone brand, model, and described hardware/software
-                  issue.
-                </li>
-                <li>
-                  Optional email address for digital warranty cards and tax
-                  invoices.
-                </li>
+                <li>{t("sections.s1b1")}</li>
+                <li>{t("sections.s1b2")}</li>
+                <li>{t("sections.s1b3")}</li>
+                <li>{t("sections.s1b4")}</li>
               </ul>
             </div>
 
             <div>
-              <h3 className="font-heading text-lg font-bold text-tech-slate mb-2">
-                2. On-Device Customer Data Privacy
-              </h3>
+              <h2 className="font-heading text-lg font-bold text-tech-slate mb-2">
+                {t("sections.s2Title")}
+              </h2>
               <p>
-                Unlike traditional brand service centers that mandate a complete
-                device factory reset, QuickFix operates on a strict{" "}
-                <strong>Zero Data Access Protocol</strong>. Because our service
-                requires zero access to your operating system or storage:
+                {t("sections.s2IntroPrefix")}
+                <strong>{t("sections.s2IntroStrong")}</strong>
+                {t("sections.s2IntroSuffix")}
               </p>
               <ul className="mt-2 list-disc list-inside space-y-1 text-text-muted pl-2">
-                <li>
-                  You never share your device PIN, passcode, pattern, or
-                  biometric credentials.
-                </li>
-                <li>
-                  Your device is transported in a tamper-evident shock-proof
-                  pouch and serviced in our ESD-safe central Pune lab.
-                </li>
-                <li>
-                  Our technicians test display touches, cameras, and sensors
-                  only after returning the device to your doorstep, while you
-                  unlock the phone yourself.
-                </li>
-                <li>
-                  We do not connect USB data dump tools, backup suites, or
-                  external hardware that inspects internal storage.
-                </li>
+                <li>{t("sections.s2b1")}</li>
+                <li>{t("sections.s2b2")}</li>
+                <li>{t("sections.s2b3")}</li>
+                <li>{t("sections.s2b4")}</li>
               </ul>
             </div>
 
             <div>
-              <h3 className="font-heading text-lg font-bold text-tech-slate mb-2">
-                3. How We Use Booking Details
-              </h3>
-              <p>
-                Your booking records are used exclusively to fulfill doorstep
-                dispatch logistics, provide automated SMS or WhatsApp status
-                updates, and validate your 90-day warranty claims. We never
-                sell, rent, or trade your contact details with third-party
-                advertisers.
-              </p>
+              <h2 className="font-heading text-lg font-bold text-tech-slate mb-2">
+                {t("sections.s3Title")}
+              </h2>
+              <p>{t("sections.s3Body")}</p>
             </div>
 
             <div>
-              <h3 className="font-heading text-lg font-bold text-tech-slate mb-2">
-                4. Payment Information Security
-              </h3>
-              <p>
-                QuickFix does not store or process debit/credit card numbers on
-                our servers. All digital payments are conducted on-site
-                post-repair via verified UPI QR codes (Google Pay, PhonePe,
-                Paytm), official merchant POS card terminals, or cash.
-              </p>
+              <h2 className="font-heading text-lg font-bold text-tech-slate mb-2">
+                {t("sections.s4Title")}
+              </h2>
+              <p>{t("sections.s4Body")}</p>
             </div>
 
             <div>
-              <h3 className="font-heading text-lg font-bold text-tech-slate mb-2">
-                5. Contact Us Regarding Your Data
-              </h3>
-              <p>
-                For questions regarding data retention, warranty records, or to
-                request deletion of your contact profile, please contact our
-                Pune dispatch hub:
-              </p>
+              <h2 className="font-heading text-lg font-bold text-tech-slate mb-2">
+                {t("sections.s5Title")}
+              </h2>
+              <p>{t("sections.s5Intro")}</p>
               <div className="mt-3 rounded-xl bg-mist-gray p-4 text-xs sm:text-sm text-text-secondary">
                 <p className="font-bold text-tech-slate">
                   {contactConfig.legalName}

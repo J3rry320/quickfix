@@ -28,6 +28,7 @@ interface ModelsScrollSectionProps {
   allBrandsLabel?: string;
   showBrandFilter?: boolean;
   showSearch?: boolean;
+  initialSearchQuery?: string;
   searchPlaceholder?: string;
   brandSlugOverride?: string;
   brandNameOverride?: string;
@@ -47,6 +48,7 @@ export default function ModelsScrollSection({
   allBrandsLabel,
   showBrandFilter = false,
   showSearch = false,
+  initialSearchQuery = "",
   searchPlaceholder = "Search smartphone model...",
   brandSlugOverride,
   brandNameOverride,
@@ -57,7 +59,7 @@ export default function ModelsScrollSection({
   sectionVariant = "white",
   className = "",
 }: ModelsScrollSectionProps) {
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState(initialSearchQuery);
   const [selectedBrandSlug, setSelectedBrandSlug] = useState<string>("all");
 
   // Only display brands in the filter tabs that actually have models present in the provided models list

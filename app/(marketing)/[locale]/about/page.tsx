@@ -12,6 +12,7 @@ import {
 import contactConfig from "@/config/contact";
 import { getAboutPageSchema, getBreadcrumbSchema } from "@/config/jsonld";
 import { getSeoMetadata, siteConfig } from "@/config/seo";
+import { routing } from "@/i18n/routing";
 import {
   Award,
   Clock,
@@ -25,6 +26,10 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { cacheLife } from "next/cache";
 import Image from "next/image";
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
 
 export async function generateMetadata({
   params,

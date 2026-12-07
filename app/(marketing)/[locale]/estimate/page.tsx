@@ -239,6 +239,7 @@ export default async function EstimatePage({
                   />
                   <Link
                     href={`/book-repair?service=${encodeURIComponent(srv.slug)}`}
+                    rel="nofollow"
                     className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-flash-orange/10 border border-flash-orange/25 px-3 py-1.5 text-xs font-extrabold text-flash-orange hover:bg-flash-orange hover:text-clean-white transition-all whitespace-nowrap"
                   >
                     <span>{t("rateCard.bookBtn")}</span>
@@ -312,6 +313,7 @@ export default async function EstimatePage({
                         />
                         <Link
                           href={`/book-repair?service=${encodeURIComponent(srv.slug)}`}
+                          rel="nofollow"
                           className="inline-flex items-center gap-1 rounded-xl bg-flash-orange/10 border border-flash-orange/25 px-3 py-1.5 text-xs font-extrabold text-flash-orange hover:bg-flash-orange hover:text-clean-white transition-all whitespace-nowrap"
                         >
                           <span>{t("rateCard.bookBtn")}</span>

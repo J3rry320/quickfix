@@ -93,10 +93,19 @@ export default async function BrandDetailPage({
     { name: brand.name, url: `${siteUrl}/${locale}/brands/${brand.slug}` },
   ]);
 
+  const servicePrices = services
+    .map((s) => s.startingPrice)
+    .filter((p): p is number => typeof p === "number" && !Number.isNaN(p));
+  const minServicePrice = servicePrices.length > 0 ? Math.min(...servicePrices) : 499;
+  const maxServicePrice = servicePrices.length > 0 ? Math.max(...servicePrices) : 6999;
+
   const brandServiceSchema = getBrandServiceSchema({
     brandName: brand.name,
     slug: brand.slug,
     logoUrl: brand.logoUrl,
+    lowPrice: minServicePrice,
+    highPrice: maxServicePrice,
+    offerCount: services.length || 6,
     locale,
   });
 

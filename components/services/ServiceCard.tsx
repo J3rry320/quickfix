@@ -42,6 +42,7 @@ export default function ServiceCard({
   return (
     <Link
       href={targetHref}
+      rel={targetHref.includes("?") ? "nofollow" : undefined}
       className={`p-4 sm:p-5 rounded-2xl bg-clean-white border border-border-default/90 hover:border-flash-orange/50 hover:shadow-md transition-all flex flex-col justify-between group ${className}`}
     >
       <div>

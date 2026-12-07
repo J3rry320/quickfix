@@ -2,14 +2,36 @@ import type { Metadata } from "next";
 
 export const siteConfig = {
   name: "Quick Fix",
+  brandTitle: "QuickFixMobile.in",
   legalName: "Quick Fix Mobile Solutions",
   domain: "quickfixmobile.in",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://quickfixmobile.in",
   defaultOgImage: "/logo.png",
-  defaultOgBanner: "/en/opengraph-image",
   supportedLocales: ["en", "hi", "mr"] as const,
   defaultLocale: "en",
 };
+
+export type SupportedLocale = (typeof siteConfig.supportedLocales)[number];
+
+export function normalizeLocale(locale?: string): SupportedLocale {
+  return (locale && ["en", "hi", "mr"].includes(locale) ? locale : "en") as SupportedLocale;
+}
+
+export function getSiteUrl(): string {
+  return siteConfig.url.replace(/\/$/, "");
+}
+
+export function resolveAbsoluteUrl(pathOrUrl: string | undefined, fallbackPath: string): string {
+  const siteUrl = getSiteUrl();
+  if (pathOrUrl && pathOrUrl.trim() && pathOrUrl.trim() !== siteConfig.defaultOgImage) {
+    const trimmed = pathOrUrl.trim();
+    if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+      return trimmed;
+    }
+    return `${siteUrl}${trimmed.startsWith("/") ? "" : "/"}${trimmed}`;
+  }
+  return `${siteUrl}${fallbackPath.startsWith("/") ? "" : "/"}${fallbackPath}`;
+}
 
 export type SeoPageKey =
   | "landing"
@@ -52,9 +74,9 @@ export const seoDictionaries: Record<
       ],
     },
     hi: {
-      title: "QuickFixMobile.in | पुणे में 30 मिनट में डोरस्टेप मोबाइल रिपेयर",
+      title: "QuickFixMobile.in | पुणे में डोरस्टेप मोबाइल पिकअप व सर्टिफाइड लैब रिपेयर",
       description:
-        "पुणे में स्क्रीन, बैटरी व मोबाइल रिपेयर के लिए विश्वसनीय डोरस्टेप सेवा। 90 दिनों की वारंटी, 100% असली पार्ट्स, शून्य विजिट शुल्क और नो फिक्स नो फीस गारंटी।",
+        "पुणे में स्क्रीन, बैटरी व मोबाइल रिपेयर के लिए डोरस्टेप पिकअप और सदाशिव पेठ सर्टिफाइड लैब सेवा। 90 दिनों की वारंटी, 100% असली पार्ट्स, 2 किमी दायरे में मुफ्त पिकअप व शॉप पर मुफ्त जांच।",
       keywords: [
         "मोबाइल रिपेयर पुणे",
         "डोरस्टेप मोबाइल रिपेयर",
@@ -65,9 +87,9 @@ export const seoDictionaries: Record<
       ],
     },
     mr: {
-      title: "QuickFixMobile.in | पुण्यात ३० मिनिटांत डोअरस्टेप मोबाईल रिपेअर",
+      title: "QuickFixMobile.in | पुण्यात डोअरस्टेप मोबाईल पिकअप व सर्टिफाइड लॅब रिपेअर",
       description:
-        "पुण्यात स्क्रीन, बॅटरी व फोन दुरुस्तीसाठी जलद आणि विश्वासार्ह डोअरस्टेप सेवा. ९० दिवसांची वॉरंटी, ओरिजिनल स्पेअर पार्ट्स, मोफत व्हिजिट आणि नो फिक्स नो फी हमी.",
+        "पुण्यात स्क्रीन, बॅटरी व फोन दुरुस्तीसाठी डोअरस्टेप पिकअप आणि सदाशिव पेठ सर्टिफाइड लॅब सेवा. ९० दिवसांची वॉरंटी, अस्सल स्पेअर पार्ट्स, २ किमी परिसरात मोफत पिकअप व शॉपमध्ये मोफत तपासणी.",
       keywords: [
         "मोबाईल रिपेअर पुणे",
         "डोअरस्टेप मोबाईल दुरुस्ती",
@@ -253,7 +275,7 @@ export const seoDictionaries: Record<
       title:
         "QuickFixMobile.in से संपर्क करें | फोन रिपेयर हेल्पलाइन एवं सदाशिव पेठ केंद्र",
       description:
-        "QuickFixMobile.in पुणे से संपर्क करें। फोन हेल्पलाइन (+91 83086 86454), व्हाट्सएप सहायता या हमारे सदाशिव पेठ केंद्र पर आएं। पूरे पुणे में 30 मिनट में डोरस्टेप सेवा।",
+        "QuickFixMobile.in पुणे से संपर्क करें। फोन हेल्पलाइन (+91 83086 86454), व्हाट्सएप सहायता या हमारे सदाशिव पेठ केंद्र पर मुफ्त जांच के लिए आएं। 2 किमी दायरे में मुफ्त डोरस्टेप पिकअप।",
       keywords: [
         "क्विकफिक्स पुणे संपर्क",
         "मोबाइल रिपेयर हेल्पलाइन",
@@ -264,7 +286,7 @@ export const seoDictionaries: Record<
       title:
         "QuickFixMobile.in शी संपर्क साधा | फोन दुरुस्ती हेल्पलाइन व सदाशिव पेठ केंद्र",
       description:
-        "QuickFixMobile.in पुणे यांच्याशी संपर्क साधा. हेल्पलाइन (+91 83086 86454), व्हॉट्सॲप सपोर्ट किंवा आमच्या सदाशिव पेठेतील मुख्य केंद्राला भेट द्या. पुण्यात ३० मिनिटांत डोअरस्टेप सेवा.",
+        "QuickFixMobile.in पुणे यांच्याशी संपर्क साधा. हेल्पलाइन (+91 83086 86454), व्हॉट्सॲप सपोर्ट किंवा आमच्या सदाशिव पेठेतील केंद्राला मोफत तपासणीसाठी भेट द्या. २ किमी परिसरात मोफत डोअरस्टेप पिकअप.",
       keywords: [
         "क्विकफिक्स संपर्क पुणे",
         "मोबाईल रिपेअर हेल्पलाइन",
@@ -419,6 +441,115 @@ export const seoDictionaries: Record<
   },
 };
 
+export function getDefaultOgBanner(locale?: string): string {
+  return `/${normalizeLocale(locale)}/opengraph-image`;
+}
+
+const OG_LOCALE_MAP: Record<SupportedLocale, string> = {
+  en: "en_IN",
+  hi: "hi_IN",
+  mr: "mr_IN",
+};
+
+interface BuildMetadataOptions {
+  title: string;
+  description: string;
+  keywords?: string[];
+  locale: string;
+  path?: string;
+  image?: string;
+  includeLanguageAlternates?: boolean;
+  overrides?: Partial<Metadata>;
+}
+
+function buildBaseMetadata({
+  title,
+  description,
+  keywords = [],
+  locale,
+  path = "",
+  image,
+  includeLanguageAlternates = true,
+  overrides = {},
+}: BuildMetadataOptions): Metadata {
+  const safeLocale = normalizeLocale(locale);
+  const siteUrl = getSiteUrl();
+  const rawPath = path ? (path.startsWith("/") ? path : `/${path}`) : "";
+  const cleanPath = rawPath === "/" ? "" : rawPath;
+  const currentUrl = `${siteUrl}/${safeLocale}${cleanPath}`;
+  const defaultBannerPath = getDefaultOgBanner(safeLocale);
+
+  const imageUrl = resolveAbsoluteUrl(image, defaultBannerPath);
+  const isGeneratedBanner =
+    imageUrl.includes("/opengraph-image") || imageUrl.endsWith(defaultBannerPath);
+
+  const {
+    openGraph: ogOverrides,
+    twitter: twitterOverrides,
+    robots: robotsOverrides,
+    alternates: alternatesOverrides,
+    ...restOverrides
+  } = overrides;
+
+  const languages = includeLanguageAlternates
+    ? {
+        en: `${siteUrl}/en${cleanPath}`,
+        hi: `${siteUrl}/hi${cleanPath}`,
+        mr: `${siteUrl}/mr${cleanPath}`,
+        "x-default": `${siteUrl}/en${cleanPath}`,
+      }
+    : undefined;
+
+  return {
+    title,
+    description,
+    keywords,
+    metadataBase: new URL(siteUrl),
+    alternates: {
+      canonical: currentUrl,
+      ...(languages ? { languages } : {}),
+      ...alternatesOverrides,
+    },
+    openGraph: {
+      title,
+      description,
+      url: currentUrl,
+      siteName: siteConfig.name,
+      images: [
+        {
+          url: imageUrl,
+          ...(isGeneratedBanner ? { width: 1200, height: 630, type: "image/png" } : {}),
+          alt: `${title} | ${siteConfig.name}`,
+        },
+      ],
+      locale: OG_LOCALE_MAP[safeLocale],
+      type: "website",
+      ...ogOverrides,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [imageUrl],
+      ...twitterOverrides,
+    },
+    robots:
+      robotsOverrides ??
+      ({
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-video-preview": -1,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+        },
+      } satisfies Metadata["robots"]),
+    ...restOverrides,
+  };
+}
+
 export interface SeoOptions {
   page: SeoPageKey;
   locale: string;
@@ -432,75 +563,17 @@ export function getSeoMetadata({
   path = "",
   overrides = {},
 }: SeoOptions): Metadata {
-  const safeLocale = (["en", "hi", "mr"].includes(locale) ? locale : "en") as
-    | "en"
-    | "hi"
-    | "mr";
+  const safeLocale = normalizeLocale(locale);
   const entry = seoDictionaries[page][safeLocale];
-  const siteUrl = siteConfig.url.replace(/\/$/, "");
 
-  const cleanPath = path ? (path.startsWith("/") ? path : `/${path}`) : "";
-  const currentUrl = `${siteUrl}/${safeLocale}${cleanPath === "/" ? "" : cleanPath}`;
-
-  const ogLocaleMap = {
-    en: "en_IN",
-    hi: "hi_IN",
-    mr: "mr_IN",
-  };
-
-  const metadata: Metadata = {
+  return buildBaseMetadata({
     title: entry.title,
     description: entry.description,
     keywords: entry.keywords,
-    metadataBase: new URL(siteUrl),
-    manifest: "/manifest.json",
-    alternates: {
-      canonical: currentUrl,
-      languages: {
-        en: `${siteUrl}/en${cleanPath === "/" ? "" : cleanPath}`,
-        hi: `${siteUrl}/hi${cleanPath === "/" ? "" : cleanPath}`,
-        mr: `${siteUrl}/mr${cleanPath === "/" ? "" : cleanPath}`,
-        "x-default": `${siteUrl}/en${cleanPath === "/" ? "" : cleanPath}`,
-      },
-    },
-    openGraph: {
-      title: entry.title,
-      description: entry.description,
-      url: currentUrl,
-      siteName: siteConfig.name,
-      images: [
-        {
-          url: `${siteUrl}${siteConfig.defaultOgBanner}`,
-          width: 1200,
-          height: 630,
-          alt: `${siteConfig.name} - Pune Doorstep Mobile Repair`,
-          type: "image/png",
-        },
-      ],
-      locale: ogLocaleMap[safeLocale],
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: entry.title,
-      description: entry.description,
-      images: [`${siteUrl}${siteConfig.defaultOgBanner}`],
-    },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-video-preview": -1,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-      },
-    },
-    ...overrides,
-  };
-
-  return metadata;
+    locale: safeLocale,
+    path,
+    overrides,
+  });
 }
 
 export interface CustomSeoOptions {
@@ -510,6 +583,7 @@ export interface CustomSeoOptions {
   locale: string;
   path: string;
   image?: string;
+  includeLanguageAlternates?: boolean;
   overrides?: Partial<Metadata>;
 }
 
@@ -520,81 +594,19 @@ export function getCustomSeoMetadata({
   locale,
   path,
   image,
+  includeLanguageAlternates = true,
   overrides = {},
 }: CustomSeoOptions): Metadata {
-  const safeLocale = (["en", "hi", "mr"].includes(locale) ? locale : "en") as
-    | "en"
-    | "hi"
-    | "mr";
-  const siteUrl = siteConfig.url.replace(/\/$/, "");
-  const cleanPath = path ? (path.startsWith("/") ? path : `/${path}`) : "";
-  const currentUrl = `${siteUrl}/${safeLocale}${cleanPath}`;
-
-  const ogLocaleMap = {
-    en: "en_IN",
-    hi: "hi_IN",
-    mr: "mr_IN",
-  };
-
-  const imageUrl =
-    image && image.trim() && image !== siteConfig.defaultOgImage
-      ? image.startsWith("http://") || image.startsWith("https://")
-        ? image
-        : `${siteUrl}${image.startsWith("/") ? "" : "/"}${image}`
-      : `${siteUrl}${siteConfig.defaultOgBanner}`;
-
-  return {
+  return buildBaseMetadata({
     title,
     description,
     keywords,
-    metadataBase: new URL(siteUrl),
-    manifest: "/manifest.json",
-    alternates: {
-      canonical: currentUrl,
-      languages: {
-        en: `${siteUrl}/en${cleanPath}`,
-        hi: `${siteUrl}/hi${cleanPath}`,
-        mr: `${siteUrl}/mr${cleanPath}`,
-        "x-default": `${siteUrl}/en${cleanPath}`,
-      },
-    },
-    openGraph: {
-      title,
-      description,
-      url: currentUrl,
-      siteName: siteConfig.name,
-      images: [
-        {
-          url: imageUrl,
-          width: 1200,
-          height: 630,
-          alt: `${title} | ${siteConfig.name}`,
-        },
-      ],
-      locale: ogLocaleMap[safeLocale],
-      type: "website",
-      ...overrides.openGraph,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [imageUrl],
-      ...overrides.twitter,
-    },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-video-preview": -1,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-      },
-    },
-    ...overrides,
-  };
+    locale,
+    path,
+    image,
+    includeLanguageAlternates,
+    overrides,
+  });
 }
 
 export function getServiceSeoMetadata({
@@ -612,12 +624,12 @@ export function getServiceSeoMetadata({
   slug: string;
   image?: string;
 }): Metadata {
-  const safeLocale = ["en", "hi", "mr"].includes(locale) ? locale : "en";
+  const safeLocale = normalizeLocale(locale);
 
   const titles = {
-    en: `${serviceName} in Pune | Doorstep in ${turnaroundMinutes} Mins | Quick Fix`,
-    hi: `${serviceName} पुणे | ${turnaroundMinutes} मिनट में डोरस्टेप रिपेयर | Quick Fix`,
-    mr: `${serviceName} पुणे | ${turnaroundMinutes} मिनिटांत डोअरस्टेप दुरुस्ती | Quick Fix`,
+    en: `${serviceName} in Pune | Doorstep in ${turnaroundMinutes} Mins | ${siteConfig.brandTitle}`,
+    hi: `${serviceName} पुणे | ${turnaroundMinutes} मिनट में डोरस्टेप रिपेयर | ${siteConfig.brandTitle}`,
+    mr: `${serviceName} पुणे | ${turnaroundMinutes} मिनिटांत डोअरस्टेप दुरुस्ती | ${siteConfig.brandTitle}`,
   };
 
   const descriptions = {
@@ -627,8 +639,8 @@ export function getServiceSeoMetadata({
   };
 
   return getCustomSeoMetadata({
-    title: titles[safeLocale as "en" | "hi" | "mr"],
-    description: descriptions[safeLocale as "en" | "hi" | "mr"],
+    title: titles[safeLocale],
+    description: descriptions[safeLocale],
     keywords: [
       `${serviceName.toLowerCase()} pune`,
       `doorstep ${serviceName.toLowerCase()}`,
@@ -652,12 +664,12 @@ export function getBrandSeoMetadata({
   slug: string;
   image?: string;
 }): Metadata {
-  const safeLocale = ["en", "hi", "mr"].includes(locale) ? locale : "en";
+  const safeLocale = normalizeLocale(locale);
 
   const titles = {
-    en: `${brandName} Phone Repair Pune | Doorstep Service & OEM Parts | Quick Fix`,
-    hi: `${brandName} फोन रिपेयर पुणे | डोरस्टेप सर्विस व असली पार्ट्स | Quick Fix`,
-    mr: `${brandName} मोबाईल दुरुस्ती पुणे | डोअरस्टेप सेवा व अस्सल पार्ट्स | Quick Fix`,
+    en: `${brandName} Phone Repair Pune | Doorstep Service & OEM Parts | ${siteConfig.brandTitle}`,
+    hi: `${brandName} फोन रिपेयर पुणे | डोरस्टेप सर्विस व असली पार्ट्स | ${siteConfig.brandTitle}`,
+    mr: `${brandName} मोबाईल दुरुस्ती पुणे | डोअरस्टेप सेवा व अस्सल पार्ट्स | ${siteConfig.brandTitle}`,
   };
 
   const descriptions = {
@@ -667,8 +679,8 @@ export function getBrandSeoMetadata({
   };
 
   return getCustomSeoMetadata({
-    title: titles[safeLocale as "en" | "hi" | "mr"],
-    description: descriptions[safeLocale as "en" | "hi" | "mr"],
+    title: titles[safeLocale],
+    description: descriptions[safeLocale],
     keywords: [
       `${brandName.toLowerCase()} repair pune`,
       `${brandName.toLowerCase()} screen replacement`,
@@ -695,13 +707,13 @@ export function getLocationSeoMetadata({
   slug: string;
   image?: string;
 }): Metadata {
-  const safeLocale = ["en", "hi", "mr"].includes(locale) ? locale : "en";
+  const safeLocale = normalizeLocale(locale);
   const zoneInfo = zoneName ? ` (${zoneName} Zone)` : "";
 
   const titles = {
-    en: `Doorstep Mobile Repair in ${localityName}, Pune | ${dispatchTime} Pickup | Quick Fix`,
-    hi: `${localityName}, पुणे में डोरस्टेप मोबाइल पिकअप व रिपेयर | ${dispatchTime} में पिकअप | Quick Fix`,
-    mr: `${localityName}, पुणे येथे डोअरस्टेप मोबाईल दुरुस्ती | ${dispatchTime} पिकअप | Quick Fix`,
+    en: `Doorstep Mobile Repair in ${localityName}, Pune | ${dispatchTime} Pickup | ${siteConfig.brandTitle}`,
+    hi: `${localityName}, पुणे में डोरस्टेप मोबाइल पिकअप व रिपेयर | ${dispatchTime} में पिकअप | ${siteConfig.brandTitle}`,
+    mr: `${localityName}, पुणे येथे डोअरस्टेप मोबाईल दुरुस्ती | ${dispatchTime} पिकअप | ${siteConfig.brandTitle}`,
   };
 
   const descriptions = {
@@ -710,9 +722,14 @@ export function getLocationSeoMetadata({
     mr: `${localityName}, पुणे येथे मोबाईल पिकअप किंवा सदाशिव पेठ लॅबमध्ये मोफत तपासणी निवडा. ${dispatchTime} मध्ये पिकअप आणि ९० दिवसांची वॉरंटी.`,
   };
 
+  const normalizedImage =
+    image && !image.startsWith(`/${safeLocale}/`) && image.startsWith("/locations/")
+      ? `/${safeLocale}${image}`
+      : image;
+
   return getCustomSeoMetadata({
-    title: titles[safeLocale as "en" | "hi" | "mr"],
-    description: descriptions[safeLocale as "en" | "hi" | "mr"],
+    title: titles[safeLocale],
+    description: descriptions[safeLocale],
     keywords: [
       `mobile repair ${localityName.toLowerCase()} pune`,
       `phone screen repair ${localityName.toLowerCase()}`,
@@ -720,7 +737,7 @@ export function getLocationSeoMetadata({
     ],
     locale: safeLocale,
     path: `/locations/${slug}`,
-    image: image || `/locations/${slug}/opengraph-image`,
+    image: normalizedImage || `/${safeLocale}/locations/${slug}/opengraph-image`,
   });
 }
 
@@ -731,6 +748,7 @@ export function getModelSeoMetadata({
   modelSlug,
   locale = "en",
   image,
+  startingPrice = 699,
 }: {
   brandName: string;
   modelName: string;
@@ -738,13 +756,14 @@ export function getModelSeoMetadata({
   modelSlug: string;
   locale?: string;
   image?: string;
+  startingPrice?: number;
 }): Metadata {
-  const safeLocale = ["en", "hi", "mr"].includes(locale) ? locale : "en";
+  const safeLocale = normalizeLocale(locale);
 
   const titles = {
-    en: `${modelName} Repair in Pune | Doorstep Pickup from ₹699 | Quick Fix`,
-    hi: `${modelName} रिपेयर पुणे | डोरस्टेप पिकअप ₹699 से | Quick Fix`,
-    mr: `${modelName} दुरुस्ती पुणे | डोअरस्टेप पिकअप ₹699 पासून | Quick Fix`,
+    en: `${modelName} Repair in Pune | Doorstep Pickup from ₹${startingPrice} | ${siteConfig.brandTitle}`,
+    hi: `${modelName} रिपेयर पुणे | डोरस्टेप पिकअप ₹${startingPrice} से | ${siteConfig.brandTitle}`,
+    mr: `${modelName} दुरुस्ती पुणे | डोअरस्टेप पिकअप ₹${startingPrice} पासून | ${siteConfig.brandTitle}`,
   };
 
   const descriptions = {
@@ -754,8 +773,8 @@ export function getModelSeoMetadata({
   };
 
   return getCustomSeoMetadata({
-    title: titles[safeLocale as "en" | "hi" | "mr"],
-    description: descriptions[safeLocale as "en" | "hi" | "mr"],
+    title: titles[safeLocale],
+    description: descriptions[safeLocale],
     keywords: [
       `${modelName.toLowerCase()} repair pune`,
       `${modelName.toLowerCase()} screen replacement`,
@@ -773,12 +792,12 @@ export function getServicesHubSeoMetadata({
 }: {
   locale?: string;
 }): Metadata {
-  const safeLocale = ["en", "hi", "mr"].includes(locale) ? locale : "en";
+  const safeLocale = normalizeLocale(locale);
 
   const titles = {
-    en: "All Smartphone Repair Services in Pune | Quick Fix",
-    hi: "पुणे में सभी स्मार्टफोन रिपेयर सेवाएं | Quick Fix",
-    mr: "पुण्यातील सर्व स्मार्टफोन दुरुस्ती सेवा | Quick Fix",
+    en: `All Smartphone Repair Services in Pune | ${siteConfig.brandTitle}`,
+    hi: `पुणे में सभी स्मार्टफोन रिपेयर सेवाएं | ${siteConfig.brandTitle}`,
+    mr: `पुण्यातील सर्व स्मार्टफोन दुरुस्ती सेवा | ${siteConfig.brandTitle}`,
   };
 
   const descriptions = {
@@ -788,8 +807,8 @@ export function getServicesHubSeoMetadata({
   };
 
   return getCustomSeoMetadata({
-    title: titles[safeLocale as "en" | "hi" | "mr"],
-    description: descriptions[safeLocale as "en" | "hi" | "mr"],
+    title: titles[safeLocale],
+    description: descriptions[safeLocale],
     keywords: [
       "mobile repair services pune",
       "phone repair pune",
@@ -805,12 +824,12 @@ export function getBrandsHubSeoMetadata({
 }: {
   locale?: string;
 }): Metadata {
-  const safeLocale = ["en", "hi", "mr"].includes(locale) ? locale : "en";
+  const safeLocale = normalizeLocale(locale);
 
   const titles = {
-    en: "All Smartphone Brands We Repair in Pune | Quick Fix",
-    hi: "पुणे में सभी स्मार्टफोन ब्रांड रिपेयर | Quick Fix",
-    mr: "पुण्यात सर्व स्मार्टफोन ब्रँड दुरुस्ती | Quick Fix",
+    en: `All Smartphone Brands We Repair in Pune | ${siteConfig.brandTitle}`,
+    hi: `पुणे में सभी स्मार्टफोन ब्रांड रिपेयर | ${siteConfig.brandTitle}`,
+    mr: `पुण्यात सर्व स्मार्टफोन ब्रँड दुरुस्ती | ${siteConfig.brandTitle}`,
   };
 
   const descriptions = {
@@ -820,8 +839,8 @@ export function getBrandsHubSeoMetadata({
   };
 
   return getCustomSeoMetadata({
-    title: titles[safeLocale as "en" | "hi" | "mr"],
-    description: descriptions[safeLocale as "en" | "hi" | "mr"],
+    title: titles[safeLocale],
+    description: descriptions[safeLocale],
     keywords: [
       "smartphone brands repair pune",
       "iphone repair pune",
@@ -837,12 +856,12 @@ export function getLocationsHubSeoMetadata({
 }: {
   locale?: string;
 }): Metadata {
-  const safeLocale = ["en", "hi", "mr"].includes(locale) ? locale : "en";
+  const safeLocale = normalizeLocale(locale);
 
   const titles = {
-    en: "Pune Mobile Repair Service Areas & Doorstep Coverage | Quick Fix",
-    hi: "पुणे में मोबाइल रिपेयर सेवा क्षेत्र व डोरस्टेप कवरेज | Quick Fix",
-    mr: "पुण्यातील मोबाईल दुरुस्ती सेवा परिसर आणि डोअरस्टेप कव्हरेज | Quick Fix",
+    en: `Pune Mobile Repair Service Areas & Doorstep Coverage | ${siteConfig.brandTitle}`,
+    hi: `पुणे में मोबाइल रिपेयर सेवा क्षेत्र व डोरस्टेप कवरेज | ${siteConfig.brandTitle}`,
+    mr: `पुण्यातील मोबाईल दुरुस्ती सेवा परिसर आणि डोअरस्टेप कव्हरेज | ${siteConfig.brandTitle}`,
   };
 
   const descriptions = {
@@ -852,8 +871,8 @@ export function getLocationsHubSeoMetadata({
   };
 
   return getCustomSeoMetadata({
-    title: titles[safeLocale as "en" | "hi" | "mr"],
-    description: descriptions[safeLocale as "en" | "hi" | "mr"],
+    title: titles[safeLocale],
+    description: descriptions[safeLocale],
     keywords: [
       "mobile repair pune locations",
       "phone repair service areas pune",
@@ -866,5 +885,38 @@ export function getLocationsHubSeoMetadata({
     ],
     locale: safeLocale,
     path: "/locations",
+  });
+}
+
+export function getBlogHubSeoMetadata({
+  locale = "en",
+}: {
+  locale?: string;
+}): Metadata {
+  const safeLocale = normalizeLocale(locale);
+
+  const titles = {
+    en: `Smartphone Repair Guides, Battery & Screen Tips | ${siteConfig.brandTitle}`,
+    hi: `स्मार्टफोन रिपेयर गाइड, बैटरी और स्क्रीन टिप्स | ${siteConfig.brandTitle}`,
+    mr: `स्मार्टफोन रिपेअर मार्गदर्शक, बॅटरी आणि स्क्रीन टिप्स | ${siteConfig.brandTitle}`,
+  };
+
+  const descriptions = {
+    en: "Expert smartphone repair tutorials, lithium battery health guides, OLED screen replacement comparisons, and water damage first aid from Pune's leading doorstep technicians.",
+    hi: "पुणे के प्रमाणित तकनीशियनों द्वारा स्मार्टफोन रिपेयर गाइड, बैटरी हेल्थ टिप्स, OLED स्क्रीन जानकारी और वाटर डैमेज से बचाव के उपाय।",
+    mr: "पुण्यातील प्रमाणित तंत्रज्ञांकडून स्मार्टफोन दुरुस्ती मार्गदर्शक, बॅटरी आरोग्य टिप्स, OLED स्क्रीन माहिती आणि पाण्यापासून बचावाचे उपाय.",
+  };
+
+  return getCustomSeoMetadata({
+    title: titles[safeLocale],
+    description: descriptions[safeLocale],
+    keywords: [
+      "smartphone repair guide pune",
+      "mobile battery health tips",
+      "oled screen replacement guide",
+      "water damaged phone rescue",
+    ],
+    locale: safeLocale,
+    path: "/blogs",
   });
 }

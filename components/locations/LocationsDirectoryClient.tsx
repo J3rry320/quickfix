@@ -269,6 +269,7 @@ export default function LocationsDirectoryClient({
               <div className="pt-3 border-t border-border-default/60 flex items-center justify-between gap-2 text-xs">
                 <Link
                   href={`/book-repair?area=${encodeURIComponent(loc.name)}&pincode=${encodeURIComponent(loc.pincode)}`}
+                  rel="nofollow"
                   className="font-bold text-flash-orange group-hover:underline inline-flex items-center gap-1"
                 >
                   <ShieldCheck className="h-3.5 w-3.5" />
@@ -336,6 +337,7 @@ export default function LocationsDirectoryClient({
         <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto shrink-0">
           <Link
             href="/book-repair?mode=walk_in"
+            rel="nofollow"
             className="inline-flex items-center justify-center rounded-xl bg-mist-gray border border-border-default px-4 py-3 text-xs font-bold text-tech-slate hover:border-flash-orange hover:text-flash-orange transition-all flex-1 sm:flex-initial"
           >
             <span>{t("bookShopDropoffBtn")}</span>

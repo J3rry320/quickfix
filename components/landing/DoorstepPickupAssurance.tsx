@@ -19,7 +19,6 @@ interface DoorstepPickupAssuranceProps {
   posterSrc?: string;
   title?: string;
   subtitle?: string;
-  badge?: string;
 }
 
 export default function DoorstepPickupAssurance({
@@ -114,9 +113,9 @@ export default function DoorstepPickupAssurance({
         {/* Left Column: Descriptive Assurance Content */}
         <div className="lg:col-span-7 xl:col-span-8 flex flex-col justify-center">
           {/* Heading */}
-          <h3 className="font-heading text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-extrabold text-tech-slate tracking-tight leading-tight">
+          <h2 className="font-heading text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-extrabold text-tech-slate tracking-tight leading-tight">
             {title || t("title")}
-          </h3>
+          </h2>
 
           {/* Subtitle */}
           <p className="mt-3 text-xs sm:text-sm lg:text-base text-text-secondary font-body leading-relaxed max-w-2xl">

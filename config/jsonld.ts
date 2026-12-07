@@ -1,6 +1,26 @@
 import contactConfig from "@/config/contact";
 import { LOCALITIES_CATALOG } from "@/config/catalogue-data";
-import { siteConfig, seoDictionaries } from "@/config/seo";
+import {
+  siteConfig,
+  seoDictionaries,
+  normalizeLocale,
+  getSiteUrl,
+  getDefaultOgBanner,
+  resolveAbsoluteUrl,
+  type SupportedLocale,
+} from "@/config/seo";
+
+function getBusinessId(siteUrl: string): string {
+  return `${siteUrl}/#business`;
+}
+
+function getWebsiteId(siteUrl: string): string {
+  return `${siteUrl}/#website`;
+}
+
+function resolveSchemaImage(image?: string): string {
+  return resolveAbsoluteUrl(image, siteConfig.defaultOgImage);
+}
 
 export function getPostalAddressSchema() {
   return {
@@ -13,23 +33,30 @@ export function getPostalAddressSchema() {
   };
 }
 
-export function getOrganizationAndLocalBusinessSchema(locale: string = "en") {
-  const safeLocale = (
-    ["en", "hi", "mr"].includes(locale) ? locale : "en"
-  ) as "en" | "hi" | "mr";
-  const siteUrl = siteConfig.url.replace(/\/$/, "");
+export function getOrganizationAndLocalBusinessSchema(
+  locale: string = "en",
+  aggregate?: { avgRating?: number; totalReviews?: number }
+) {
+  const safeLocale = normalizeLocale(locale);
+  const siteUrl = getSiteUrl();
+
+  const hasVerifiedRating =
+    typeof aggregate?.totalReviews === "number" &&
+    aggregate.totalReviews > 0 &&
+    typeof aggregate?.avgRating === "number" &&
+    aggregate.avgRating > 0;
 
   return {
     "@context": "https://schema.org",
-    "@type": "RepairBusiness",
-    "@id": `${siteUrl}/#business`,
+    "@type": ["LocalBusiness", "ElectronicsStore"],
+    "@id": getBusinessId(siteUrl),
     name: contactConfig.brand,
     legalName: contactConfig.legalName,
     alternateName: ["QuickFix Pune", "QuickFixMobile.in", "Quick Fix Mobile Pune"],
     description: seoDictionaries.landing[safeLocale].description,
     url: `${siteUrl}/${safeLocale}`,
     logo: `${siteUrl}${siteConfig.defaultOgImage}`,
-    image: `${siteUrl}${siteConfig.defaultOgBanner}`,
+    image: `${siteUrl}${getDefaultOgBanner(safeLocale)}`,
     telephone: contactConfig.phone.display,
     email: contactConfig.email,
     hasMap: contactConfig.mapUrl,
@@ -43,13 +70,15 @@ export function getOrganizationAndLocalBusinessSchema(locale: string = "en") {
       latitude: 18.5133,
       longitude: 73.8504,
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "1450",
-      bestRating: "5",
-      worstRating: "1",
-    },
+    ...(hasVerifiedRating && {
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: String(aggregate!.avgRating),
+        reviewCount: String(aggregate!.totalReviews),
+        bestRating: "5",
+        worstRating: "1",
+      },
+    }),
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -89,19 +118,19 @@ export function getOrganizationAndLocalBusinessSchema(locale: string = "en") {
 }
 
 export function getWebsiteSchema(locale: string = "en") {
-  const safeLocale = ["en", "hi", "mr"].includes(locale) ? locale : "en";
-  const siteUrl = siteConfig.url.replace(/\/$/, "");
+  const safeLocale = normalizeLocale(locale);
+  const siteUrl = getSiteUrl();
 
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": `${siteUrl}/#website`,
+    "@id": getWebsiteId(siteUrl),
     name: siteConfig.name,
     alternateName: ["QuickFix Pune", "QuickFixMobile.in", "Quick Fix Pune"],
     url: `${siteUrl}/${safeLocale}`,
     inLanguage: ["en", "hi", "mr"],
     publisher: {
-      "@id": `${siteUrl}/#business`,
+      "@id": getBusinessId(siteUrl),
     },
     potentialAction: {
       "@type": "SearchAction",
@@ -115,9 +144,8 @@ export function getWebsiteSchema(locale: string = "en") {
 }
 
 export function getServiceSchema(locale: string = "en") {
-  const safeLocale = (
-    ["en", "hi", "mr"].includes(locale) ? locale : "en"
-  ) as "en" | "hi" | "mr";
+  const safeLocale = normalizeLocale(locale);
+  const siteUrl = getSiteUrl();
 
   return {
     "@context": "https://schema.org",
@@ -126,10 +154,7 @@ export function getServiceSchema(locale: string = "en") {
     name: seoDictionaries.repair[safeLocale].title,
     description: seoDictionaries.repair[safeLocale].description,
     provider: {
-      "@type": "LocalBusiness",
-      name: contactConfig.brand,
-      telephone: contactConfig.phone.display,
-      address: contactConfig.address.full,
+      "@id": getBusinessId(siteUrl),
     },
     areaServed: {
       "@type": "City",
@@ -141,38 +166,23 @@ export function getServiceSchema(locale: string = "en") {
       itemListElement: [
         {
           "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Smartphone Screen Replacement",
-          },
+          itemOffered: { "@type": "Service", name: "Smartphone Screen Replacement" },
         },
         {
           "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "OEM Battery Replacement",
-          },
+          itemOffered: { "@type": "Service", name: "OEM Battery Replacement" },
         },
         {
           "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Charging Port Repair",
-          },
+          itemOffered: { "@type": "Service", name: "Charging Port Repair" },
         },
         {
           "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Camera and Lens Replacement",
-          },
+          itemOffered: { "@type": "Service", name: "Camera and Lens Replacement" },
         },
         {
           "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Motherboard Diagnostic & Repair",
-          },
+          itemOffered: { "@type": "Service", name: "Motherboard Diagnostic & Repair" },
         },
       ],
     },
@@ -198,20 +208,20 @@ export function getBreadcrumbSchema(items: BreadcrumbItem[]) {
 }
 
 export function getAboutPageSchema(locale: string = "en") {
-  const safeLocale = (
-    ["en", "hi", "mr"].includes(locale) ? locale : "en"
-  ) as "en" | "hi" | "mr";
-  const siteUrl = siteConfig.url.replace(/\/$/, "");
+  const safeLocale = normalizeLocale(locale);
+  const siteUrl = getSiteUrl();
 
   return {
     "@context": "https://schema.org",
     "@type": "AboutPage",
+    "@id": `${siteUrl}/${safeLocale}/about#webpage`,
     name: seoDictionaries.about[safeLocale].title,
     description: seoDictionaries.about[safeLocale].description,
     url: `${siteUrl}/${safeLocale}/about`,
+    inLanguage: safeLocale,
+    isPartOf: { "@id": getWebsiteId(siteUrl) },
     mainEntity: {
-      "@type": "LocalBusiness",
-      name: contactConfig.brand,
+      "@id": getBusinessId(siteUrl),
       founder: {
         "@type": "Person",
         name: contactConfig.ownerName,
@@ -264,32 +274,21 @@ export function getServiceDetailPageSchema({
   locale?: string;
   image?: string;
 }) {
-  const safeLocale = (["en", "hi", "mr"].includes(locale) ? locale : "en") as
-    | "en"
-    | "hi"
-    | "mr";
-  const siteUrl = siteConfig.url.replace(/\/$/, "");
-  const fullImageUrl = image && image.trim()
-    ? image.startsWith("http://") || image.startsWith("https://")
-      ? image
-      : `${siteUrl}${image.startsWith("/") ? "" : "/"}${image}`
-    : `${siteUrl}${siteConfig.defaultOgImage}`;
+  const safeLocale = normalizeLocale(locale);
+  const siteUrl = getSiteUrl();
+  const fullImageUrl = resolveSchemaImage(image);
+  const serviceUrl = `${siteUrl}/${safeLocale}/services/${slug}`;
 
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    "@id": `${siteUrl}/${safeLocale}/services/${slug}#service`,
+    "@id": `${serviceUrl}#service`,
     name: serviceName,
     description,
     image: fullImageUrl,
+    url: serviceUrl,
     provider: {
-      "@type": "LocalBusiness",
-      "@id": `${siteUrl}/#business`,
-      name: contactConfig.brand,
-      image: `${siteUrl}${siteConfig.defaultOgImage}`,
-      telephone: contactConfig.phone.display,
-      address: getPostalAddressSchema(),
-      url: `${siteUrl}/${safeLocale}`,
+      "@id": getBusinessId(siteUrl),
     },
     areaServed: {
       "@type": "City",
@@ -297,23 +296,23 @@ export function getServiceDetailPageSchema({
     },
     offers: {
       "@type": "Offer",
-      price: startingPrice,
+      price: String(startingPrice),
       priceCurrency: "INR",
-      priceValidUntil: "2027-12-31",
       availability: "https://schema.org/InStock",
-      url: `${siteUrl}/${safeLocale}/services/${slug}`,
-      warranty: `${warrantyDays} days warranty`,
+      url: serviceUrl,
+      warranty: {
+        "@type": "WarrantyPromise",
+        durationOfWarranty: {
+          "@type": "QuantitativeValue",
+          value: warrantyDays,
+          unitCode: "DAY",
+        },
+      },
       seller: {
-        "@type": "LocalBusiness",
-        "@id": `${siteUrl}/#business`,
-        name: contactConfig.brand,
-        image: `${siteUrl}${siteConfig.defaultOgImage}`,
-        telephone: contactConfig.phone.display,
-        url: `${siteUrl}/${safeLocale}`,
-        address: getPostalAddressSchema(),
+        "@id": getBusinessId(siteUrl),
       },
     },
-    serviceOutput: `${serviceName} completed in approx ${estimatedTimeMinutes} mins with genuine OEM parts`,
+    serviceOutput: `${serviceName} completed in approx ${estimatedTimeMinutes} mins with genuine OEM parts and ${warrantyDays}-day warranty`,
   };
 }
 
@@ -325,6 +324,7 @@ export function getModelDetailPageSchema({
   startingPrice = 699,
   highPrice = 4999,
   offerCount = 6,
+  services = [],
   locale = "en",
   image,
 }: {
@@ -335,57 +335,76 @@ export function getModelDetailPageSchema({
   startingPrice?: number;
   highPrice?: number;
   offerCount?: number;
+  services?: Array<{ name: string; slug: string; price: number; warrantyDays?: number }>;
   locale?: string;
   image?: string;
 }) {
-  const safeLocale = (["en", "hi", "mr"].includes(locale) ? locale : "en") as
-    | "en"
-    | "hi"
-    | "mr";
-  const siteUrl = siteConfig.url.replace(/\/$/, "");
-  const fullImageUrl = image && image.trim()
-    ? image.startsWith("http://") || image.startsWith("https://")
-      ? image
-      : `${siteUrl}${image.startsWith("/") ? "" : "/"}${image}`
-    : `${siteUrl}${siteConfig.defaultOgImage}`;
+  const safeLocale = normalizeLocale(locale);
+  const siteUrl = getSiteUrl();
+  const fullImageUrl = resolveSchemaImage(image);
+  const pageUrl = `${siteUrl}/${safeLocale}/brands/${brandSlug}/${modelSlug}`;
+
+  const localizedName: Record<SupportedLocale, string> = {
+    en: `${modelName} Repair Service in Pune`,
+    hi: `पुणे में ${modelName} रिपेयर सेवा`,
+    mr: `पुण्यात ${modelName} दुरुस्ती सेवा`,
+  };
+
+  const localizedDesc: Record<SupportedLocale, string> = {
+    en: `Professional doorstep pickup and certified lab repair for ${brandName} ${modelName} in Pune. Screen, battery, camera, and charging port repairs with 90-day warranty.`,
+    hi: `पुणे में ${brandName} ${modelName} के लिए डोरस्टेप पिकअप और सर्टिफाइड लैब रिपेयर। 90 दिनों की वारंटी।`,
+    mr: `पुण्यात ${brandName} ${modelName} साठी डोअरस्टेप पिकअप आणि सर्टिफाइड लॅब दुरुस्ती. ९० दिवसांची वॉरंटी.`,
+  };
 
   return {
     "@context": "https://schema.org",
-    "@type": "Product",
-    name: `${modelName} Repair Service`,
-    description: `Professional doorstep repair for ${modelName} in Pune. Screen, battery, camera, and charging port repairs with 90-day warranty.`,
+    "@type": "Service",
+    "@id": `${pageUrl}#service`,
+    name: localizedName[safeLocale],
+    serviceType: `${brandName} ${modelName} Smartphone Repair`,
+    description: localizedDesc[safeLocale],
     image: fullImageUrl,
+    url: pageUrl,
     brand: {
       "@type": "Brand",
       name: brandName,
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "120",
-      bestRating: "5",
-      worstRating: "1",
+    provider: {
+      "@id": getBusinessId(siteUrl),
+    },
+    areaServed: {
+      "@type": "City",
+      name: "Pune",
     },
     offers: {
       "@type": "AggregateOffer",
-      lowPrice: startingPrice,
-      highPrice: highPrice >= startingPrice ? highPrice : startingPrice,
-      offerCount,
+      lowPrice: String(startingPrice),
+      highPrice: String(highPrice >= startingPrice ? highPrice : startingPrice),
+      offerCount: String(services.length > 0 ? services.length : offerCount),
       priceCurrency: "INR",
-      priceValidUntil: "2027-12-31",
       availability: "https://schema.org/InStock",
-      itemCondition: "https://schema.org/NewCondition",
-      url: `${siteUrl}/${safeLocale}/brands/${brandSlug}/${modelSlug}`,
+      url: pageUrl,
       seller: {
-        "@type": "LocalBusiness",
-        "@id": `${siteUrl}/#business`,
-        name: contactConfig.brand,
-        image: `${siteUrl}${siteConfig.defaultOgImage}`,
-        telephone: contactConfig.phone.display,
-        url: `${siteUrl}/${safeLocale}`,
-        address: getPostalAddressSchema(),
+        "@id": getBusinessId(siteUrl),
       },
     },
+    ...(services.length > 0 && {
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: `${modelName} Repair Services`,
+        itemListElement: services.map((srv, idx) => ({
+          "@type": "Offer",
+          position: idx + 1,
+          price: String(srv.price),
+          priceCurrency: "INR",
+          url: `${siteUrl}/${safeLocale}/services/${srv.slug}`,
+          itemOffered: {
+            "@type": "Service",
+            name: `${modelName} ${srv.name}`,
+          },
+        })),
+      },
+    }),
   };
 }
 
@@ -408,19 +427,14 @@ export function getBlogPostSchema({
   locale?: string;
   image?: string;
 }) {
-  const safeLocale = (["en", "hi", "mr"].includes(locale) ? locale : "en") as
-    | "en"
-    | "hi"
-    | "mr";
-  const siteUrl = siteConfig.url.replace(/\/$/, "");
-  const fullImageUrl = image && image.trim()
-    ? image.startsWith("http://") || image.startsWith("https://")
-      ? image
-      : `${siteUrl}${image.startsWith("/") ? "" : "/"}${image}`
-    : `${siteUrl}${siteConfig.defaultOgImage}`;
+  const safeLocale = normalizeLocale(locale);
+  const siteUrl = getSiteUrl();
+  const fullImageUrl = resolveSchemaImage(image);
+  const postUrl = `${siteUrl}/${safeLocale}/blogs/${slug}`;
 
   const publishedIso = publishedAt ? new Date(publishedAt).toISOString() : new Date().toISOString();
   const modifiedIso = updatedAt ? new Date(updatedAt).toISOString() : publishedIso;
+  const isTeamAuthor = /team|quickfix|quick fix/i.test(authorName);
 
   return {
     "@context": "https://schema.org",
@@ -428,27 +442,21 @@ export function getBlogPostSchema({
     headline: title,
     description,
     image: fullImageUrl,
-    url: `${siteUrl}/${safeLocale}/blogs/${slug}`,
+    url: postUrl,
     inLanguage: safeLocale,
     datePublished: publishedIso,
     dateModified: modifiedIso,
     author: {
-      "@type": "Person",
+      "@type": isTeamAuthor ? "Organization" : "Person",
       name: authorName,
       url: `${siteUrl}/${safeLocale}/about`,
     },
     publisher: {
-      "@type": "Organization",
-      name: contactConfig.brand,
-      url: `${siteUrl}/${safeLocale}`,
-      logo: {
-        "@type": "ImageObject",
-        url: `${siteUrl}${siteConfig.defaultOgImage}`,
-      },
+      "@id": getBusinessId(siteUrl),
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `${siteUrl}/${safeLocale}/blogs/${slug}`,
+      "@id": postUrl,
     },
   };
 }
@@ -465,53 +473,47 @@ export function getBlogHubSchema({
     slug: string;
     excerpt?: string;
     coverImage?: string;
+    language?: string;
   }>;
 }) {
-  const safeLocale = (["en", "hi", "mr"].includes(locale) ? locale : "en") as
-    | "en"
-    | "hi"
-    | "mr";
-  const siteUrl = siteConfig.url.replace(/\/$/, "");
+  const safeLocale = normalizeLocale(locale);
+  const siteUrl = getSiteUrl();
   const hubUrl = `${siteUrl}/${safeLocale}/blogs`;
+
+  const names: Record<SupportedLocale, string> = {
+    en: "Smartphone Repair Guides, Tips & Tutorials | QuickFixMobile.in Pune",
+    hi: "स्मार्टफोन रिपेयर गाइड, टिप्स और ट्यूटोरियल | QuickFixMobile.in पुणे",
+    mr: "स्मार्टफोन दुरुस्ती मार्गदर्शक आणि टिप्स | QuickFixMobile.in पुणे",
+  };
+
+  const descriptions: Record<SupportedLocale, string> = {
+    en: "Expert smartphone repair tutorials, lithium battery health guides, OLED screen replacement comparisons, and water damage first aid from Pune's leading doorstep technicians.",
+    hi: "पुणे के प्रमाणित तकनीशियनों द्वारा स्मार्टफोन रिपेयर ट्यूटोरियल, बैटरी हेल्थ गाइड और वाटर डैमेज से बचाव की जानकारी।",
+    mr: "पुण्यातील प्रमाणित तंत्रज्ञांकडून स्मार्टफोन दुरुस्ती मार्गदर्शक, बॅटरी हेल्थ टिप्स आणि वॉटर डॅमेज प्रथमोपचार माहिती.",
+  };
 
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "@id": `${hubUrl}#webpage`,
     url: hubUrl,
-    name: "Smartphone Repair Guides, Tips & Tutorials | Quick Fix Pune",
-    description:
-      "Expert smartphone repair tutorials, lithium battery health guides, OLED screen replacement comparisons, and water damage first aid from Pune's leading doorstep technicians.",
+    name: names[safeLocale],
+    description: descriptions[safeLocale],
     inLanguage: safeLocale,
-    isPartOf: {
-      "@type": "WebSite",
-      "@id": `${siteUrl}/#website`,
-      name: siteConfig.name,
-      url: `${siteUrl}/${safeLocale}`,
-    },
-    about: {
-      "@type": "LocalBusiness",
-      "@id": `${siteUrl}/#business`,
-    },
+    isPartOf: { "@id": getWebsiteId(siteUrl) },
+    about: { "@id": getBusinessId(siteUrl) },
     mainEntity: {
       "@type": "ItemList",
-      name: "Smartphone Repair Knowledge Base",
+      name: names[safeLocale],
       numberOfItems: totalPosts ?? posts.length,
-      itemListElement: posts.map((post, index) => {
-        const fullImageUrl = post.coverImage && post.coverImage.trim()
-          ? post.coverImage.startsWith("http://") || post.coverImage.startsWith("https://")
-            ? post.coverImage
-            : `${siteUrl}${post.coverImage.startsWith("/") ? "" : "/"}${post.coverImage}`
-          : `${siteUrl}${siteConfig.defaultOgImage}`;
-        return {
-          "@type": "ListItem",
-          position: index + 1,
-          url: `${siteUrl}/${safeLocale}/blogs/${post.slug}`,
-          name: post.title,
-          description: post.excerpt,
-          image: fullImageUrl,
-        };
-      }),
+      itemListElement: posts.map((post, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: `${siteUrl}/${post.language || safeLocale}/blogs/${post.slug}`,
+        name: post.title,
+        description: post.excerpt,
+        image: resolveSchemaImage(post.coverImage),
+      })),
     },
   };
 }
@@ -526,46 +528,40 @@ export function getBlogSectionSchema({
     slug: string;
     excerpt?: string;
     coverImage?: string;
+    language?: string;
   }>;
 }) {
-  const safeLocale = (["en", "hi", "mr"].includes(locale) ? locale : "en") as
-    | "en"
-    | "hi"
-    | "mr";
-  const siteUrl = siteConfig.url.replace(/\/$/, "");
+  const safeLocale = normalizeLocale(locale);
+  const siteUrl = getSiteUrl();
+
+  const names: Record<SupportedLocale, string> = {
+    en: "Featured Smartphone Repair Guides & Tech Tips",
+    hi: "प्रमुख स्मार्टफोन रिपेयर गाइड और टेक टिप्स",
+    mr: "प्रमुख स्मार्टफोन दुरुस्ती मार्गदर्शक आणि टेक टिप्स",
+  };
 
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
     "@id": `${siteUrl}/${safeLocale}#blog-highlights`,
-    name: "Featured Smartphone Repair Guides & Tech Tips",
-    description:
-      "Troubleshooting advice, screen care, and maintenance tips by Quick Fix Pune.",
+    name: names[safeLocale],
+    description: "Troubleshooting advice, screen care, and maintenance tips by Quick Fix Pune.",
     url: `${siteUrl}/${safeLocale}#blog-highlights`,
     numberOfItems: posts.length,
-    itemListElement: posts.map((post, index) => {
-      const fullImageUrl = post.coverImage && post.coverImage.trim()
-        ? post.coverImage.startsWith("http://") || post.coverImage.startsWith("https://")
-          ? post.coverImage
-          : `${siteUrl}${post.coverImage.startsWith("/") ? "" : "/"}${post.coverImage}`
-        : `${siteUrl}${siteConfig.defaultOgImage}`;
-      return {
-        "@type": "ListItem",
-        position: index + 1,
-        url: `${siteUrl}/${safeLocale}/blogs/${post.slug}`,
-        name: post.title,
-        description: post.excerpt,
-        image: fullImageUrl,
-      };
-    }),
+    itemListElement: posts.map((post, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: `${siteUrl}/${post.language || safeLocale}/blogs/${post.slug}`,
+      name: post.title,
+      description: post.excerpt,
+      image: resolveSchemaImage(post.coverImage),
+    })),
   };
 }
 
 export function getTrackPageSchema(locale: string = "en") {
-  const safeLocale = (
-    ["en", "hi", "mr"].includes(locale) ? locale : "en"
-  ) as "en" | "hi" | "mr";
-  const siteUrl = siteConfig.url.replace(/\/$/, "");
+  const safeLocale = normalizeLocale(locale);
+  const siteUrl = getSiteUrl();
 
   return {
     "@context": "https://schema.org",
@@ -574,17 +570,9 @@ export function getTrackPageSchema(locale: string = "en") {
     name: seoDictionaries.track[safeLocale].title,
     description: seoDictionaries.track[safeLocale].description,
     url: `${siteUrl}/${safeLocale}/track`,
-    isPartOf: {
-      "@type": "WebSite",
-      "@id": `${siteUrl}/#website`,
-      name: siteConfig.name,
-      url: siteUrl,
-    },
-    provider: {
-      "@type": "LocalBusiness",
-      name: contactConfig.brand,
-      telephone: contactConfig.phone.display,
-    },
+    inLanguage: safeLocale,
+    isPartOf: { "@id": getWebsiteId(siteUrl) },
+    about: { "@id": getBusinessId(siteUrl) },
   };
 }
 
@@ -606,44 +594,27 @@ export function getReviewsPageSchema(
     reviews?: ReviewSchemaItem[];
   }
 ) {
-  const safeLocale = (
-    ["en", "hi", "mr"].includes(locale) ? locale : "en"
-  ) as "en" | "hi" | "mr";
-  const siteUrl = siteConfig.url.replace(/\/$/, "");
-  const fullImageUrl = `${siteUrl}${siteConfig.defaultOgImage}`;
-
-  const ratingValue = aggregate?.avgRating ? String(aggregate.avgRating) : "4.9";
-  const reviewCount = aggregate?.totalReviews ? String(aggregate.totalReviews) : "1450";
+  const safeLocale = normalizeLocale(locale);
+  const siteUrl = getSiteUrl();
+  const reviewsUrl = `${siteUrl}/${safeLocale}/reviews`;
   const reviewsList = aggregate?.reviews || [];
 
   return {
     "@context": "https://schema.org",
-    "@type": "RepairBusiness",
-    "@id": `${siteUrl}/#business`,
-    name: contactConfig.brand,
-    legalName: contactConfig.legalName,
-    url: `${siteUrl}/${safeLocale}/reviews`,
-    image: fullImageUrl,
-    logo: fullImageUrl,
-    telephone: contactConfig.phone.display,
-    priceRange: "₹₹",
-    currenciesAccepted: "INR",
-    address: getPostalAddressSchema(),
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: 18.5133,
-      longitude: 73.8504,
-    },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue,
-      reviewCount,
-      bestRating: "5",
-      worstRating: "1",
+    "@type": "CollectionPage",
+    "@id": `${reviewsUrl}#webpage`,
+    name: seoDictionaries.reviews[safeLocale].title,
+    description: seoDictionaries.reviews[safeLocale].description,
+    url: reviewsUrl,
+    inLanguage: safeLocale,
+    isPartOf: { "@id": getWebsiteId(siteUrl) },
+    mainEntity: {
+      "@id": getBusinessId(siteUrl),
     },
     ...(reviewsList.length > 0 && {
-      review: reviewsList.map((r) => ({
+      hasPart: reviewsList.map((r) => ({
         "@type": "Review",
+        itemReviewed: { "@id": getBusinessId(siteUrl) },
         author: {
           "@type": "Person",
           name: r.name || "Customer",
@@ -666,61 +637,70 @@ export function getReviewsPageSchema(
 export function getLocalityServiceSchema({
   localityName,
   zoneName,
+  pincode,
   dispatchTime = "30 Mins",
+  lowPrice = 499,
+  highPrice = 4999,
+  offerCount = 6,
   slug,
   locale = "en",
 }: {
   localityName: string;
   zoneName?: string;
+  pincode?: string;
   dispatchTime?: string;
+  lowPrice?: number;
+  highPrice?: number;
+  offerCount?: number;
   slug: string;
   locale?: string;
 }) {
-  const safeLocale = (["en", "hi", "mr"].includes(locale) ? locale : "en") as
-    | "en"
-    | "hi"
-    | "mr";
-  const siteUrl = siteConfig.url.replace(/\/$/, "");
+  const safeLocale = normalizeLocale(locale);
+  const siteUrl = getSiteUrl();
   const zoneInfo = zoneName ? ` (${zoneName} Pune)` : "";
+  const pageUrl = `${siteUrl}/${safeLocale}/locations/${slug}`;
+
+  const localizedName: Record<SupportedLocale, string> = {
+    en: `Doorstep Mobile Repair in ${localityName}, Pune`,
+    hi: `${localityName}, पुणे में डोरस्टेप मोबाइल रिपेयर`,
+    mr: `${localityName}, पुणे येथे डोअरस्टेप मोबाईल दुरुस्ती`,
+  };
 
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    "@id": `${siteUrl}/${safeLocale}/locations/${slug}#service`,
-    name: `Doorstep Mobile Repair in ${localityName}, Pune`,
+    "@id": `${pageUrl}#service`,
+    name: localizedName[safeLocale],
     description: `Certified doorstep smartphone pickup and lab repair in ${localityName}, Pune${zoneInfo}. ${dispatchTime} dispatch, genuine OEM parts, transparent pricing, and 90-day warranty.`,
+    url: pageUrl,
     provider: {
-      "@type": "LocalBusiness",
-      "@id": `${siteUrl}/#business`,
-      name: contactConfig.brand,
-      image: `${siteUrl}${siteConfig.defaultOgImage}`,
-      telephone: contactConfig.phone.display,
-      address: getPostalAddressSchema(),
-      url: `${siteUrl}/${safeLocale}`,
+      "@id": getBusinessId(siteUrl),
     },
     areaServed: {
-      "@type": "AdministrativeArea",
+      "@type": "Place",
       name: `${localityName}, Pune`,
+      ...(pincode && {
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: localityName,
+          addressRegion: "Maharashtra",
+          postalCode: pincode,
+          addressCountry: "IN",
+        },
+      }),
     },
     serviceType: "Doorstep Smartphone Repair",
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "INR",
-      lowPrice: "299",
-      highPrice: "4999",
-      offerCount: "10",
-      priceValidUntil: "2027-12-31",
+      lowPrice: String(lowPrice),
+      highPrice: String(highPrice >= lowPrice ? highPrice : lowPrice),
+      offerCount: String(offerCount),
       availability: "https://schema.org/InStock",
-      url: `${siteUrl}/${safeLocale}/locations/${slug}`,
+      url: pageUrl,
       description: `Doorstep mobile repair pickup in ${localityName}, Pune within ${dispatchTime}`,
       seller: {
-        "@type": "LocalBusiness",
-        "@id": `${siteUrl}/#business`,
-        name: contactConfig.brand,
-        image: `${siteUrl}${siteConfig.defaultOgImage}`,
-        telephone: contactConfig.phone.display,
-        url: `${siteUrl}/${safeLocale}`,
-        address: getPostalAddressSchema(),
+        "@id": getBusinessId(siteUrl),
       },
     },
   };
@@ -730,39 +710,44 @@ export function getBrandServiceSchema({
   brandName,
   slug,
   logoUrl,
+  lowPrice = 499,
+  highPrice = 6999,
+  offerCount = 6,
   locale = "en",
 }: {
   brandName: string;
   slug: string;
   logoUrl?: string;
+  lowPrice?: number;
+  highPrice?: number;
+  offerCount?: number;
   locale?: string;
 }) {
-  const safeLocale = (["en", "hi", "mr"].includes(locale) ? locale : "en") as
-    | "en"
-    | "hi"
-    | "mr";
-  const siteUrl = siteConfig.url.replace(/\/$/, "");
-  const fullLogoUrl = logoUrl && logoUrl.trim()
-    ? logoUrl.startsWith("http://") || logoUrl.startsWith("https://")
-      ? logoUrl
-      : `${siteUrl}${logoUrl.startsWith("/") ? "" : "/"}${logoUrl}`
-    : `${siteUrl}${siteConfig.defaultOgImage}`;
+  const safeLocale = normalizeLocale(locale);
+  const siteUrl = getSiteUrl();
+  const fullLogoUrl = resolveSchemaImage(logoUrl);
+  const pageUrl = `${siteUrl}/${safeLocale}/brands/${slug}`;
+
+  const localizedName: Record<SupportedLocale, string> = {
+    en: `${brandName} Smartphone Repair in Pune`,
+    hi: `पुणे में ${brandName} स्मार्टफोन रिपेयर`,
+    mr: `पुण्यात ${brandName} स्मार्टफोन दुरुस्ती`,
+  };
 
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    "@id": `${siteUrl}/${safeLocale}/brands/${slug}#service`,
-    name: `${brandName} Smartphone Repair in Pune`,
+    "@id": `${pageUrl}#service`,
+    name: localizedName[safeLocale],
     description: `Expert doorstep pickup and certified lab repairs for ${brandName} smartphones in Pune. Screen, battery, charging port, and motherboard fixes with 90-day warranty.`,
     image: fullLogoUrl,
+    url: pageUrl,
+    brand: {
+      "@type": "Brand",
+      name: brandName,
+    },
     provider: {
-      "@type": "LocalBusiness",
-      "@id": `${siteUrl}/#business`,
-      name: contactConfig.brand,
-      image: `${siteUrl}${siteConfig.defaultOgImage}`,
-      telephone: contactConfig.phone.display,
-      address: getPostalAddressSchema(),
-      url: `${siteUrl}/${safeLocale}`,
+      "@id": getBusinessId(siteUrl),
     },
     areaServed: {
       "@type": "City",
@@ -772,41 +757,33 @@ export function getBrandServiceSchema({
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "INR",
-      lowPrice: "699",
-      highPrice: "6999",
-      offerCount: "10",
-      priceValidUntil: "2027-12-31",
+      lowPrice: String(lowPrice),
+      highPrice: String(highPrice >= lowPrice ? highPrice : lowPrice),
+      offerCount: String(offerCount),
       availability: "https://schema.org/InStock",
-      url: `${siteUrl}/${safeLocale}/brands/${slug}`,
+      url: pageUrl,
       seller: {
-        "@type": "LocalBusiness",
-        "@id": `${siteUrl}/#business`,
-        name: contactConfig.brand,
-        image: `${siteUrl}${siteConfig.defaultOgImage}`,
-        telephone: contactConfig.phone.display,
-        url: `${siteUrl}/${safeLocale}`,
-        address: getPostalAddressSchema(),
+        "@id": getBusinessId(siteUrl),
       },
     },
   };
 }
 
 export function getContactPageSchema(locale: string = "en") {
-  const safeLocale = (["en", "hi", "mr"].includes(locale) ? locale : "en") as
-    | "en"
-    | "hi"
-    | "mr";
-  const siteUrl = siteConfig.url.replace(/\/$/, "");
+  const safeLocale = normalizeLocale(locale);
+  const siteUrl = getSiteUrl();
 
   return {
     "@context": "https://schema.org",
     "@type": "ContactPage",
     "@id": `${siteUrl}/${safeLocale}/contact#webpage`,
-    name: `Contact ${contactConfig.brand} | Doorstep Phone Repair Pune`,
-    description: `Contact ${contactConfig.brand} for doorstep smartphone repair pickup across Pune. Call ${contactConfig.phone.display} or visit our central lab in Sadashiv Peth.`,
+    name: seoDictionaries.contact[safeLocale].title,
+    description: seoDictionaries.contact[safeLocale].description,
     url: `${siteUrl}/${safeLocale}/contact`,
+    inLanguage: safeLocale,
+    isPartOf: { "@id": getWebsiteId(siteUrl) },
     mainEntity: {
-      "@id": `${siteUrl}/#business`,
+      "@id": getBusinessId(siteUrl),
     },
   };
 }
@@ -822,11 +799,8 @@ export function getWebPageSchema({
   path: string;
   locale?: string;
 }) {
-  const safeLocale = (["en", "hi", "mr"].includes(locale) ? locale : "en") as
-    | "en"
-    | "hi"
-    | "mr";
-  const siteUrl = siteConfig.url.replace(/\/$/, "");
+  const safeLocale = normalizeLocale(locale);
+  const siteUrl = getSiteUrl();
   const cleanPath = path.startsWith("/") ? path : `/${path}`;
 
   return {
@@ -836,11 +810,12 @@ export function getWebPageSchema({
     name: title,
     description,
     url: `${siteUrl}/${safeLocale}${cleanPath}`,
+    inLanguage: safeLocale,
     isPartOf: {
-      "@id": `${siteUrl}/#website`,
+      "@id": getWebsiteId(siteUrl),
     },
     about: {
-      "@id": `${siteUrl}/#business`,
+      "@id": getBusinessId(siteUrl),
     },
   };
 }
@@ -869,24 +844,27 @@ export function getItemListSchema({
       name: item.name,
       url: item.url,
       description: item.description,
-      image: item.image,
+      ...(item.image ? { image: item.image } : {}),
     })),
   };
 }
 
 export function getHowToRepairSchema(locale: string = "en") {
-  const safeLocale = (["en", "hi", "mr"].includes(locale) ? locale : "en") as
-    | "en"
-    | "hi"
-    | "mr";
-  const siteUrl = siteConfig.url.replace(/\/$/, "");
+  const safeLocale = normalizeLocale(locale);
+  const siteUrl = getSiteUrl();
+
+  const names: Record<SupportedLocale, string> = {
+    en: "How Doorstep Smartphone Pickup & Central Lab Repair Works in Pune",
+    hi: "पुणे में डोरस्टेप स्मार्टफोन पिकअप और सेंट्रल लैब रिपेयर कैसे काम करता है",
+    mr: "पुण्यात डोअरस्टेप स्मार्टफोन पिकअप आणि सेंट्रल लॅब दुरुस्ती कशी होते",
+  };
 
   return {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    name: "How Doorstep Smartphone Pickup & Central Lab Repair Works in Pune",
+    name: names[safeLocale],
     description:
-      "Get your smartphone repaired anywhere in Pune with 30-minute doorstep pickup, ESD-safe cleanroom repair at our Sadashiv Peth lab, zero passcode sharing, and same-day return.",
+      "Get your smartphone repaired anywhere in Pune with doorstep pickup, ESD-safe cleanroom repair at our Sadashiv Peth lab, zero passcode sharing, and same-day return.",
     totalTime: "PT45M",
     estimatedCost: {
       "@type": "MonetaryAmount",
@@ -938,11 +916,8 @@ export function getEstimatorPageSchema(
   locale: string = "en",
   services: EstimatorSchemaServiceItem[] = []
 ) {
-  const safeLocale = (["en", "hi", "mr"].includes(locale) ? locale : "en") as
-    | "en"
-    | "hi"
-    | "mr";
-  const siteUrl = siteConfig.url.replace(/\/$/, "");
+  const safeLocale = normalizeLocale(locale);
+  const siteUrl = getSiteUrl();
 
   const validPrices = services
     .map((s) => s.startingPrice)
@@ -968,7 +943,7 @@ export function getEstimatorPageSchema(
           description: "Free instant smartphone repair cost estimate in Pune",
         },
         provider: {
-          "@id": `${siteUrl}/#business`,
+          "@id": getBusinessId(siteUrl),
         },
       },
       ...(services.length > 0
@@ -979,7 +954,7 @@ export function getEstimatorPageSchema(
               name: "Pune Smartphone Repair Rate Card",
               serviceType: "Smartphone Repair",
               provider: {
-                "@id": `${siteUrl}/#business`,
+                "@id": getBusinessId(siteUrl),
               },
               areaServed: {
                 "@type": "City",
@@ -1017,5 +992,3 @@ export function getEstimatorPageSchema(
     ],
   };
 }
-
-

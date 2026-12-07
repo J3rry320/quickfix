@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Figtree, Plus_Jakarta_Sans } from "next/font/google";
+import { Figtree, Noto_Sans_Devanagari, Plus_Jakarta_Sans } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { routing, type Locale } from "@/i18n/routing";
@@ -9,6 +9,7 @@ import {
   getOrganizationAndLocalBusinessSchema,
   getWebsiteSchema,
 } from "@/config/jsonld";
+import { getCachedApprovedReviews } from "@/lib/db/reviews";
 import JsonLd from "@/components/seo/JsonLd";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -35,6 +36,13 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-plus-jakarta-sans",
+  display: "swap",
+});
+
+const notoSansDevanagari = Noto_Sans_Devanagari({
+  subsets: ["devanagari"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-noto-devanagari",
   display: "swap",
 });
 
@@ -68,16 +76,22 @@ export default async function MarketingLayout({
   // Enable static rendering
   setRequestLocale(locale);
 
-  // Providing all merged messages to the client
-  const messages = await getMessages();
+  // Providing all merged messages to the client + aggregate rating for LocalBusiness JSON-LD
+  const [messages, reviewStats] = await Promise.all([
+    getMessages(),
+    getCachedApprovedReviews({ limit: 0 }),
+  ]);
 
-  const localBusinessSchema = getOrganizationAndLocalBusinessSchema(locale);
+  const localBusinessSchema = getOrganizationAndLocalBusinessSchema(locale, {
+    avgRating: reviewStats.avgRating,
+    totalReviews: reviewStats.total,
+  });
   const websiteSchema = getWebsiteSchema(locale);
 
   return (
     <html
       lang={locale}
-      className={`${figtree.variable} ${plusJakartaSans.variable}`}
+      className={`${figtree.variable} ${plusJakartaSans.variable} ${notoSansDevanagari.variable}`}
     >
       <head>
         <link

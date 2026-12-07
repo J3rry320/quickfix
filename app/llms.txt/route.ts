@@ -7,6 +7,7 @@ import {
   getPopularDbModels,
 } from "@/lib/db/catalogue";
 import { getDbPublishedBlogs } from "@/lib/db/blogs";
+import { getCachedApprovedReviews } from "@/lib/db/reviews";
 
 export async function GET() {
   const siteUrl = siteConfig.url.replace(/\/$/, "");
@@ -24,19 +25,29 @@ export async function GET() {
     slug: string;
     brand?: { name: string; slug: string } | string;
   }> = [];
-  let blogPosts: Array<{ title: string; slug: string; excerpt?: string }> = [];
+  let blogPosts: Array<{
+    title: string;
+    slug: string;
+    excerpt?: string;
+    language?: string;
+  }> = [];
+  let reviewSummary = "Verified Pune smartphone repair reviews and ratings.";
 
   try {
-    const [dbBrands, dbServices, dbModels, dbBlogs] = await Promise.all([
+    const [dbBrands, dbServices, dbModels, dbBlogs, reviewStats] = await Promise.all([
       getDbBrands(),
       getDbServices(),
       getPopularDbModels(20),
       getDbPublishedBlogs({ limit: 15 }),
+      getCachedApprovedReviews({ limit: 1 }),
     ]);
     brands = dbBrands;
     services = dbServices;
     popularModels = dbModels;
     blogPosts = dbBlogs.posts || [];
+    if (reviewStats.total > 0) {
+      reviewSummary = `${reviewStats.avgRating}/5.0 average rating across ${reviewStats.total} verified customer reviews in Pune.`;
+    }
   } catch {
     brands = [
       { name: "Apple", slug: "apple" },
@@ -58,20 +69,24 @@ export async function GET() {
     ];
   }
 
+  const freeZoneCount = LOCALITIES_CATALOG.filter((l) => l.isFreePickupZone).length;
+
   const content = `# ${siteConfig.name} (${siteConfig.domain})
 
-> Pune's premier certified doorstep smartphone pickup, ESD-safe central lab repair, and same-day return service. 90-day replacement warranty, genuine OEM-grade parts, transparent upfront pricing, zero passcode/data access policy, free doorstep pickup within 2km of Sadashiv Peth (15 areas), nominal mobile pickup across Pune, and free device drop-off inspection at our Sadashiv Peth center. Central lab located at ${contactConfig.address.full} (Helpline & WhatsApp: ${contactConfig.phone.display}).
+> QuickFixMobile.in provides doorstep smartphone pickup, ESD-safe cleanroom lab repair at Sadashiv Peth (Pune), and same-day return across Pune & PCMC with transparent upfront pricing, OEM-grade parts, zero-passcode data privacy, and a 90-day replacement warranty.
+
+Central Lab: ${contactConfig.address.full} (${contactConfig.address.landmark}) | Helpline & WhatsApp: ${contactConfig.phone.display} | Hours: ${contactConfig.hours.display} | Coverage: ${LOCALITIES_CATALOG.length} Pune & PCMC areas (${freeZoneCount} central areas within 2km get ₹0 free doorstep pickup; free walk-in diagnostic inspection at Sadashiv Peth; No Fix, No Fee policy).
 
 ## Core Pages & Customer Tools
-- [Homepage (Pune Doorstep Mobile Repair)](${siteUrl}/en): Overview of doorstep pickup, certified lab repair in Sadashiv Peth, supported brands, and Pune coverage.
-- [Book Doorstep Repair or Free Shop Inspection Online](${siteUrl}/en/book-repair): 60-second online booking wizard for free doorstep pickup within 2km of Sadashiv Peth, nominal mobile pickup across Pune, or free shop drop-off inspection.
-- [Instant Repair Cost Estimator & Pune Rate Card](${siteUrl}/en/estimate): Interactive price calculator by brand, model, and issue plus Pune smartphone repair rate card matrix.
-- [Phone Symptom & Emergency Diagnostics Guide](${siteUrl}/en/diagnostics): Interactive symptom troubleshooter for green line displays, monsoon water damage, dead phones, swollen batteries, and charging issues.
-- [FAQs, 90-Day Warranty & Zero-Passcode Privacy Hub](${siteUrl}/en/faq): Complete answers on doorstep pickup safety, warranty claims, no-fix-no-fee policy, and data security.
-- [Live Repair Status Tracker](${siteUrl}/en/track): Real-time tracking of device pickup, Sadashiv Peth lab diagnosis, repair progress, and doorstep delivery.
-- [Verified Customer Reviews & Ratings](${siteUrl}/en/reviews): 4.9/5 average rating across 1,450+ verified Pune smartphone repairs.
-- [About Quick Fix & Sadashiv Peth Central Lab](${siteUrl}/en/about): Founded by ${contactConfig.ownerName}; cleanroom ESD-safe lab standards and technician credentials.
-- [Contact & Emergency Helpline](${siteUrl}/en/contact): Direct phone (${contactConfig.phone.display}), WhatsApp (${contactConfig.whatsapp.display}), and Sadashiv Peth hub directions.
+- [Homepage (Pune Doorstep Mobile Repair)](${siteUrl}/en): Overview of doorstep pickup, Sadashiv Peth central lab repair, supported brands, and service guarantees.
+- [Book Doorstep Repair or Free Shop Inspection](${siteUrl}/en/book-repair): Online booking wizard for free 2km doorstep pickup, extended Pune mobile pickup, or ₹0 Sadashiv Peth lab inspection.
+- [Instant Repair Cost Estimator & Pune Rate Card](${siteUrl}/en/estimate): Interactive cost calculator by brand, model, and issue plus itemized INR starting prices.
+- [Phone Symptom & Emergency Diagnostics Guide](${siteUrl}/en/diagnostics): Interactive symptom troubleshooter for vertical OLED green lines, monsoon water damage, no-power faults, swollen batteries, and charging issues.
+- [FAQs, 90-Day Warranty & Zero-Passcode Privacy](${siteUrl}/en/faq): Structured answers covering passcode-free data safety, 90-day warranty claims, and billing.
+- [Live Repair Status Tracker](${siteUrl}/en/track): Real-time status tracking for pickup, Sadashiv Peth lab diagnostics, repair, and return delivery.
+- [Verified Customer Reviews & Ratings](${siteUrl}/en/reviews): ${reviewSummary}
+- [About Quick Fix & Sadashiv Peth Central Lab](${siteUrl}/en/about): Cleanroom ESD-safe lab standards, diagnostic equipment, and lead technician credentials (${contactConfig.ownerName}).
+- [Contact & Helpline](${siteUrl}/en/contact): Direct phone (${contactConfig.phone.display}), WhatsApp (${contactConfig.whatsapp.display}), and lab coordinates.
 
 ## Smartphone Repair Services in Pune
 - [All Repair Services Directory](${siteUrl}/en/services): Complete catalog of hardware and micro-soldering services.
@@ -115,19 +130,15 @@ ${LOCALITIES_CATALOG.map(
 ${blogPosts
   .map(
     (post) =>
-      `- [${post.title}](${siteUrl}/en/blogs/${post.slug}): ${post.excerpt || "Expert repair guide by QuickFix Pune technicians."}`
+      `- [${post.title}](${siteUrl}/${post.language || "en"}/blogs/${post.slug}): ${post.excerpt || "Expert repair guide by QuickFix Pune technicians."}`
   )
   .join("\n")}
 
-## Multilingual Availability
-- [English Version](${siteUrl}/en)
-- [Hindi Version (हिन्दी)](${siteUrl}/hi)
-- [Marathi Version (मराठी)](${siteUrl}/mr)
-
-## Full Context Document for RAG & AI Agents
-- [Full LLM Knowledge Base (llms-full.txt)](${siteUrl}/llms-full.txt): Detailed pricing matrices, pincode coverage tables, symptom diagnosis guide, and policies.
-
-## Legal & Policies
+## Optional
+- [Full LLM Knowledge Base (llms-full.txt)](${siteUrl}/llms-full.txt): Complete pricing tables, all ${LOCALITIES_CATALOG.length} Pune/PCMC pincode entries, symptom matrix, and policy facts for deep RAG context.
+- [English Version](${siteUrl}/en): Canonical English site root.
+- [Hindi Version (हिन्दी)](${siteUrl}/hi): Full Hindi-localized Pune repair catalog.
+- [Marathi Version (मराठी)](${siteUrl}/mr): Full Marathi-localized Pune repair catalog.
 - [Privacy Policy](${siteUrl}/en/privacy): Customer data protection and zero-passcode privacy guarantee.
 - [Terms of Service](${siteUrl}/en/terms): 90-day warranty terms and no-fix-no-fee conditions.
 `;

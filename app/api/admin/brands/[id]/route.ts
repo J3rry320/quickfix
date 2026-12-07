@@ -5,6 +5,7 @@ import { DeviceModel } from "@/models/DeviceModel";
 import { withAdminAuth } from "@/lib/api/auth";
 import { apiSuccess, apiError } from "@/lib/api/response";
 import { updateBrandSchema, slugify } from "@/lib/api/validators";
+import { revalidateBrandTags } from "@/lib/cache/revalidate";
 
 export const GET = withAdminAuth<{ id: string }>(
   async (_request: NextRequest, { params }) => {
@@ -65,6 +66,8 @@ export const PATCH = withAdminAuth<{ id: string }>(
       return apiError("Brand not found", 404, "NOT_FOUND");
     }
 
+    revalidateBrandTags(updatedBrand.slug);
+
     return apiSuccess({ brand: updatedBrand });
   }
 );
@@ -95,6 +98,7 @@ export const DELETE = withAdminAuth<{ id: string }>(
       if (!deleted) {
         return apiError("Brand not found", 404, "NOT_FOUND");
       }
+      revalidateBrandTags(deleted.slug);
       return apiSuccess({ message: "Brand permanently deleted", id });
     }
 
@@ -109,6 +113,7 @@ export const DELETE = withAdminAuth<{ id: string }>(
       return apiError("Brand not found", 404, "NOT_FOUND");
     }
 
+    revalidateBrandTags(brand.slug);
     return apiSuccess({ message: "Brand deactivated (soft deleted)", brand });
   }
 );

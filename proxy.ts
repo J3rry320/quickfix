@@ -30,7 +30,20 @@ export default function proxy(request: NextRequest) {
   }
 
   // Handle public marketing routes via next-intl
-  return handleI18n(request);
+  const response = handleI18n(request);
+
+  // Upgrade unprefixed legacy/canonical marketing redirects (e.g. /brands/apple -> /en/brands/apple)
+  // from 307 Temporary to 308 Permanent so search engines consolidate link equity cleanly.
+  if (pathname !== "/" && response.status === 307) {
+    const location = response.headers.get("location");
+    if (location) {
+      const headers = new Headers(response.headers);
+      headers.delete("location");
+      return NextResponse.redirect(location, { status: 308, headers });
+    }
+  }
+
+  return response;
 }
 
 export const config = {

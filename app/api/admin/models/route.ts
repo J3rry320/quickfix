@@ -5,6 +5,7 @@ import { Brand } from "@/models/Brand";
 import { withAdminAuth } from "@/lib/api/auth";
 import { apiSuccess, apiError } from "@/lib/api/response";
 import { createModelSchema, slugify } from "@/lib/api/validators";
+import { revalidateModelTags } from "@/lib/cache/revalidate";
 
 export const GET = withAdminAuth(async (request: NextRequest) => {
   const { searchParams } = new URL(request.url);
@@ -84,6 +85,12 @@ export const POST = withAdminAuth(async (request: NextRequest) => {
     .populate("brand", "name slug logoUrl")
     .populate("servicePricing.service", "name slug startingPrice")
     .lean();
+
+  const brandSlug =
+    populated?.brand && typeof populated.brand === "object" && "slug" in populated.brand
+      ? (populated.brand as { slug?: string }).slug
+      : undefined;
+  revalidateModelTags(slug, brandSlug);
 
   return apiSuccess({ model: populated }, 201);
 });

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import {
   Info,
   Lightbulb,
@@ -105,10 +105,12 @@ function renderInline(text: string): React.ReactNode[] {
       const isInternal = href.startsWith("/") || href.startsWith("#");
 
       if (isInternal) {
+        // Strip leading locale prefix if authored in markdown so next-intl Link prefixes cleanly once
+        const normalizedHref = href.replace(/^\/(en|hi|mr)(?=\/|$)/, "") || "/";
         elements.push(
           <Link
             key={`l-${keyIndex++}`}
-            href={href}
+            href={normalizedHref}
             className="font-medium text-flash-orange hover:text-flash-orange-hover underline decoration-flash-orange/40 hover:decoration-flash-orange transition-colors"
           >
             {label}
@@ -286,14 +288,15 @@ export default function MarkdownRenderer({ content, className = "" }: MarkdownRe
 
         switch (level) {
           case 1:
+            // Demote markdown H1 to H2 because PageHero already renders the single page H1
             nodes.push(
-              <h1
+              <h2
                 key={`h1-${nodeKey++}`}
                 id={id}
-                className="scroll-mt-24 font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-tech-slate tracking-tight mt-10 mb-4"
+                className="scroll-mt-24 font-heading text-2xl sm:text-3xl font-extrabold text-tech-slate tracking-tight mt-10 mb-4"
               >
                 {renderInline(text)}
-              </h1>
+              </h2>
             );
             break;
           case 2:

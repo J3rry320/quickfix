@@ -25,6 +25,8 @@ import {
 } from "@/lib/db/catalogue";
 import BrandsShowcase from "@/components/landing/BrandsShowcase";
 import DoorstepPickupAssurance from "@/components/landing/DoorstepPickupAssurance";
+import ContextualReviewsStrip from "@/components/reviews/ContextualReviewsStrip";
+import { getCachedApprovedReviews } from "@/lib/db/reviews";
 import {
   ArrowRight,
   Calculator,
@@ -71,7 +73,7 @@ export async function generateMetadata({
     dispatchTime: loc.dispatchTime,
     locale,
     slug: loc.slug,
-    image: `/locations/${loc.slug}/opengraph-image`,
+    image: `/${locale}/locations/${loc.slug}/opengraph-image`,
   });
 }
 
@@ -91,10 +93,11 @@ export default async function LocalityPage({
     notFound();
   }
 
-  const [services, brands, popularModels, t] = await Promise.all([
+  const [services, brands, popularModels, areaReviews, t] = await Promise.all([
     getDbServices(),
     getDbBrands(),
     getPopularDbModels(8),
+    getCachedApprovedReviews({ limit: 3, area: loc.name }),
     getTranslations({ locale, namespace: "LocalityPage" }),
   ]);
 
@@ -146,10 +149,20 @@ export default async function LocalityPage({
     { name: loc.name, url: `${siteUrl}/${locale}/locations/${loc.slug}` },
   ]);
 
+  const servicePrices = services
+    .map((s) => s.startingPrice)
+    .filter((p): p is number => typeof p === "number" && !Number.isNaN(p));
+  const minPrice = servicePrices.length > 0 ? Math.min(...servicePrices) : 499;
+  const maxPrice = servicePrices.length > 0 ? Math.max(...servicePrices) : 4999;
+
   const localityServiceSchema = getLocalityServiceSchema({
     localityName: loc.name,
     zoneName: loc.zone,
+    pincode: loc.pincode,
     dispatchTime: loc.dispatchTime,
+    lowPrice: minPrice,
+    highPrice: maxPrice,
+    offerCount: services.length || 6,
     slug: loc.slug,
     locale,
   });
@@ -212,6 +225,7 @@ export default async function LocalityPage({
           <>
             <Link
               href={localityBookHref}
+              rel="nofollow"
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-flash-orange px-7 py-3.5 text-sm font-extrabold text-clean-white shadow-lg hover:bg-flash-orange-hover active:scale-95 transition-all"
             >
               <span>{t("hero.bookPickup", { name: loc.name })}</span>
@@ -220,6 +234,7 @@ export default async function LocalityPage({
 
             <Link
               href={localityDropoffHref}
+              rel="nofollow"
               className="inline-flex items-center justify-center gap-2 rounded-xl bg-clean-white border border-border-strong text-tech-slate px-6 py-3.5 text-sm font-extrabold hover:bg-mist-gray active:scale-95 transition-all"
             >
               <Store className="h-4 w-4 text-flash-orange" />
@@ -279,6 +294,7 @@ export default async function LocalityPage({
               <div className="pl-13.5">
                 <Link
                   href={localityBookHref}
+                  rel="nofollow"
                   className="inline-flex items-center gap-1.5 text-xs font-extrabold text-flash-orange hover:underline"
                 >
                   <span>{t("hero.bookPickup", { name: loc.name })}</span>
@@ -311,6 +327,7 @@ export default async function LocalityPage({
               <div className="pl-13.5">
                 <Link
                   href={localityDropoffHref}
+                  rel="nofollow"
                   className="inline-flex items-center gap-1.5 text-xs font-extrabold text-flash-orange hover:underline"
                 >
                   <span>{t("hero.bookFreeInspection")}</span>
@@ -442,6 +459,14 @@ export default async function LocalityPage({
         items={localityFaqs}
         sectionVariant="white"
         padding="default"
+      />
+
+      {/* 7.5 Verified Customer Reviews in Locality (Real DB Reviews Only) */}
+      <ContextualReviewsStrip
+        reviews={areaReviews.reviews}
+        title={`Verified Customer Reviews in ${loc.name}`}
+        subtitle={`Real feedback from ${loc.name} residents who used QuickFixMobile doorstep pickup.`}
+        sectionVariant="white"
       />
 
       {/* 8. Nearby Service Areas in Same Pune Zone (Internal Link Cluster) */}

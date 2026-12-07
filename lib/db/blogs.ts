@@ -94,7 +94,7 @@ export async function getDbPublishedBlogs(options: GetBlogsOptions = {}): Promis
 }
 
 /**
- * Fetch single published blog post by slug and increment view count
+ * Fetch single published blog post by slug (pure cached read)
  */
 export async function getDbBlogPostBySlug(slug: string): Promise<DbBlogPostItem | null> {
   "use cache";
@@ -104,11 +104,10 @@ export async function getDbBlogPostBySlug(slug: string): Promise<DbBlogPostItem 
   try {
     await connectDb();
 
-    const post = await BlogPost.findOneAndUpdate(
-      { slug: slug.toLowerCase(), isPublished: true },
-      { $inc: { viewCount: 1 } },
-      { returnDocument: "after" }
-    ).lean();
+    const post = await BlogPost.findOne({
+      slug: slug.toLowerCase(),
+      isPublished: true,
+    }).lean();
 
     if (!post) return null;
 
@@ -119,8 +118,16 @@ export async function getDbBlogPostBySlug(slug: string): Promise<DbBlogPostItem 
   }
 }
 
+export interface BlogSitemapEntry {
+  slug: string;
+  language: "en" | "hi" | "mr";
+  updatedAt?: string;
+  publishedAt?: string;
+  coverImage?: string;
+}
+
 /**
- * Fetch static blog slugs for static generation
+ * Fetch static blog slugs for static generation (with language so routes match post language)
  */
 export async function getStaticBlogSlugs(): Promise<string[]> {
   "use cache";
@@ -133,6 +140,35 @@ export async function getStaticBlogSlugs(): Promise<string[]> {
     return posts.map((p) => p.slug);
   } catch (error) {
     console.warn("Unable to fetch static blog slugs at build time:", error);
+    return [];
+  }
+}
+
+/**
+ * Fetch published blog entries with language, timestamps, and coverImage for sitemap & static params
+ */
+export async function getStaticBlogEntries(): Promise<BlogSitemapEntry[]> {
+  "use cache";
+  cacheLife("days");
+  cacheTag("blogs");
+
+  try {
+    await connectDb();
+    const posts = await BlogPost.find({ isPublished: true })
+      .select("slug language updatedAt publishedAt coverImage")
+      .lean();
+    return posts.map((p) => ({
+      slug: p.slug,
+      language: (["en", "hi", "mr"].includes(p.language) ? p.language : "en") as
+        | "en"
+        | "hi"
+        | "mr",
+      updatedAt: p.updatedAt ? new Date(p.updatedAt).toISOString() : undefined,
+      publishedAt: p.publishedAt ? new Date(p.publishedAt).toISOString() : undefined,
+      coverImage: p.coverImage,
+    }));
+  } catch (error) {
+    console.warn("Unable to fetch blog sitemap entries:", error);
     return [];
   }
 }

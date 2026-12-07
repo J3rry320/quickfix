@@ -3,6 +3,7 @@ import { RepairService } from "@/models/RepairService";
 import { withAdminAuth } from "@/lib/api/auth";
 import { apiSuccess, apiError } from "@/lib/api/response";
 import { createServiceSchema, slugify } from "@/lib/api/validators";
+import { revalidateServiceTags } from "@/lib/cache/revalidate";
 
 export const GET = withAdminAuth(async (request: NextRequest) => {
   const { searchParams } = new URL(request.url);
@@ -63,6 +64,8 @@ export const POST = withAdminAuth(async (request: NextRequest) => {
     ...validated,
     slug,
   });
+
+  revalidateServiceTags(slug);
 
   return apiSuccess({ service }, 201);
 });

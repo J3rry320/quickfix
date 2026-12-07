@@ -5,7 +5,6 @@ import { Phone, MessageSquare, Mail, MapPin, Clock, ShieldCheck, Navigation } fr
 import { routing } from "@/i18n/routing";
 import { getSeoMetadata, siteConfig } from "@/config/seo";
 import {
-  getOrganizationAndLocalBusinessSchema,
   getBreadcrumbSchema,
   getContactPageSchema,
 } from "@/config/jsonld";
@@ -46,7 +45,6 @@ export default async function ContactPage({
   const siteUrl = siteConfig.url.replace(/\/$/, "");
 
   const contactPageSchema = getContactPageSchema(locale);
-  const localBusinessSchema = getOrganizationAndLocalBusinessSchema(locale);
   const breadcrumbSchema = getBreadcrumbSchema([
     { name: "Home", url: `${siteUrl}/${locale}` },
     { name: t("title") || "Contact Us", url: `${siteUrl}/${locale}/contact` },
@@ -55,7 +53,7 @@ export default async function ContactPage({
   return (
     <div className="flex flex-col w-full bg-clean-white min-h-[calc(100vh-4rem)]">
       <JsonLd
-        schema={[contactPageSchema, localBusinessSchema, breadcrumbSchema]}
+        schema={[contactPageSchema, breadcrumbSchema]}
         id="contact-structured-data"
       />
 

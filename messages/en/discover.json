@@ -191,5 +191,96 @@
       "title": "Have Another Question? Talk to Our Pune Lab Team",
       "subtitle": "Call +91 83086 86454 or book a risk-free doorstep pickup anywhere across Pune & PCMC."
     }
+  },
+  "ReviewsPage": {
+    "breadcrumbs": {
+      "home": "Home",
+      "reviews": "Customer Reviews"
+    },
+    "hero": {
+      "title": "Customer Reviews & Ratings",
+      "subtitle": "Genuine, verified reviews from smartphone users across Pune who repaired their devices with QuickFix."
+    },
+    "loading": "Loading customer reviews..."
+  },
+  "PrivacyPage": {
+    "breadcrumbs": {
+      "home": "Home",
+      "privacy": "Privacy Policy"
+    },
+    "schemaTitle": "Privacy Policy | Quick Fix",
+    "schemaDescription": "Quick Fix privacy policy. Understand how we handle device data, customer information, and service communications transparently and securely.",
+    "hero": {
+      "title": "Privacy Policy",
+      "subtitle": "Last updated: September 2026 • Effective across all QuickFix Pune operations"
+    },
+    "highlights": {
+      "title": "Our Zero-Privacy-Invasion Commitment",
+      "p1": "Never ask for your device passcode",
+      "p2": "Zero phone data resets or wiping required",
+      "p3": "Sealed anti-static pouch pickup & cleanroom lab care",
+      "p4": "No photos, chats, or apps accessed"
+    },
+    "sections": {
+      "s1Title": "1. Information We Collect",
+      "s1Intro": "When you schedule a doorstep pickup or walk-in repair through QuickFixMobile.in, we collect only the necessary details required to coordinate service across Pune:",
+      "s1b1": "Your full name and 10-digit Indian contact number.",
+      "s1b2": "Your Pune doorstep address, locality, PIN code, and optional landmark.",
+      "s1b3": "Your smartphone brand, model, and described hardware or software issue.",
+      "s1b4": "Optional email address for digital warranty cards and GST invoices.",
+      "s2Title": "2. On-Device Customer Data Privacy",
+      "s2IntroPrefix": "Unlike traditional brand service centers that mandate a complete device factory reset, QuickFix operates on a strict ",
+      "s2IntroStrong": "Zero Data Access Protocol",
+      "s2IntroSuffix": ". Because our service requires zero access to your operating system or personal storage:",
+      "s2b1": "You never share your device PIN, passcode, pattern, or biometric credentials.",
+      "s2b2": "Your device is transported in a tamper-evident shock-proof pouch and serviced in our ESD-safe Sadashiv Peth Pune lab.",
+      "s2b3": "Our technicians test display touch, cameras, and sensors only after returning the device to you, while you unlock the phone yourself.",
+      "s2b4": "We never connect USB data dump tools, backup suites, or external hardware that inspects internal storage.",
+      "s3Title": "3. How We Use Booking Details",
+      "s3Body": "Your booking records are used exclusively to fulfill pickup and delivery logistics, provide SMS or WhatsApp status updates, and validate your 90-day warranty claims. We never sell, rent, or trade your contact details with third-party advertisers.",
+      "s4Title": "4. Payment Information Security",
+      "s4Body": "QuickFix does not store or process debit/credit card numbers on our servers. All payments are conducted post-repair via verified UPI QR codes (Google Pay, PhonePe, Paytm), official merchant POS terminals, or cash.",
+      "s5Title": "5. Contact Us Regarding Your Data",
+      "s5Intro": "For questions regarding data retention, warranty records, or deletion of your contact profile, please reach our Sadashiv Peth Pune hub:"
+    }
+  },
+  "TermsPage": {
+    "breadcrumbs": {
+      "home": "Home",
+      "terms": "Terms of Service"
+    },
+    "schemaTitle": "Terms of Service | Quick Fix",
+    "schemaDescription": "Terms and conditions for mobile repair services provided by Quick Fix across Pune, including 90-day warranty and service guarantees.",
+    "hero": {
+      "title": "Terms of Service",
+      "subtitle": "Clear, fair, and transparent service guidelines for all doorstep pickup and lab smartphone repairs across Pune"
+    },
+    "warrantyCard": {
+      "title": "90-Day Hassle-Free Warranty Terms",
+      "body": "All OEM-grade screens, batteries, charging ports, and camera modules installed by QuickFix are covered under our 90-day parts replacement warranty.",
+      "w1": "Covers touch malfunction & screen flickering",
+      "w2": "Covers battery degradation & sudden drops",
+      "w3": "Free inspection & priority warranty resolution",
+      "w4": "Instant replacement with valid booking ID"
+    },
+    "sections": {
+      "s1Title": "1. Doorstep Pickup & Lab Turnaround Protocol",
+      "s1Body": "Standard module replacements (screen, battery, charging port, camera) are completed in approximately 30 to 45 minutes inside our Sadashiv Peth cleanroom lab. Free doorstep pickup applies within our 2 km central Pune zone (15+ core localities), while extended Pune & PCMC zones carry nominal transparent dispatch charges and free Sadashiv Peth shop walk-in inspection.",
+      "s2Title": "2. No Fix, No Fee Policy",
+      "s2BodyPrefix": "If our technician inspects your device and concludes that the smartphone cannot be repaired due to severe motherboard fracture or irreparable liquid corrosion, there is ",
+      "s2BodyStrong": "zero repair charge",
+      "s2BodySuffix": ". Diagnostics and shop drop-off inspection at our Sadashiv Peth hub carry ₹0 fee.",
+      "s3Title": "3. Post-Repair Inspection & Payment",
+      "s3Body": "Customers are requested to verify display clarity, touchscreen response, cameras, and audio after service delivery before making payment. Payment is accepted via UPI, Credit/Debit Card, or Cash upon complete satisfaction.",
+      "s4Title": "4. Warranty Inclusions & Exclusions",
+      "s4Body": "Our 90-day parts warranty covers manufacturing defects and component performance failures of the replaced part. Warranty coverage is void under these post-repair conditions:",
+      "s4b1": "Subsequent physical drops, cracks, pressure damage, or frame bends on display or back glass.",
+      "s4b2": "Liquid or moisture ingress occurring after repair delivery.",
+      "s4b3": "Tampering or internal opening of the device by an unauthorized third-party technician.",
+      "s5Title": "5. Complex Motherboard Lab Service",
+      "s5Body": "Complex micro-soldering, multi-rail power IC shorts, or liquid-damaged logic boards are handled exclusively on our micro-soldering benches in Sadashiv Peth with digital acknowledgement tracking and typically complete within 24 to 48 hours.",
+      "s6Title": "6. Customer Support & Warranty Claims",
+      "s6Body": "To raise a warranty claim or clarify billing, share your Booking ID (e.g. QF-2609-XXXXX) via WhatsApp or phone:"
+    }
   }
 }

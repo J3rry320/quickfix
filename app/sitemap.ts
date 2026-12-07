@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { cacheLife, cacheTag } from "next/cache";
 import { siteConfig } from "@/config/seo";
 import { LOCALITIES_CATALOG } from "@/config/catalogue-data";
 import {
@@ -6,9 +7,35 @@ import {
   getDbServices,
   getAllDbModels,
 } from "@/lib/db/catalogue";
-import { getStaticBlogSlugs } from "@/lib/db/blogs";
+import { getStaticBlogEntries } from "@/lib/db/blogs";
+
+const STATIC_LAST_MODIFIED = new Date("2026-12-01T00:00:00.000Z");
+
+function toAbsoluteUrl(siteUrl: string, pathOrUrl?: string): string | undefined {
+  if (!pathOrUrl || !pathOrUrl.trim()) return undefined;
+  const trimmed = pathOrUrl.trim();
+  if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+    return trimmed;
+  }
+  return `${siteUrl}${trimmed.startsWith("/") ? "" : "/"}${trimmed}`;
+}
+
+function buildLanguageAlternates(siteUrl: string, routePath: string) {
+  return {
+    languages: {
+      en: `${siteUrl}/en${routePath}`,
+      hi: `${siteUrl}/hi${routePath}`,
+      mr: `${siteUrl}/mr${routePath}`,
+      "x-default": `${siteUrl}/en${routePath}`,
+    },
+  };
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("sitemap", "brands", "services", "models", "blogs");
+
   const siteUrl = siteConfig.url.replace(/\/$/, "");
   const locales = siteConfig.supportedLocales;
 
@@ -32,67 +59,96 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   // Dynamic MongoDB Collections
-  const [brands, services, models, blogSlugs] = await Promise.all([
+  const [brands, services, models, blogEntries] = await Promise.all([
     getDbBrands(),
     getDbServices(),
     getAllDbModels(),
-    getStaticBlogSlugs(),
+    getStaticBlogEntries(),
   ]);
 
-  const localitySlugs = LOCALITIES_CATALOG.map((loc) => loc.slug);
-
-  // Combine All Dynamic Canonical Routes
-  const allRoutes = [
-    ...staticRoutes,
-    ...services.map((srv) => ({
-      path: `/services/${srv.slug}`,
-      changeFrequency: "weekly" as const,
-      priority: 0.85,
+  const localizedMultiRoutes: Array<{
+    path: string;
+    changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
+    priority: number;
+    lastModified: Date;
+    images?: string[];
+  }> = [
+    ...staticRoutes.map((r) => ({
+      ...r,
+      lastModified: STATIC_LAST_MODIFIED,
     })),
-    ...brands.map((brand) => ({
-      path: `/brands/${brand.slug}`,
-      changeFrequency: "weekly" as const,
-      priority: 0.85,
-    })),
+    ...services.map((srv) => {
+      const img = toAbsoluteUrl(siteUrl, srv.image);
+      return {
+        path: `/services/${srv.slug}`,
+        changeFrequency: "weekly" as const,
+        priority: 0.85,
+        lastModified: srv.updatedAt ? new Date(srv.updatedAt) : STATIC_LAST_MODIFIED,
+        ...(img ? { images: [img] } : {}),
+      };
+    }),
+    ...brands.map((brand) => {
+      const img = toAbsoluteUrl(siteUrl, brand.logoUrl);
+      return {
+        path: `/brands/${brand.slug}`,
+        changeFrequency: "weekly" as const,
+        priority: 0.85,
+        lastModified: brand.updatedAt ? new Date(brand.updatedAt) : STATIC_LAST_MODIFIED,
+        ...(img ? { images: [img] } : {}),
+      };
+    }),
     ...models
       .filter((m) => m.brand && typeof m.brand === "object" && (m.brand as { slug?: string }).slug)
-      .map((m) => ({
-        path: `/brands/${(m.brand as { slug: string }).slug}/${m.slug}`,
-        changeFrequency: "weekly" as const,
-        priority: 0.8,
-      })),
-    ...blogSlugs.map((slug) => ({
-      path: `/blogs/${slug}`,
-      changeFrequency: "weekly" as const,
-      priority: 0.8,
-    })),
-    ...localitySlugs.map((slug) => ({
-      path: `/locations/${slug}`,
+      .map((m) => {
+        const img = toAbsoluteUrl(siteUrl, m.imageUrl);
+        return {
+          path: `/brands/${(m.brand as { slug: string }).slug}/${m.slug}`,
+          changeFrequency: "weekly" as const,
+          priority: 0.8,
+          lastModified: m.updatedAt ? new Date(m.updatedAt) : STATIC_LAST_MODIFIED,
+          ...(img ? { images: [img] } : {}),
+        };
+      }),
+    ...LOCALITIES_CATALOG.map((loc) => ({
+      path: `/locations/${loc.slug}`,
       changeFrequency: "weekly" as const,
       priority: 0.75,
+      lastModified: STATIC_LAST_MODIFIED,
     })),
   ];
 
   const sitemapEntries: MetadataRoute.Sitemap = [];
 
-  for (const route of allRoutes) {
+  for (const route of localizedMultiRoutes) {
     for (const locale of locales) {
-      const url = `${siteUrl}/${locale}${route.path}`;
       sitemapEntries.push({
-        url,
-        lastModified: new Date(),
+        url: `${siteUrl}/${locale}${route.path}`,
+        lastModified: route.lastModified,
         changeFrequency: route.changeFrequency,
         priority: route.priority,
-        alternates: {
-          languages: {
-            en: `${siteUrl}/en${route.path}`,
-            hi: `${siteUrl}/hi${route.path}`,
-            mr: `${siteUrl}/mr${route.path}`,
-            "x-default": `${siteUrl}/en${route.path}`,
-          },
-        },
+        alternates: buildLanguageAlternates(siteUrl, route.path),
+        ...(route.images ? { images: route.images } : {}),
       });
     }
+  }
+
+  // Blog posts are single-language documents: emit only under their actual post.language
+  // to prevent duplicate-content canonical conflicts across /en, /hi, /mr.
+  for (const post of blogEntries) {
+    const img = toAbsoluteUrl(siteUrl, post.coverImage);
+    const lastMod = post.updatedAt
+      ? new Date(post.updatedAt)
+      : post.publishedAt
+        ? new Date(post.publishedAt)
+        : STATIC_LAST_MODIFIED;
+
+    sitemapEntries.push({
+      url: `${siteUrl}/${post.language}/blogs/${post.slug}`,
+      lastModified: lastMod,
+      changeFrequency: "weekly",
+      priority: 0.8,
+      ...(img ? { images: [img] } : {}),
+    });
   }
 
   return sitemapEntries;

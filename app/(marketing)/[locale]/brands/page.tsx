@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -16,6 +17,7 @@ import {
   BrandLogo,
 } from "@/components/ui";
 import BrandsShowcase from "@/components/landing/BrandsShowcase";
+import BrandsModelsSearchClient from "@/components/brands/BrandsModelsSearchClient";
 import { ModelsScrollSection } from "@/components/models";
 import { getTranslations } from "next-intl/server";
 import { cacheLife, cacheTag } from "next/cache";
@@ -221,17 +223,34 @@ export default async function BrandsHubPage({
         </Container>
       </Section>
 
-      {/* 4. Popular Models Across Brands */}
-      {popularModels.length > 0 && (
-        <ModelsScrollSection
-          models={popularModels}
-          brands={supportedPopularBrands}
-          allBrandsLabel={t("popularModels.allBrands")}
-          showBrandFilter={true}
-          title={t("popularModels.title")}
-          subtitle={t("popularModels.subtitle")}
-          sectionVariant="white"
-        />
+      {/* 4. Popular & Searchable Models Across Brands (?search= wired for SearchAction) */}
+      {(popularModels.length > 0 || allModels.length > 0) && (
+        <Suspense
+          fallback={
+            popularModels.length > 0 ? (
+              <ModelsScrollSection
+                models={popularModels}
+                brands={supportedPopularBrands}
+                allBrandsLabel={t("popularModels.allBrands")}
+                showBrandFilter={true}
+                showSearch={true}
+                title={t("popularModels.title")}
+                subtitle={t("popularModels.subtitle")}
+                sectionVariant="white"
+              />
+            ) : null
+          }
+        >
+          <BrandsModelsSearchClient
+            popularModels={popularModels}
+            allModels={allModels}
+            brands={brands}
+            supportedPopularBrands={supportedPopularBrands}
+            allBrandsLabel={t("popularModels.allBrands")}
+            title={t("popularModels.title")}
+            subtitle={t("popularModels.subtitle")}
+          />
+        </Suspense>
       )}
 
       {/* 5. Reusable CTA */}

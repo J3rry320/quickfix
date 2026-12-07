@@ -175,21 +175,3 @@ export function lookupPuneLocality(pincode: string | undefined | null): Locality
 
   return PINCODE_LOCALITY_MAP.get(clean) || null;
 }
-
-/**
- * Inspects any entered address string to check if an out-of-Pune 6-digit pincode is present.
- */
-export function extractAndValidatePincodeInText(text: string): {
-  foundPincode: string | null;
-  isPune: boolean;
-} {
-  if (!text) return { foundPincode: null, isPune: true };
-  const match = text.match(/\b\d{6}\b/);
-  if (!match) return { foundPincode: null, isPune: true };
-
-  const code = match[0];
-  return {
-    foundPincode: code,
-    isPune: isPunePincode(code),
-  };
-}

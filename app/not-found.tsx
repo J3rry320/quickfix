@@ -1,11 +1,16 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Home, PhoneCall, MessageCircle, Globe, Search } from "lucide-react";
 import "@/app/globals.css";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "404 - Page Not Found | QuickFixMobile Pune",
   description: "The page you are looking for does not exist. Connect with QuickFixMobile Pune for doorstep mobile repairs.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function RootNotFound() {

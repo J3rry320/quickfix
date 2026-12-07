@@ -84,9 +84,9 @@ export default function Footer() {
 
           {/* Company & Static Links Col */}
           <div className="lg:col-span-2">
-            <h4 className="font-heading text-xs font-extrabold uppercase tracking-wider text-clean-white mb-4">
+            <p className="font-heading text-xs font-extrabold uppercase tracking-wider text-clean-white mb-4">
               {t("quickLinks")}
-            </h4>
+            </p>
             <ul className="space-y-2.5 text-xs sm:text-sm text-text-on-dark-muted font-medium">
               <li>
                 <Link
@@ -189,9 +189,9 @@ export default function Footer() {
 
           {/* Repairs Directory Col */}
           <div className="lg:col-span-2">
-            <h4 className="font-heading text-xs font-extrabold uppercase tracking-wider text-clean-white mb-4">
+            <p className="font-heading text-xs font-extrabold uppercase tracking-wider text-clean-white mb-4">
               {t("services")}
-            </h4>
+            </p>
             <ul className="space-y-2.5 text-xs sm:text-sm text-text-on-dark-muted font-medium">
               <li>
                 <Link
@@ -255,9 +255,9 @@ export default function Footer() {
 
           {/* Brands Directory Col */}
           <div className="lg:col-span-2">
-            <h4 className="font-heading text-xs font-extrabold uppercase tracking-wider text-clean-white mb-4">
+            <p className="font-heading text-xs font-extrabold uppercase tracking-wider text-clean-white mb-4">
               {t("brands")}
-            </h4>
+            </p>
             <ul className="space-y-2.5 text-xs sm:text-sm text-text-on-dark-muted font-medium">
               <li>
                 <Link
@@ -313,9 +313,9 @@ export default function Footer() {
 
           {/* Pune Contact & Hotline */}
           <div className="lg:col-span-3">
-            <h4 className="font-heading text-xs font-extrabold uppercase tracking-wider text-clean-white mb-4">
+            <p className="font-heading text-xs font-extrabold uppercase tracking-wider text-clean-white mb-4">
               {t("contactInfo")}
-            </h4>
+            </p>
             <div className="space-y-3 text-xs sm:text-sm text-text-on-dark-muted">
               <div className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 text-flash-orange-on-dark shrink-0" />

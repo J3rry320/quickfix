@@ -9,7 +9,6 @@ import contactConfig from "@/config/contact";
 export interface CTABlockProps {
   title?: string;
   subtitle?: string;
-  badge?: string;
   bookHref?: string;
   bookLabel?: string;
   whatsappLabel?: string;
@@ -59,6 +58,7 @@ export default function CTABlock({
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
           <Link
             href={bookHref}
+            rel={bookHref.includes("?") ? "nofollow" : undefined}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-flash-orange px-7 py-3.5 text-sm font-extrabold text-clean-white shadow-lg hover:bg-flash-orange-hover active:scale-95 transition-all"
           >
             <span>{resolvedBookLabel}</span>

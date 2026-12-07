@@ -32,6 +32,7 @@ interface BlogInfiniteGridProps {
   category?: string;
   search?: string;
   locale: string;
+  language?: string;
 }
 
 export default function BlogInfiniteGrid({
@@ -42,6 +43,7 @@ export default function BlogInfiniteGrid({
   category = "All",
   search = "",
   locale = "en",
+  language,
 }: BlogInfiniteGridProps) {
   const [posts, setPosts] = useState<DbBlogPostItem[]>(initialPosts);
   const [page, setPage] = useState<number>(initialPage);
@@ -63,6 +65,7 @@ export default function BlogInfiniteGrid({
     const params = new URLSearchParams({
       page: nextPage.toString(),
       limit: "9",
+      language: language || locale || "en",
     });
 
     if (category && category !== "All") {
@@ -103,7 +106,7 @@ export default function BlogInfiniteGrid({
       setIsLoadingMore(false);
       isFetchingRef.current = false;
     }
-  }, [hasMore, page, category, search]);
+  }, [hasMore, page, category, search, language, locale]);
 
   // Set up IntersectionObserver on sentinel
   useEffect(() => {

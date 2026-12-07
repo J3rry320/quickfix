@@ -33,6 +33,7 @@ export default function HeroActions({
     >
       <Link
         href={primaryHref}
+        rel={primaryHref.includes("?") ? "nofollow" : undefined}
         className="inline-flex items-center justify-center gap-2 rounded-xl bg-flash-orange px-7 py-3.5 text-sm font-extrabold text-clean-white shadow-lg shadow-flash-orange/20 hover:bg-flash-orange-hover active:scale-95 transition-all cursor-pointer"
       >
         <span>{primaryLabel}</span>
@@ -42,6 +43,7 @@ export default function HeroActions({
       {isInternalSecondary ? (
         <Link
           href={secondaryHref}
+          rel={secondaryHref.includes("?") ? "nofollow" : undefined}
           className="inline-flex items-center justify-center gap-2 rounded-xl bg-clean-white border border-border-strong text-tech-slate px-6 py-3.5 text-sm font-extrabold hover:bg-mist-gray active:scale-95 transition-all cursor-pointer shadow-2xs"
         >
           <span>{secondaryLabel}</span>

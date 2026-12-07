@@ -107,6 +107,7 @@ export default function ModelCard({
             </Link>
             <Link
               href={bookHref}
+              rel={bookHref.includes("?") ? "nofollow" : undefined}
               className="text-flash-orange hover:underline inline-flex items-center gap-0.5"
             >
               <span>{bookLabel}</span>

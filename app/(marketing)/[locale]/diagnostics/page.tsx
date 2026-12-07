@@ -156,6 +156,7 @@ export default async function DiagnosticsPage({
                   </Link>
                   <Link
                     href={`/book-repair?service=${encodeURIComponent(item.serviceSlug)}&notes=${encodeURIComponent(item.shortLabel)}`}
+                    rel="nofollow"
                     className="text-flash-orange hover:underline inline-flex items-center gap-1"
                   >
                     <span>{t("reference.bookFix", { mins: item.turnaroundMins })}</span>

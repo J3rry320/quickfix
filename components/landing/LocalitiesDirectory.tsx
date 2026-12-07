@@ -73,6 +73,7 @@ export default function LocalitiesDirectory() {
               </Link>
               <Link
                 href="/book-repair?mode=walk_in"
+                rel="nofollow"
                 className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-mist-gray border border-border-default px-4 py-2.5 text-xs font-bold text-tech-slate hover:border-flash-orange hover:text-flash-orange transition-all"
               >
                 <Store className="h-3.5 w-3.5 text-flash-orange" />

@@ -208,9 +208,9 @@ export default function CoverageMapView({
 
         {/* Clean Locality Card */}
         <div className="rounded-2xl bg-clean-white/95 backdrop-blur-md border border-border-default px-5 py-2.5 shadow-lg shadow-tech-slate/5 max-w-xs transition-transform group-hover:translate-y-[-2px]">
-          <h4 className="font-heading text-sm sm:text-base font-extrabold text-tech-slate tracking-tight">
+          <p className="font-heading text-sm sm:text-base font-extrabold text-tech-slate tracking-tight">
             {localityName}
-          </h4>
+          </p>
           <p className="text-2xs font-semibold text-text-muted mt-0.5">
             {pincode ? `${t("pin", { pincode })} • ` : ""}
             {t("pune")}

@@ -40,27 +40,27 @@ const TOP_SERVICES: ServiceNav[] = [
   {
     name: "Screen Replacement",
     href: "/services/screen-replacement",
-    startingPrice: "₹1,499",
+    startingPrice: "₹899",
   },
   {
     name: "Battery Replacement",
     href: "/services/battery-replacement",
-    startingPrice: "₹999",
+    startingPrice: "₹699",
   },
   {
     name: "Charging Port Repair",
     href: "/services/charging-port",
-    startingPrice: "₹699",
+    startingPrice: "₹499",
   },
   {
     name: "Camera Module Repair",
     href: "/services/front-rear-camera",
-    startingPrice: "₹899",
+    startingPrice: "₹599",
   },
   {
     name: "Motherboard Diagnostic",
     href: "/services/motherboard-chip-level",
-    startingPrice: "₹1,999",
+    startingPrice: "₹999",
   },
 ];
 

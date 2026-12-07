@@ -4,7 +4,6 @@ import { connectDb } from "@/lib/mongodb";
 import { Brand } from "@/models/Brand";
 import { RepairService } from "@/models/RepairService";
 import { DeviceModel } from "@/models/DeviceModel";
-import localitiesData from "@/config/localities.json";
 
 export interface DbBrandItem {
   _id: string;
@@ -13,6 +12,7 @@ export interface DbBrandItem {
   logoUrl?: string;
   isPopular: boolean;
   displayOrder: number;
+  updatedAt?: string;
 }
 
 export interface DbServiceItem {
@@ -27,6 +27,7 @@ export interface DbServiceItem {
   commonIssues: string[];
   icon?: string;
   image?: string;
+  updatedAt?: string;
 }
 
 export interface DbPopulatedModelServicePrice {
@@ -44,20 +45,8 @@ export interface DbDeviceModelItem {
   imageUrl?: string;
   isPopular: boolean;
   servicePricing: DbPopulatedModelServicePrice[];
+  updatedAt?: string;
 }
-
-export interface LocalityItem {
-  slug: string;
-  name: string;
-  zone: string;
-  dispatchTime: string;
-  pincode: string;
-  landmark: string;
-  popularNeighborhoods: string[];
-  isFreePickupZone?: boolean;
-}
-
-export const LOCALITIES_CATALOG: LocalityItem[] = localitiesData as LocalityItem[];
 
 /**
  * Fetch all active brands from MongoDB ordered by displayOrder and name

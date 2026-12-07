@@ -1,6 +1,8 @@
 import { ModelsScrollSection } from "@/components/models";
 import DoorstepPickupAssurance from "@/components/landing/DoorstepPickupAssurance";
+import ContextualReviewsStrip from "@/components/reviews/ContextualReviewsStrip";
 import JsonLd from "@/components/seo/JsonLd";
+import { getCachedApprovedReviews } from "@/lib/db/reviews";
 import {
   AspectBox,
   Container,
@@ -91,10 +93,11 @@ export default async function ModelDetailPage({
   const { locale, slug, modelSlug } = await params;
   cacheTag("models", `model-${modelSlug}`);
 
-  const [match, allServices, brandModels, t] = await Promise.all([
+  const [match, allServices, brandModels, modelReviews, t] = await Promise.all([
     getDbModelBySlug(slug, modelSlug),
     getDbServices(),
     getDbModelsForBrand(slug),
+    getCachedApprovedReviews({ limit: 3, deviceModel: modelSlug.replace(/-/g, " ") }),
     getTranslations({ locale, namespace: "ModelDetail" }),
   ]);
 
@@ -193,6 +196,12 @@ export default async function ModelDetailPage({
     startingPrice: minPrice,
     highPrice: maxPrice,
     offerCount,
+    services: modelServices.map((s) => ({
+      name: s.name,
+      slug: s.slug,
+      price: s.price,
+      warrantyDays: s.warrantyDays,
+    })),
     locale,
     image: model.imageUrl || brand.logoUrl || siteConfig.defaultOgImage,
   });
@@ -276,6 +285,7 @@ export default async function ModelDetailPage({
 
             <Link
               href={`/estimate?brand=${encodeURIComponent(brand.slug)}&model=${encodeURIComponent(model.slug)}`}
+              rel="nofollow"
               className="inline-flex items-center gap-1.5 rounded-xl bg-clean-white border border-border-default px-4 py-2.5 text-xs font-extrabold text-tech-slate hover:border-flash-orange hover:text-flash-orange transition-colors shadow-2xs shrink-0"
             >
               <Calculator className="h-3.5 w-3.5 text-flash-orange" />
@@ -342,6 +352,14 @@ export default async function ModelDetailPage({
         items={modelFaqs}
         sectionVariant="white"
         padding="default"
+      />
+
+      {/* 5.5 Verified Customer Reviews for this Model (Real DB Reviews Only) */}
+      <ContextualReviewsStrip
+        reviews={modelReviews.reviews}
+        title={`Verified ${model.name} Repair Reviews`}
+        subtitle={`Real Pune customer feedback for ${brand.name} ${model.name} doorstep repairs.`}
+        sectionVariant="white"
       />
 
       {/* 6. Pune Doorstep Pickup Coverage Strip for this Model */}

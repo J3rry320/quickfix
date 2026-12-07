@@ -95,9 +95,9 @@
   --color-map-pin: #CBD5E1;
 
   /* Fonts */
-  --font-heading: var(--font-figtree), system-ui, -apple-system, sans-serif;
-  --font-body: var(--font-plus-jakarta-sans), system-ui, -apple-system, sans-serif;
-  --font-sans: var(--font-plus-jakarta-sans), system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-figtree), var(--font-noto-devanagari), system-ui, -apple-system, sans-serif;
+  --font-body: var(--font-plus-jakarta-sans), var(--font-noto-devanagari), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-plus-jakarta-sans), var(--font-noto-devanagari), system-ui, -apple-system, sans-serif;
 
   /* Font Sizes */
   --text-2xs: 0.6875rem;
