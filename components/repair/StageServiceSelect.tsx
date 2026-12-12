@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import {
   ArrowRight,
-  ArrowLeft,
   Check,
   Clock,
   CheckCircle2,
@@ -12,6 +11,7 @@ import {
 import { useTranslations } from "next-intl";
 import { useBookingWizard } from "./BookingWizardContext";
 import { getServiceIcon } from "@/lib/service-icons";
+import WizardBottomBar from "./WizardBottomBar";
 
 export default function StageServiceSelect() {
   const t = useTranslations("RepairPage.stage2");
@@ -82,33 +82,33 @@ export default function StageServiceSelect() {
                   role="checkbox"
                   aria-checked={isSelected}
                   onClick={() => toggleService(service)}
-                  className={`group relative p-3.5 sm:p-4 rounded-xl sm:rounded-2xl text-left border transition-all cursor-pointer flex items-center justify-between gap-3 focus-visible:ring-2 focus-visible:ring-flash-orange focus-visible:outline-hidden ${
+                  className={`group relative p-3 sm:p-4 rounded-xl sm:rounded-2xl text-left border transition-all cursor-pointer flex items-center justify-between gap-2.5 sm:gap-3 focus-visible:ring-2 focus-visible:ring-flash-orange focus-visible:outline-hidden ${
                     isSelected
                       ? "border-flash-orange bg-flash-orange/10 text-tech-slate shadow-xs ring-2 ring-flash-orange/20"
                       : "border-border-default bg-clean-white text-text-secondary hover:border-border-strong hover:bg-surface-hover shadow-2xs"
                   }`}
                 >
-                  <div className="flex items-center gap-3 min-w-0 flex-1">
+                  <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
                     <div
-                      className={`flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl transition-colors ${
+                      className={`flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl transition-colors ${
                         isSelected
                           ? "bg-flash-orange text-clean-white shadow-2xs"
                           : "bg-mist-gray text-tech-slate group-hover:bg-surface-hover"
                       }`}
                     >
-                      <IconComp className="h-5 w-5" aria-hidden="true" />
+                      <IconComp className="h-4.5 w-4.5 sm:h-5 sm:w-5" aria-hidden="true" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="font-heading text-sm font-bold text-tech-slate leading-snug">
+                      <div className="font-heading text-xs sm:text-sm font-bold text-tech-slate leading-snug">
                         {service.name}
                       </div>
-                      <div className="flex items-center gap-2 text-2xs sm:text-xs text-text-muted mt-0.5 font-medium">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-2xs sm:text-xs text-text-muted mt-0.5 font-medium">
                         <span className="inline-flex items-center gap-1 whitespace-nowrap">
                           <Clock className="h-3 w-3 text-text-muted shrink-0" aria-hidden="true" />
                           <span>{t("turnaround", { mins: service.estimatedTimeMinutes || 30 })}</span>
                         </span>
                         {itemPricing?.isDiscounted && (
-                          <span className="text-[10px] font-bold text-success">
+                          <span className="text-[10px] font-bold text-success whitespace-nowrap">
                             • {itemPricing.discountPercent}% OFF
                           </span>
                         )}
@@ -116,7 +116,7 @@ export default function StageServiceSelect() {
                     </div>
                   </div>
 
-                  <div className="text-right shrink-0 flex items-center gap-2.5">
+                  <div className="text-right shrink-0 flex items-center gap-2 sm:gap-2.5">
                     <div>
                       {itemPricing ? (
                         <>
@@ -192,7 +192,7 @@ export default function StageServiceSelect() {
       <button
         type="button"
         onClick={selectFreeInspectionAndProceed}
-        className="w-full rounded-xl border border-border-default bg-mist-gray/50 hover:border-flash-orange/60 hover:bg-flash-orange/5 p-3.5 text-left flex items-center justify-between gap-3 transition-colors cursor-pointer group"
+        className="w-full rounded-xl border border-border-default bg-mist-gray/50 hover:border-flash-orange/60 hover:bg-flash-orange/5 p-3 sm:p-3.5 text-left flex items-start sm:items-center justify-between gap-2.5 sm:gap-3 transition-colors cursor-pointer group"
       >
         <div className="flex items-center gap-3 min-w-0">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-clean-white border border-border-default text-flash-orange">
@@ -267,43 +267,25 @@ export default function StageServiceSelect() {
         </div>
       )}
 
-      {/* Navigation Buttons (Sticky on Mobile with Live Total) */}
-      <div className="sticky bottom-0 -mx-4 -mb-5 sm:mb-0 sm:mx-0 px-4 py-3.5 sm:p-0 sm:pt-5 sm:static bg-clean-white/95 backdrop-blur-md sm:bg-transparent border-t border-border-default/70 flex items-center justify-between gap-3 z-10">
-        <button
-          type="button"
-          onClick={goToPrevStage}
-          className="h-11 inline-flex items-center gap-1.5 rounded-xl border border-border-default px-3.5 sm:px-4 text-xs sm:text-sm font-bold text-tech-slate hover:bg-surface-hover cursor-pointer transition-colors shrink-0"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span className="hidden sm:inline">{t("backBtn")}</span>
-          <span className="sm:hidden">{t("backShort")}</span>
-        </button>
-
-        {selectedServices.length > 0 && (
-          <div className="sm:hidden text-left min-w-0 flex-1 pl-1">
-            <span className="text-[10px] font-semibold text-text-muted block leading-tight">
-              {selectedServices.length} {selectedServices.length === 1 ? "service" : "services"}
-            </span>
-            <span className="font-heading text-sm font-black text-tech-slate tabular-nums">
-              ₹{pricingBreakdown.estimatedTotal.toLocaleString("en-IN")}
-            </span>
-          </div>
-        )}
-
-        <button
-          type="button"
-          onClick={goToNextStage}
-          disabled={!canProceed}
-          className={`h-11 inline-flex items-center justify-center gap-2 rounded-xl px-5 sm:px-8 text-xs sm:text-sm font-bold transition-all shrink-0 ${
-            canProceed
-              ? "bg-flash-orange text-clean-white hover:bg-flash-orange-hover shadow-md hover:shadow-lg active:scale-[0.99] cursor-pointer"
-              : "bg-surface-disabled text-text-disabled cursor-not-allowed"
-          }`}
-        >
-          <span>{t("nextBtn")}</span>
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </button>
-      </div>
+      {/* Navigation Buttons (Responsive Bottom Dock with Live Total) */}
+      <WizardBottomBar
+        primaryLabel={t("nextBtn")}
+        primaryDisabled={!canProceed}
+        onPrimaryClick={goToNextStage}
+        onBack={goToPrevStage}
+        backLabel={t("backBtn")}
+        backShortLabel={t("backShort")}
+        summaryLabel={
+          selectedServices.length > 0
+            ? `${selectedServices.length} ${selectedServices.length === 1 ? "service" : "services"}`
+            : undefined
+        }
+        summaryValue={
+          selectedServices.length > 0
+            ? `₹${pricingBreakdown.estimatedTotal.toLocaleString("en-IN")}`
+            : undefined
+        }
+      />
     </div>
   );
 }

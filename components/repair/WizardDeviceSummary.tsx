@@ -26,10 +26,10 @@ export default function WizardDeviceSummary() {
   }
 
   return (
-    <div className="mb-5 sm:mb-7 rounded-2xl bg-elevated-surface border border-border-default/80 p-3 sm:px-5 sm:py-3.5 text-xs">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-4">
+    <div className="mb-4 sm:mb-6 rounded-xl sm:rounded-2xl bg-elevated-surface border border-border-default/80 p-3 sm:px-5 sm:py-3.5 text-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4">
         {/* Structured Selection Pills */}
-        <div className="flex flex-wrap items-center gap-2 min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
           {/* Device */}
           {hasDevice && (
             <div className="inline-flex items-center gap-1.5 rounded-lg bg-clean-white border border-border-default/80 px-2.5 py-1.5 min-w-0 max-w-full shadow-2xs">

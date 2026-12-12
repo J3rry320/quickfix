@@ -41,7 +41,7 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const post = await getDbBlogPostBySlug(slug);
 
   if (!post) {
@@ -49,6 +49,10 @@ export async function generateMetadata({
       title: `Article Not Found | ${siteConfig.brandTitle}`,
       robots: { index: false, follow: false },
     };
+  }
+
+  if (post.language && post.language !== locale) {
+    permanentRedirect(`/${post.language}/blogs/${post.slug}`);
   }
 
   const canonicalLocale = post.language || "en";

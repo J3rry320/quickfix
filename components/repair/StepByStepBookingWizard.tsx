@@ -51,7 +51,7 @@ function BookingWizardContent() {
   if (isPrefilling) {
     return (
       <div className="w-full max-w-7xl mx-auto">
-        <div className="sm:rounded-3xl border-y sm:border border-border-default/90 bg-clean-white px-6 py-16 sm:py-24 sm:shadow-sm flex flex-col items-center justify-center text-center gap-3">
+        <div className="rounded-2xl sm:rounded-3xl border border-border-default/90 bg-clean-white px-4 py-14 sm:px-6 sm:py-24 shadow-xs sm:shadow-sm flex flex-col items-center justify-center text-center gap-3">
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-flash-orange/10 border border-flash-orange/20">
             <Loader2
               className="h-6 w-6 animate-spin text-flash-orange"
@@ -132,28 +132,26 @@ function BookingWizardContent() {
       {/* 3-Stage Progress Stepper */}
       <WizardProgress />
 
-      {/* Fixed-height Live Feedback Strip (Data Loading / URL Param Sync Spinner) */}
-      <div
-        aria-live="polite"
-        className="h-6 mb-2 px-3 sm:px-1 flex items-center justify-end"
-      >
+      {/* Live Feedback Pill (rendered only while syncing or fetching models) */}
+      {showSyncSpinner && (
         <div
-          className={`inline-flex items-center gap-1.5 rounded-full bg-clean-white border border-border-default/80 px-2.5 py-0.5 text-[11px] font-semibold text-text-muted shadow-2xs transition-opacity duration-200 ${
-            showSyncSpinner ? "opacity-100" : "opacity-0 pointer-events-none"
-          }`}
+          aria-live="polite"
+          className="mb-2.5 flex items-center justify-end"
         >
-          <Loader2
-            className="h-3 w-3 animate-spin text-flash-orange shrink-0"
-            aria-hidden="true"
-          />
-          <span>
-            {isLoadingModels ? tSummary("loadingModels") : tSummary("syncing")}
-          </span>
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-clean-white border border-border-default/80 px-2.5 py-1 text-[11px] font-semibold text-text-muted shadow-2xs">
+            <Loader2
+              className="h-3 w-3 animate-spin text-flash-orange shrink-0"
+              aria-hidden="true"
+            />
+            <span>
+              {isLoadingModels ? tSummary("loadingModels") : tSummary("syncing")}
+            </span>
+          </div>
         </div>
-      </div>
+      )}
 
-      {/* Main Booking Card (full-bleed on mobile, spacious on desktop) */}
-      <div className="sm:rounded-3xl border-y sm:border border-border-default/90 bg-clean-white px-4 py-5 sm:p-8 lg:p-10 sm:shadow-sm">
+      {/* Main Booking Card */}
+      <div className="rounded-2xl sm:rounded-3xl border border-border-default/90 bg-clean-white p-4 sm:p-8 lg:p-10 shadow-xs sm:shadow-sm">
         {/* Tampered / Invalid URL Param Warning */}
         {tamperWarning && (
           <div

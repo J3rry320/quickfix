@@ -73,7 +73,6 @@ export async function generateMetadata({
     dispatchTime: loc.dispatchTime,
     locale,
     slug: loc.slug,
-    image: `/${locale}/locations/${loc.slug}/opengraph-image`,
   });
 }
 

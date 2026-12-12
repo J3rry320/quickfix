@@ -38,8 +38,8 @@ export default function WizardProgress() {
   };
 
   return (
-    <nav aria-label="Booking steps" className="w-full mb-3 sm:mb-7 px-3 sm:px-0">
-      <div className="grid grid-cols-3 gap-2 sm:gap-4">
+    <nav aria-label="Booking steps" className="w-full mb-3.5 sm:mb-6">
+      <div className="grid grid-cols-3 gap-1.5 sm:gap-4">
         {stages.map(({ stage, shortLabel, fullLabel }) => {
           const isCurrent = currentStage === stage;
           const isCompleted = isStageCompleted(stage);
@@ -54,7 +54,7 @@ export default function WizardProgress() {
               }}
               disabled={!canClick}
               aria-current={isCurrent ? "step" : undefined}
-              className={`flex items-center justify-center gap-1.5 sm:gap-2.5 px-2.5 sm:px-5 py-2.5 sm:py-3.5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold transition-all border ${
+              className={`flex items-center justify-center gap-1.5 sm:gap-2.5 px-2 sm:px-5 py-2.5 sm:py-3.5 rounded-xl sm:rounded-2xl text-[11px] sm:text-sm font-bold transition-all border min-w-0 ${
                 isCurrent
                   ? "bg-flash-orange border-flash-orange text-clean-white shadow-xs"
                   : canClick
@@ -63,7 +63,7 @@ export default function WizardProgress() {
               }`}
             >
               <span
-                className={`flex h-4.5 w-4.5 sm:h-5 sm:w-5 items-center justify-center rounded-full text-[11px] font-black shrink-0 ${
+                className={`flex h-4 w-4 sm:h-5 sm:w-5 items-center justify-center rounded-full text-[10px] sm:text-[11px] font-black shrink-0 ${
                   isCurrent
                     ? "bg-clean-white/25 text-clean-white"
                     : isCompleted

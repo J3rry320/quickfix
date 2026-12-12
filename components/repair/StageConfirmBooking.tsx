@@ -2,7 +2,6 @@
 
 import React from "react";
 import {
-  ArrowLeft,
   ArrowRight,
   Clock,
   MapPin,
@@ -21,6 +20,7 @@ import {
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useBookingWizard, QUICK_SLOTS } from "./BookingWizardContext";
+import WizardBottomBar from "./WizardBottomBar";
 import {
   FREE_PICKUP_AREAS,
   getFreePickupAreaPincode,
@@ -205,8 +205,8 @@ export default function StageConfirmBooking() {
 
       {/* Free Inspection Notice (when no specific repairs were pre-selected) */}
       {selectedServices.length === 0 && (
-        <div className="rounded-xl bg-clean-white border border-border-default/90 p-3.5 sm:p-4 shadow-2xs flex items-center justify-between gap-3">
-          <div>
+        <div className="rounded-xl bg-clean-white border border-border-default/90 p-3.5 sm:p-4 shadow-2xs flex flex-col sm:flex-row sm:items-center items-start justify-between gap-2 sm:gap-3">
+          <div className="min-w-0">
             <span className="font-heading text-xs sm:text-sm font-bold text-tech-slate block">
               {formData.brand} {formData.model}
             </span>
@@ -285,7 +285,7 @@ export default function StageConfirmBooking() {
               <Store className="h-4.5 w-4.5" aria-hidden="true" />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
                 <span className="font-heading text-xs sm:text-sm font-bold text-tech-slate">
                   {t("modeDropoffTitle")}
                 </span>
@@ -303,8 +303,8 @@ export default function StageConfirmBooking() {
 
       {/* Section 2: Time Slot Selection */}
       <div className="space-y-3 pt-4 border-t border-border-default/70">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+          <div className="flex items-center gap-2 min-w-0">
             <Clock className="h-4 w-4 text-flash-orange shrink-0" aria-hidden="true" />
             <span className="text-xs font-bold text-tech-slate">
               {isWalkIn ? t("slotQuestionDropoff") : t("slotQuestion")}{" "}
@@ -320,7 +320,7 @@ export default function StageConfirmBooking() {
                 updateFormData({ date: minSelectableDate });
               }
             }}
-            className="text-xs font-bold text-flash-orange hover:underline cursor-pointer"
+            className="text-xs font-bold text-flash-orange hover:underline cursor-pointer shrink-0"
           >
             {useCustomSlot ? t("quickSlotsBtn") : t("customSlotBtn")}
           </button>
@@ -350,15 +350,15 @@ export default function StageConfirmBooking() {
                     onClick={() => {
                       if (isAvailable) handleSelectQuickSlot(slotItem);
                     }}
-                    className={`p-3 sm:p-3.5 rounded-xl text-left border transition-all flex flex-col justify-between min-h-[68px] sm:min-h-[76px] ${
+                    className={`p-3 sm:p-3.5 rounded-xl text-left border transition-all flex flex-col justify-between min-h-[72px] sm:min-h-[78px] min-w-0 ${
                       !isAvailable
-                        ? "border-border-default bg-surface-hover/60 text-text-muted cursor-not-allowed select-none opacity-60"
+                        ? "border-border-default bg-surface-hover/60 text-text-muted cursor-not-allowed select-none opacity-65"
                         : isSelected
                         ? "border-flash-orange bg-flash-orange/5 text-tech-slate shadow-xs ring-2 ring-flash-orange/20 cursor-pointer"
                         : "border-border-default bg-clean-white text-tech-slate hover:border-border-strong hover:bg-surface-hover cursor-pointer focus-visible:ring-2 focus-visible:ring-flash-orange focus-visible:outline-hidden"
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-1.5">
+                    <div className="space-y-1.5">
                       <div className="flex items-center gap-2 min-w-0">
                         <div
                           className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg ${
@@ -372,7 +372,7 @@ export default function StageConfirmBooking() {
                           <IconComp className="h-3.5 w-3.5" aria-hidden="true" />
                         </div>
                         <span
-                          className={`text-xs font-bold leading-tight truncate ${
+                          className={`text-xs font-bold leading-tight line-clamp-2 ${
                             !isAvailable
                               ? "text-text-muted"
                               : isSelected
@@ -385,14 +385,14 @@ export default function StageConfirmBooking() {
                       </div>
 
                       {!isAvailable && disabledReason && (
-                        <span className="text-[10px] font-semibold text-text-muted bg-surface-disabled px-1.5 py-0.5 rounded-md shrink-0">
+                        <span className="inline-block text-[10px] font-semibold text-text-muted bg-surface-disabled px-1.5 py-0.5 rounded-md">
                           {formatDisabledReason(disabledReason)}
                         </span>
                       )}
                     </div>
 
                     <div
-                      className={`text-[11px] sm:text-2xs font-semibold mt-1.5 sm:mt-2 pl-8 ${
+                      className={`text-[11px] sm:text-2xs font-semibold mt-1.5 sm:pl-8 leading-tight ${
                         !isAvailable ? "text-text-muted line-through decoration-border-strong" : "text-text-muted"
                       }`}
                     >
@@ -441,7 +441,7 @@ export default function StageConfirmBooking() {
                     }
                     updateFormData({ date: newDate, timeSlot: nextSlot });
                   }}
-                  className={`w-full h-11 rounded-xl border px-3 text-xs font-semibold text-tech-slate focus-visible:ring-2 focus-visible:outline-hidden ${
+                  className={`min-w-0 w-full h-11 appearance-none rounded-xl border px-3 text-xs font-semibold text-tech-slate focus-visible:ring-2 focus-visible:outline-hidden ${
                     dateError
                       ? "border-error bg-error-light/40 focus-visible:ring-error"
                       : "border-border-default bg-clean-white focus-visible:ring-flash-orange"
@@ -750,7 +750,7 @@ export default function StageConfirmBooking() {
                   </p>
                 </div>
               </div>
-              <div className="pl-6.5 pt-0.5">
+              <div className="sm:pl-6.5 pt-0.5">
                 <button
                   type="button"
                   onClick={() => updateFormData({ serviceMode: "walk_in" })}
@@ -951,7 +951,7 @@ export default function StageConfirmBooking() {
           )}
 
           {/* Pickup / Drop-Off Logistics Row */}
-          <div className="flex items-center justify-between gap-3 text-xs text-text-secondary pt-1">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 text-xs text-text-secondary pt-1">
             <span>
               {isWalkIn
                 ? t("pickupRowDropoff")
@@ -974,7 +974,7 @@ export default function StageConfirmBooking() {
         </div>
 
         <div className="pt-3 border-t border-border-default flex items-center justify-between gap-3">
-          <div>
+          <div className="min-w-0">
             <span className="font-heading text-xs sm:text-sm font-bold text-tech-slate block">
               {t("totalCostLabel")}
             </span>
@@ -990,38 +990,21 @@ export default function StageConfirmBooking() {
         </div>
       </div>
 
-      {/* Form Action Buttons (Sticky on Mobile with Live Total) */}
-      <div className="sticky bottom-0 -mx-4 -mb-5 sm:mb-0 sm:mx-0 px-4 py-3.5 sm:p-0 sm:pt-6 sm:static bg-clean-white/95 backdrop-blur-md sm:bg-transparent border-t border-border-default/70 flex items-center justify-between gap-3 z-10 transition-all">
-        <button
-          type="button"
-          onClick={goToPrevStage}
-          className="h-11 inline-flex items-center gap-1.5 rounded-xl border border-border-default px-3.5 sm:px-4 text-xs sm:text-sm font-bold text-tech-slate hover:bg-surface-hover cursor-pointer transition-colors shrink-0"
-        >
-          <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span className="hidden sm:inline">{t("backBtn")}</span>
-          <span className="sm:hidden">{t("backShort")}</span>
-        </button>
-
-        <div className="sm:hidden text-left min-w-0 flex-1 pl-1">
-          <span className="text-[10px] font-semibold text-text-muted block leading-tight">
-            {t("totalCostLabel")}
-          </span>
-          <span className="font-heading text-sm font-black text-tech-slate tabular-nums">
-            {pricingBreakdown.estimatedTotal > 0
-              ? `₹${pricingBreakdown.estimatedTotal.toLocaleString("en-IN")}`
-              : t("pickupValFree")}
-          </span>
-        </div>
-
-        <button
-          type="submit"
-          disabled={isSubmitting || isOutOfArea}
-          className="h-11 inline-flex items-center justify-center gap-2 rounded-xl bg-flash-orange px-5 sm:px-8 text-xs sm:text-sm font-black text-clean-white shadow-md shadow-flash-orange/20 hover:bg-flash-orange-hover hover:shadow-lg active:scale-[0.99] transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-flash-orange focus-visible:outline-hidden disabled:opacity-60 disabled:cursor-not-allowed shrink-0"
-        >
-          <span>{isSubmitting ? t("confirmingBtn") : t("confirmBtn")}</span>
-          <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-        </button>
-      </div>
+      {/* Form Action Buttons (Responsive Bottom Dock with Live Total) */}
+      <WizardBottomBar
+        primaryLabel={isSubmitting ? t("confirmingBtn") : t("confirmBtn")}
+        primaryType="submit"
+        primaryDisabled={isSubmitting || isOutOfArea}
+        onBack={goToPrevStage}
+        backLabel={t("backBtn")}
+        backShortLabel={t("backShort")}
+        summaryLabel={t("totalCostLabel")}
+        summaryValue={
+          pricingBreakdown.estimatedTotal > 0
+            ? `₹${pricingBreakdown.estimatedTotal.toLocaleString("en-IN")}`
+            : t("pickupValFree")
+        }
+      />
     </form>
   );
 }

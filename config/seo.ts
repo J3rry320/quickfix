@@ -442,7 +442,8 @@ export const seoDictionaries: Record<
 };
 
 export function getDefaultOgBanner(locale?: string): string {
-  return `/${normalizeLocale(locale)}/opengraph-image`;
+  void locale;
+  return siteConfig.defaultOgImage;
 }
 
 const OG_LOCALE_MAP: Record<SupportedLocale, string> = {
@@ -458,6 +459,7 @@ interface BuildMetadataOptions {
   locale: string;
   path?: string;
   image?: string;
+  useSegmentOgImage?: boolean;
   includeLanguageAlternates?: boolean;
   overrides?: Partial<Metadata>;
 }
@@ -469,6 +471,7 @@ function buildBaseMetadata({
   locale,
   path = "",
   image,
+  useSegmentOgImage = false,
   includeLanguageAlternates = true,
   overrides = {},
 }: BuildMetadataOptions): Metadata {
@@ -477,11 +480,14 @@ function buildBaseMetadata({
   const rawPath = path ? (path.startsWith("/") ? path : `/${path}`) : "";
   const cleanPath = rawPath === "/" ? "" : rawPath;
   const currentUrl = `${siteUrl}/${safeLocale}${cleanPath}`;
-  const defaultBannerPath = getDefaultOgBanner(safeLocale);
-
-  const imageUrl = resolveAbsoluteUrl(image, defaultBannerPath);
-  const isGeneratedBanner =
-    imageUrl.includes("/opengraph-image") || imageUrl.endsWith(defaultBannerPath);
+  const hasExplicitCustomImage = Boolean(
+    image && image.trim() && !image.includes("/opengraph-image")
+  );
+  const omitAutoImages = useSegmentOgImage && !hasExplicitCustomImage;
+  const imageUrl = resolveAbsoluteUrl(
+    hasExplicitCustomImage ? image : undefined,
+    siteConfig.defaultOgImage
+  );
 
   const {
     openGraph: ogOverrides,
@@ -515,13 +521,16 @@ function buildBaseMetadata({
       description,
       url: currentUrl,
       siteName: siteConfig.name,
-      images: [
-        {
-          url: imageUrl,
-          ...(isGeneratedBanner ? { width: 1200, height: 630, type: "image/png" } : {}),
-          alt: `${title} | ${siteConfig.name}`,
-        },
-      ],
+      ...(omitAutoImages
+        ? {}
+        : {
+            images: [
+              {
+                url: imageUrl,
+                alt: `${title} | ${siteConfig.name}`,
+              },
+            ],
+          }),
       locale: OG_LOCALE_MAP[safeLocale],
       type: "website",
       ...ogOverrides,
@@ -530,7 +539,7 @@ function buildBaseMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [imageUrl],
+      ...(omitAutoImages ? {} : { images: [imageUrl] }),
       ...twitterOverrides,
     },
     robots:
@@ -572,6 +581,7 @@ export function getSeoMetadata({
     keywords: entry.keywords,
     locale: safeLocale,
     path,
+    useSegmentOgImage: page === "landing",
     overrides,
   });
 }
@@ -583,6 +593,7 @@ export interface CustomSeoOptions {
   locale: string;
   path: string;
   image?: string;
+  useSegmentOgImage?: boolean;
   includeLanguageAlternates?: boolean;
   overrides?: Partial<Metadata>;
 }
@@ -594,6 +605,7 @@ export function getCustomSeoMetadata({
   locale,
   path,
   image,
+  useSegmentOgImage = false,
   includeLanguageAlternates = true,
   overrides = {},
 }: CustomSeoOptions): Metadata {
@@ -604,6 +616,7 @@ export function getCustomSeoMetadata({
     locale,
     path,
     image,
+    useSegmentOgImage,
     includeLanguageAlternates,
     overrides,
   });
@@ -722,11 +735,6 @@ export function getLocationSeoMetadata({
     mr: `${localityName}, पुणे येथे मोबाईल पिकअप किंवा सदाशिव पेठ लॅबमध्ये मोफत तपासणी निवडा. ${dispatchTime} मध्ये पिकअप आणि ९० दिवसांची वॉरंटी.`,
   };
 
-  const normalizedImage =
-    image && !image.startsWith(`/${safeLocale}/`) && image.startsWith("/locations/")
-      ? `/${safeLocale}${image}`
-      : image;
-
   return getCustomSeoMetadata({
     title: titles[safeLocale],
     description: descriptions[safeLocale],
@@ -737,7 +745,8 @@ export function getLocationSeoMetadata({
     ],
     locale: safeLocale,
     path: `/locations/${slug}`,
-    image: normalizedImage || `/${safeLocale}/locations/${slug}/opengraph-image`,
+    image: image && !image.includes("/opengraph-image") ? image : undefined,
+    useSegmentOgImage: true,
   });
 }
 
